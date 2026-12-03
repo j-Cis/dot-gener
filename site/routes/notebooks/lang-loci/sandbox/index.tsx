@@ -9,7 +9,10 @@ import { powtorz, Row, Table } from "@/site/widget/_ANY.ts";
 import VectorViewport from "@/site/client/VectorViewport.island.tsx";
 import { Loci } from "@/site/common/lang/loci/tags.ts";
 import { lociId } from "@/site/common/lang/loci/logic/id.ts";
+import { menuStrony } from "@/web/guidebar-shell.tsx";
 
+/** Miejsce strony w menu (web/guidebar-shell.tsx). */
+export const menu = menuStrony( { pos: "C4a", name: "LOCI-SANDBOX", tag: "3.4.1" } );
 export default function WebPage() {
 	const id = lociId();
 	/** Łamane v we wszystkich postaciach: ten sam rysunek w SVG (wiersz 1) i na Canvas (wiersz 2). */

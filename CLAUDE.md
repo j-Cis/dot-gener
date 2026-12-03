@@ -64,7 +64,7 @@ NOT import specific files of the website.
 ##### Framework Mechanisms
 
 - **CSS cascade layers:** `@layer shell, widget, layout, route;`
-  - `shell` — `web/page-shell.css`;
+  - `shell` — `web/page-shell.css` and `web/guidebar-shell.css`;
   - `widget` — CSS of widgets, islands and renderers;
   - `layout` — CSS of sections;
   - `route` — the page's own `index.css`.
@@ -76,6 +76,10 @@ NOT import specific files of the website.
   MUST be converted on the server through the third argument of `island(url, Component, prepare)`.
 - **Everything an island imports is sent to the browser.**
 - **Routes:** a page MAY export `tytul` (its title). The 404 page, with a map of all pages, is generated automatically.
+- **Menu:** `web/guidebar-shell.tsx` builds the menu on top of every page from the pages' `menu` exports: `export const menu = menuStrony( { pos, name?, tag? } );`. `pos`
+  (required) is the place in the menu: runs of capital letters, then digits and small letters in turn (`A1a2` → A › 1 › a › 2); a common start groups pages. `name` is the label
+  (default: the address), `tag` the chapter number shown before it. A page without `menu` is not in the menu. A group without its own page has no link. Each level is a separate bar
+  under the previous one; the current page opens its branch.
 - **Sticky bars:** elements marked with `data-listwa="gora"` / `data-listwa="dol"` are measured by `web/listwy.ts`; `fill…` table rows use the space between them.
 - **Tasks:** `deno task czytaj` (server), `deno task czytaj-pisz` (server with automatic page reload), `deno task ghpages` (static export to `dist/` for GitHub Pages).
 - `_to_delete/` is excluded from Deno (see `deno.json`).
@@ -309,8 +313,6 @@ The project deliberately avoids the Node.js/npm dependency ecosystem. Dependency
 
 ### Later
 
-- `web/guide-map.ts`: builds the map of routes and static files and passes it to the website; `GuideBar` builds its menu from it and MAY override a link name, disable or hide a
-  link. Details (order, subpages, default names from `tytul`, the base path on GitHub Pages) to be decided when implemented.
 - Revisit the current framework check that stops the server when browser code (an island or anything it imports) imports an `_ANY.ts` file; it conflicts with the intended use of
   re-exports.
 

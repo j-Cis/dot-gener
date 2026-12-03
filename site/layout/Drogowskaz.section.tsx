@@ -4,20 +4,7 @@
 // ORCID: https://orcid.org/0009-0009-2907-3792
 // Repository: https://github.com/j-Cis/dot-gener
 
-import { GuideBar } from "@/site/widget/GuideBar.widget.tsx";
-export function Drogowskaz() {
-	return (
-		<GuideBar
-			items={[
-				{ name: "?", local: "/404" /*, public: "/guide/intro"*/ },
-				{ name: "1.0:. Wzory", local: "/" /*, public: "/guide/intro"*/ },
-				{ name: "1.5:. O LOCI", local: "/lang/loci" /*, public: "/guide/intro"*/ },
-				{ name: "2.0:. Dokumentacja", local: "/dokumentacja" /*, public: "/guide/intro"*/ },
-				{ name: "3.0:. O dokumentacji", local: "/o-dokumentacji" /*, public: "/guide/intro"*/ },
-			]}
-		/>
-	);
-}
+// Menu u góry strony robi teraz framework: web/guidebar-shell.tsx (z eksportów `menu` w index.tsx stron).
 
 import { FootBar } from "@/site/widget/FootBar.widget.tsx";
 

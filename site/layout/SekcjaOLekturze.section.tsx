@@ -90,6 +90,7 @@ function JakToDziala() {
 				</li>
 				<li>Strony, sekcje i kod serwera nigdy nie wychodzą z serwera. Przeglądarka dostaje z nich tylko gotowy HTML.</li>
 				<li>Gdy przychodzi zapytanie o stronę, serwer renderuje ją do HTML (Preact) wewnątrz szkieletu {tec`PageShell`} z {tec`web/page-shell.tsx`}.</li>
+				<li>Na górze każdej strony szkielet stawia menu z {tec`web/guidebar-shell.tsx`}. Menu powstaje samo z eksportów {tec`menu`} stron.</li>
 				<li>W nagłówku strony są: CSS strony w {tec`<style>`}, plik {tec`/styles.css`}, mapa importów i skrypt {tec`/web/client.ts`}.</li>
 				<li>W przeglądarce {tec`client.ts`} szuka elementów {tec`data-island`} i ożywia (hydratuje) wyspy. Reszta strony zostaje zwykłym HTML.</li>
 			</ol>
@@ -146,6 +147,8 @@ function PlikiFrameworka() {
 				<li>{tec`main.tsx`} — serwer. Znajduje strony, składa ich CSS, podaje kod dla przeglądarki, pliki statyczne i stronę 404.</li>
 				<li>{tec`page-shell.tsx`} — szkielet każdej strony: {tec`<html>`}, {tec`<head>`}, {tec`<body>`}.</li>
 				<li>{tec`page-shell.css`} — styl bazowy każdej strony.</li>
+				<li>{tec`guidebar-shell.tsx`} — menu każdej strony, zbudowane z eksportów {tec`menu`} w {tec`index.tsx`} stron.</li>
+				<li>{tec`guidebar-shell.css`} — styl menu.</li>
 				<li>{tec`island.ts`} — funkcja {tec`island(…)`}, która oznacza komponent jako wyspę.</li>
 				<li>{tec`client.ts`} — jedyny skrypt startowy przeglądarki. Ożywia wyspy.</li>
 				<li>{tec`transpile.ts`} — zamienia TS i TSX na JS dla przeglądarki. Tylko dla Deno ({tec`@deno/loader`}).</li>
@@ -285,22 +288,43 @@ function StronyIAdresy() {
 			<P noindent>Adres strony wynika z miejsca pliku {tec`index.tsx`} w {tec`site/routes/`}:</P>
 			<ul>
 				<li>{tec`site/routes/index.tsx`} → {tec`/`}</li>
-				<li>{tec`site/routes/o-dokumentacji/index.tsx`} → {tec`/o-dokumentacji`} (oraz {tec`/o-dokumentacji/`})</li>
-				<li>{tec`site/routes/lang/loci/sandbox/index.tsx`} → {tec`/lang/loci/sandbox`}</li>
+				<li>{tec`site/routes/math/index.tsx`} → {tec`/math`} (oraz {tec`/math/`})</li>
+				<li>{tec`site/routes/notebooks/lang-loci/sandbox/index.tsx`} → {tec`/notebooks/lang-loci/sandbox`}</li>
 			</ul>
 			<ul>
-				<li>Folder bez {tec`index.tsx`} jest tylko członem adresu, np. {tec`site/routes/lang/`}.</li>
+				<li>Folder bez {tec`index.tsx`} jest tylko członem adresu, np. {tec`site/routes/notebooks/`}.</li>
 				<li>Nowa strona = nowy folder z {tec`index.tsx`}. Serwer szuka stron przy starcie; {tec`czytaj-pisz`} restartuje go po każdej zmianie.</li>
 				<li>Domyślny eksport {tec`index.tsx`} to komponent strony. Bez niego serwer nie wystartuje.</li>
 				<li>Strona może wyeksportować {tec`tytul`} — to tytuł karty przeglądarki. Domyślnie „LEKTURA”.</li>
+				<li>
+					Strona może wyeksportować {tec`menu`} — swoje miejsce w menu: {tec`export const menu = menuStrony( { pos: "B1", name: "O LOCI", tag: "1.5" } );`}
+					<ul>
+						<li>
+							{tec`pos`} (wymagane) — pozycja. Człony to ciągi znaków jednego rodzaju: wielkie litery, potem na zmianę cyfry i małe litery. {tec`A1a2`} → A › 1 › a › 2, a{" "}
+							{tec`A12`} → A › 12.
+						</li>
+						<li>Wspólny początek grupuje: {tec`B1`} i {tec`B2`} leżą w grupie {tec`B`}. Kolejność w menu daje pozycja.</li>
+						<li>{tec`name`} — wyświetlana nazwa; bez niej adres strony. {tec`tag`} — numer rozdziału przed nazwą: „1.5:. O LOCI”.</li>
+						<li>Złe {tec`pos`} albo {tec`tag`} to błąd kompilatora. Dwie strony na tej samej pozycji zatrzymują serwer przy starcie.</li>
+						<li>Strona bez {tec`menu`} działa, ale w menu jej nie ma.</li>
+						<li>Grupa bez własnej strony (są {tec`B1`} i {tec`B2`}, nie ma {tec`B`}) nie ma linku; jej napis to pozycja.</li>
+						<li>
+							Każdy poziom to osobna belka pod spodem. Strona otwiera swoją gałąź. Klik w grupę bez linku otwiera jej belkę, ponowny klik ją zamyka. Na początku menu jest {tec`?`}
+							{" "}
+							— mapa stron (strona 404).
+						</li>
+					</ul>
+				</li>
 				<li>Strona 404 powstaje sama. Pokazuje adres, którego nie ma, i mapę wszystkich stron z ich plikami.</li>
 			</ul>
 			<P noindent>Najmniejsza strona:</P>
 			{tecs( "tsx" )`
 // site/routes/przyklad/index.tsx  →  adres /przyklad
 import { P, Title } from "@/site/widget/_ANY.ts";
+import { menuStrony } from "@/web/guidebar-shell.tsx";
 
 export const tytul = "PRZYKŁAD";
+export const menu = menuStrony( { pos: "C", name: "Przykład" } );
 
 export default function WebPage() {
 	return (
@@ -334,8 +358,10 @@ function Style() {
 					{tec`Title`}, dostaje CSS tylko akapitu i tytułu, a nie wszystkich widgetów z beczki.
 				</li>
 				<li>
-					<strong>Warstwy</strong>, od najsłabszej: {tec`shell`} ({tec`web/page-shell.css`}), {tec`widget`} (widgety, wyspy, rendery), {tec`layout`} (sekcje), {tec`route`}{" "}
-					({tec`index.css`} strony). Późniejsza warstwa wygrywa bez względu na siłę selektora. Styl strony zawsze nadpisze styl sekcji, sekcja — komponentu, a komponent — bazę.
+					<strong>Warstwy</strong>, od najsłabszej: {tec`shell`} ({tec`web/page-shell.css`}, {tec`web/guidebar-shell.css`}), {tec`widget`} (widgety, wyspy, rendery), {tec`layout`}
+					{" "}
+					(sekcje), {tec`route`} ({tec`index.css`}{" "}
+					strony). Późniejsza warstwa wygrywa bez względu na siłę selektora. Styl strony zawsze nadpisze styl sekcji, sekcja — komponentu, a komponent — bazę.
 				</li>
 				<li>
 					<strong>{tec`site/static/styles.css`}</strong> jest poza warstwami, więc wygrywa ze wszystkimi. To miejsce na ręczne poprawki.
@@ -470,7 +496,7 @@ function Dodatki() {
 			<Rozdzial>DODATKI</Rozdzial>
 			<ul>
 				<li>
-					<strong>Listwy.</strong> Element z {tec`data-listwa="gora"`} albo {tec`data-listwa="dol"`} (np. {tec`GuideBar`},{" "}
+					<strong>Listwy.</strong> Element z {tec`data-listwa="gora"`} albo {tec`data-listwa="dol"`} (np. menu z {tec`web/guidebar-shell.tsx`},{" "}
 					{tec`FootBar`}) jest mierzony w przeglądarce. Jego wysokość trafia do zmiennych CSS {tec`--listwa-gora`} i {tec`--listwa-dol`}. Z nich {tec`Table`} liczy wiersze{" "}
 					{tec`fill1`}, {tec`fill2`} …: wysokość ekranu między listwami.
 				</li>

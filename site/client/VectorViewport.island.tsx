@@ -311,7 +311,7 @@ export default island(
 		}, [ renderer, paint, scene ] );
 
 		return (
-			<div class="viewport">
+			<div class={cx( "viewport", height === undefined && "viewport-wypelnij" )}>
 				<div
 					ref={pz.box}
 					class={cx( "viewport-stol", pz.locked && "is-locked" )}

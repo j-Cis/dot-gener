@@ -11,7 +11,10 @@
 	box-sizing: border-box; /* ramka wliczona w 100%, bez nadmiaru */
 	--viewport-border: #c7ba041f;
 	border: 1px dotted var(--viewport-border);
-	height: 100%; /*⚠️⚠️⚠️może powodować błedy */
+}
+/* bez height: okno wypełnia rodzica — stół ma height 100%, więc ramka też musi mieć 100% */
+.viewport-wypelnij {
+	height: 100%;
 }
 
 /* stół: przesuwanie i zoom */

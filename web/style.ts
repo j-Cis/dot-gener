@@ -8,6 +8,7 @@
  * CSS strony złożony z plików-rodzeństwa, w warstwach kaskady (od najsłabszej):
  *
  *   shell   web/page-shell.css                      — baza każdej strony
+ *           web/guidebar-shell.css                    — menu każdej strony
  *   widget  X.widget(s).css  w site/widget/**        — komponenty, których strona używa
  *           X.island(s).css  w site/client/**          (ich .tsx jest w grafie importów
  *           X.render(s).css  w site/screen/**           jej index.tsx); plik-rodzeństwo .tsx
@@ -28,7 +29,7 @@ const RODZAJE = [
 	[ "layout", "site/layout/", "section" ],
 ] as const satisfies readonly (readonly [ warstwa: "widget" | "layout", folder: string, rodzaj: string ])[];
 const FOLDERY = RODZAJE.map( ( [ warstwa, folder, rodzaj ] ) => [ warstwa, new URL( folder, ROOT ).href, new RegExp( `\\.${rodzaj}s?\\.tsx$` ) ] as const );
-const SHELL = new URL( "page-shell.css", import.meta.url );
+const SHELL = [ "page-shell.css", "guidebar-shell.css" ].map( ( plik ) => new URL( plik, import.meta.url ) );
 
 /**
  * Beczka: plik `_ANY.ts` z samymi reeksportami (`export * from "./X.widget.tsx";`). Import z beczki
@@ -60,7 +61,7 @@ export async function cssStrony( wejscie: URL, cssTrasy?: URL ): Promise<string>
 		);
 	const czesci = [
 		"@layer shell, widget, layout, route;",
-		warstwa( "shell", [ await czytaj( SHELL ) ] ),
+		warstwa( "shell", await Promise.all( SHELL.map( czytaj ) ) ),
 		warstwa( "widget", await rodzenstwo( "widget" ) ),
 		warstwa( "layout", await rodzenstwo( "layout" ) ),
 		warstwa( "route", [ cssTrasy ? await czytaj( cssTrasy ) : null ] ),

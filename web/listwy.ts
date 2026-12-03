@@ -6,7 +6,7 @@
 
 /**
  * Skrypt dla przeglądarki: sumy wysokości przyklejonych listew → zmienne CSS na <html>:
- *   [data-listwa="gora"] (np. GuideBar) → --listwa-gora
+ *   [data-listwa="gora"] (np. menu z web/guidebar-shell.tsx) → --listwa-gora
  *   [data-listwa="dol"]  (np. FootBar)  → --listwa-dol
  * Z nich Table liczy wiersze "fill…" (wysokość ekranu między listwami). ResizeObserver
  * odświeża wartości, gdy listwa zmieni wysokość (np. pojawi się pasek przewijania).

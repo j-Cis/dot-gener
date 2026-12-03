@@ -37,7 +37,7 @@ export type Granice = { readonly min: Dlugosc; readonly max?: Dlugosc } | { read
  *   "20px", "30%" …   — stały (% liczy się od height tabeli; bez height działa jak "auto")
  *   { min, max }      — auto w granicach
  *   "min"             — minimalny wymagany (min-content)
- *   "fill1"           — wysokość ekranu między listwami (GuideBar u góry, FootBar u dołu);
+ *   "fill1"           — wysokość ekranu między listwami (menu u góry, FootBar u dołu);
  *                       "fill2" — dwa takie ekrany, "fill0.5" — pół
  */
 export type RozmiarWiersza = "auto" | "min" | Dlugosc | Granice | Wypelnienie;

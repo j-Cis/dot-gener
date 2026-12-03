@@ -10,9 +10,10 @@ import { Kotwice } from "@/web/heading-anchors.ts";
 
 import { PRZELADUJ, SKRYPT } from "@/web/refresh.ts";
 import { LISTWY } from "@/web/listwy.ts";
+import { GuidebarShell, type MenuSerwisu } from "@/web/guidebar-shell.tsx";
 
 export function PageShell(
-	{ title, css, children }: { title: string; css?: string; children: ComponentChildren },
+	{ title, css, menu, adres, children }: { title: string; css?: string; menu: MenuSerwisu; adres: string; children: ComponentChildren },
 ) {
 	return (
 		<html lang="pl">
@@ -35,6 +36,8 @@ export function PageShell(
 			</head>
 			{/* świeży zbiór kotwic na każde renderowanie strony: unikalne id nagłówków */}
 			<body>
+				{/* menu z eksportów `menu` stron (web/guidebar-shell.tsx); `adres` otwiera gałąź bieżącej strony */}
+				<GuidebarShell menu={menu} adres={adres} />
 				<Kotwice.Provider value={new Set()}>{children}</Kotwice.Provider>
 			</body>
 		</html>

@@ -22,8 +22,9 @@
 .title {
 	position: relative;
 	scroll-margin-top: 1rem; /* po skoku do #id nagłówek nie dotyka krawędzi */
-	padding-inline: 0.25em;
-	margin-inline: -0.25em;
+	/* tło wystaje tylko na początku linii (start); wystawanie na końcu (end) dawało pasek przewijania w komórce Table (overflow: auto) */
+	padding-inline-start: 0.25em;
+	margin-inline-start: -0.25em;
 	border-radius: 0.25rem;
 	transition: background-color 0.15s;
 }
