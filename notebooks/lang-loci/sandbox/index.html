@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>LEKTURA</title><link rel="icon" href="/dot-gener/favicon.ico"/><link rel="stylesheet" href="https://esm.sh/katex@0.19.1/dist/katex.min.css"/><style>@layer shell, widget, layout, route;
+@layer shell {
+/*
+ * @project-metadata
+ * Path: web/page-shell.css
+ * Author: Jan Roman Cisowski
+ * ORCID: https://orcid.org/0009-0009-2907-3792
+ * Repository: https://github.com/j-Cis/dot-gener
+ */
+
+html,
+body {
+	background-color: #101116;
+	color: #cfcfd0;
+	color-scheme: dark;
+}
+
+body {
+	margin: 0;
+	font-family: system-ui, sans-serif;
+}
+
+.page {
+	max-width: 54rem;
+	margin: 0 auto;
+	padding: 2rem 1rem;
+}
+/* web/strona404.tsx — mapa stron na stronie 404 */
+.mapa-stron {
+	line-height: 1.8;
+	& ul {
+		padding-inline-start: 1.5rem;
+	}
+}
+.mapa-stron-plik,
+.mapa-stron-folder {
+	color: #6b7280;
+	font-family: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+	font-size: 0.85em;
+}
+.mapa-stron-plik {
+	margin-inline-start: 0.5rem;
+}
+
+/*
+ * @project-metadata
+ * Path: web/guidebar-shell.css
+ * Author: Jan Roman Cisowski
+ * ORCID: https://orcid.org/0009-0009-2907-3792
+ * Repository: https://github.com/j-Cis/dot-gener
+ */
+
+/* web/guidebar-shell.tsx — menu: belka główna i belki otwartej gałęzi pod nią */
+.guidebar {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	/* szerokość treści strony (.page: 54rem i po 1rem odstępu na wąskim ekranie) */
+	width: min(54rem, 100% - 2rem);
+	margin-inline: auto;
+	/* półprzezroczyste tło strony + rozmycie treści przewijanej pod menu */
+	background-color: rgb(16 17 22 / 0.75);
+	backdrop-filter: blur(12px) saturate(1.4);
+	border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.guidebar-belka {
+	display: flex;
+	flex-direction: row;
+	gap: 0.25rem;
+	overflow-x: auto;
+	white-space: nowrap;
+	padding: 0.5rem 1rem;
+	/* każdy poziom niżej trochę jaśniejszy; otwarta zakładka ma kolor belki pod nią */
+	background-color: rgb(255 255 255 / calc(var(--glebokosc, 0) * 0.04));
+	/* cienki ciemny pasek przewijania; dojechanie do końca belki nie przewija strony */
+	scrollbar-width: thin;
+	scrollbar-color: #3a3d4a transparent;
+	overscroll-behavior-x: contain;
+	/* przy przewijaniu belka zatrzymuje się na początku elementu */
+	scroll-snap-type: x proximity;
+	scroll-padding-inline: 1rem;
+
+	&[hidden] {
+		display: none;
+	}
+
+	& a,
+	& button {
+		flex: none;
+		scroll-snap-align: start;
+		padding: 0.35rem 0.8rem;
+		border: 0;
+		border-radius: 999px;
+		background: none;
+		color: #9a9ba3;
+		font: inherit;
+		font-size: 0.9rem;
+		font-weight: 500;
+		text-decoration: none;
+		cursor: pointer;
+		transition: color 0.15s, background-color 0.15s;
+	}
+	& a:hover,
+	& button:hover {
+		color: #e4e4e6;
+		background-color: rgb(255 255 255 / 0.06);
+	}
+	& a:focus-visible,
+	& button:focus-visible {
+		outline: 2px solid #4f85d8;
+		outline-offset: -2px;
+	}
+	/* bieżąca strona */
+	& [aria-current="page"] {
+		color: #fff;
+		background-color: rgb(79 133 216 / 0.22);
+		box-shadow: inset 0 0 0 1px rgb(79 133 216 / 0.45);
+	}
+	/* otwarta grupa: zakładka zlana z belką pod nią (sięga do dolnej krawędzi swojej belki) */
+	& .guidebar-otwarty,
+	& .guidebar-otwarty:hover {
+		margin-bottom: -0.5rem;
+		padding-bottom: calc(0.35rem + 0.5rem);
+		border-radius: 0.5rem 0.5rem 0 0;
+		color: #e4e4e6;
+		background-color: rgb(255 255 255 / 0.04);
+	}
+	& .guidebar-otwarty[aria-current="page"] {
+		color: #fff;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.guidebar-belka a,
+	.guidebar-belka button {
+		transition: none;
+	}
+}
+
+}
+@layer widget {
+/*
+ * @project-metadata
+ * Path: site/client/VectorViewport.island.css
+ * Author: Jan Roman Cisowski
+ * ORCID: https://orcid.org/0009-0009-2907-3792
+ * Repository: https://github.com/j-Cis/dot-gener
+ */
+
+/* VectorViewport.island.tsx — obramowanie */
+.viewport {
+	box-sizing: border-box; /* ramka wliczona w 100%, bez nadmiaru */
+	--viewport-border: #c7ba041f;
+	border: 1px dotted var(--viewport-border);
+}
+/* bez height: okno wypełnia rodzica — stół ma height 100%, więc ramka też musi mieć 100% */
+.viewport-wypelnij {
+	height: 100%;
+}
+
+/* stół: przesuwanie i zoom */
+.viewport-stol {
+	position: relative;
+	overflow: hidden;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+}
+.viewport-stol:active {
+	cursor: grabbing;
+}
+.viewport-stol.is-locked {
+	cursor: default;
+	touch-action: pan-y;
+}
+.viewport-stol.is-locked:active {
+	cursor: default;
+}
+
+/* renderer SVG */
+.viewport-tresc {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: max-content;
+	transform-origin: 0 0;
+}
+.viewport-tresc svg {
+	display: block;
+}
+
+/* renderer Canvas */
+.viewport-plotno {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.viewport-zamek {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 2;
+	padding: 4px 8px;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.85);
+	cursor: pointer;
+	font-size: 16px;
+	line-height: 1;
+}
+
+/*
+ * @project-metadata
+ * Path: site/screen/Dotx.render.css
+ * Author: Jan Roman Cisowski
+ * ORCID: https://orcid.org/0009-0009-2907-3792
+ * Repository: https://github.com/j-Cis/dot-gener
+ */
+
+/*
+ * @project-metadata
+ * Path: site/widget/Table.widget.css
+ * Author: Jan Roman Cisowski
+ * ORCID: https://orcid.org/0009-0009-2907-3792
+ * Repository: https://github.com/j-Cis/dot-gener
+ */
+
+/* Table.widget.tsx — siatka (CSS grid) w oknie przewijania */
+.tabela {
+	/* okno: szerokość strony; przewija, gdy siatka jest szersza (width > 100%) albo wyższa niż height */
+	overflow: auto;
+	max-width: 100%;
+}
+.tabela-siatka {
+	display: grid;
+	/* ścieżki od początku — wiersze "auto" nie rozciągają się, gdy okno (height) jest wyższe niż treść */
+	justify-content: start;
+	align-content: start;
+}
+.tabela-box {
+	/* nagłówek + treść; kierunek zależy od strony nagłówka */
+	display: flex;
+	flex-direction: column;
+}
+.tabela-box-N {
+	flex-direction: column;
+}
+.tabela-box-S {
+	flex-direction: column-reverse;
+}
+.tabela-box-W {
+	flex-direction: row;
+}
+.tabela-box-E {
+	flex-direction: row-reverse;
+}
+.tabela-naglowek {
+	display: flex;
+	flex: none;
+	padding: 0.25rem 0.5rem;
+	font-weight: 600;
+	background-color: rgb(255 255 255 / 0.04);
+}
+.tabela-box-W > .tabela-naglowek,
+.tabela-box-E > .tabela-naglowek {
+	/* nagłówek z boku: start/center/end działa w pionie */
+	flex-direction: column;
+}
+.tabela-naglowek-start {
+	justify-content: flex-start;
+	text-align: start;
+}
+.tabela-naglowek-center {
+	justify-content: center;
+	text-align: center;
+}
+.tabela-naglowek-end {
+	justify-content: flex-end;
+	text-align: end;
+}
+.tabela-obrot-prawo {
+	/* o 90° w prawo: czytamy z góry na dół */
+	writing-mode: vertical-rl;
+}
+.tabela-obrot-lewo {
+	/* o 90° w lewo: czytamy z dołu do góry */
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+}
+.tabela-tresc {
+	/* treść większa niż obszar (np. stała wysokość wiersza) przewija się w obszarze */
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+	overflow: auto;
+	/* zapas na dół chipów kodu (code.tec) w ostatniej linii: mieszczą się w paddingu, bez paska */
+	padding-block-end: 0.2em;
+}
+
+}</style><link rel="stylesheet" href="/dot-gener/styles.css"/><script type="importmap">{"imports":{"@/":"/dot-gener/","preact":"https://esm.sh/preact@11.2.0","preact/":"https://esm.sh/preact@11.2.0/","@preact/signals":"https://esm.sh/@preact/signals@2.11.4","@preact/signals/":"https://esm.sh/@preact/signals@2.11.4/","@preact/signals-core":"https://esm.sh/@preact/signals-core@1.14.5","@preact/signals-core/":"https://esm.sh/@preact/signals-core@1.14.5/","highlight.js/":"https://esm.sh/highlight.js@11.12.0/","@/site/client/VectorViewport.island.tsx":"/dot-gener/site/client/VectorViewport.island.tsx.js","/site/client/VectorViewport.island.tsx":"/dot-gener/site/client/VectorViewport.island.tsx.js","/dot-gener/site/client/VectorViewport.island.tsx":"/dot-gener/site/client/VectorViewport.island.tsx.js","@/site/screen/Loci.render.tsx":"/dot-gener/site/screen/Loci.render.tsx.js","/site/screen/Loci.render.tsx":"/dot-gener/site/screen/Loci.render.tsx.js","/dot-gener/site/screen/Loci.render.tsx":"/dot-gener/site/screen/Loci.render.tsx.js","@/site/screen/loci/render-canvas.ts":"/dot-gener/site/screen/loci/render-canvas.ts.js","/site/screen/loci/render-canvas.ts":"/dot-gener/site/screen/loci/render-canvas.ts.js","/dot-gener/site/screen/loci/render-canvas.ts":"/dot-gener/site/screen/loci/render-canvas.ts.js","@/site/screen/loci/render-wspolne.ts":"/dot-gener/site/screen/loci/render-wspolne.ts.js","/site/screen/loci/render-wspolne.ts":"/dot-gener/site/screen/loci/render-wspolne.ts.js","/dot-gener/site/screen/loci/render-wspolne.ts":"/dot-gener/site/screen/loci/render-wspolne.ts.js","@/site/screen/loci/interpreter/csax.ts":"/dot-gener/site/screen/loci/interpreter/csax.ts.js","/site/screen/loci/interpreter/csax.ts":"/dot-gener/site/screen/loci/interpreter/csax.ts.js","/dot-gener/site/screen/loci/interpreter/csax.ts":"/dot-gener/site/screen/loci/interpreter/csax.ts.js","@/site/screen/loci/interpreter/geometry.ts":"/dot-gener/site/screen/loci/interpreter/geometry.ts.js","/site/screen/loci/interpreter/geometry.ts":"/dot-gener/site/screen/loci/interpreter/geometry.ts.js","/dot-gener/site/screen/loci/interpreter/geometry.ts":"/dot-gener/site/screen/loci/interpreter/geometry.ts.js","@/site/screen/loci/render-svg.tsx":"/dot-gener/site/screen/loci/render-svg.tsx.js","/site/screen/loci/render-svg.tsx":"/dot-gener/site/screen/loci/render-svg.tsx.js","/dot-gener/site/screen/loci/render-svg.tsx":"/dot-gener/site/screen/loci/render-svg.tsx.js","@/site/screen/loci/interpreter/model.ts":"/dot-gener/site/screen/loci/interpreter/model.ts.js","/site/screen/loci/interpreter/model.ts":"/dot-gener/site/screen/loci/interpreter/model.ts.js","/dot-gener/site/screen/loci/interpreter/model.ts":"/dot-gener/site/screen/loci/interpreter/model.ts.js","@/site/screen/loci/interpreter/check.ts":"/dot-gener/site/screen/loci/interpreter/check.ts.js","/site/screen/loci/interpreter/check.ts":"/dot-gener/site/screen/loci/interpreter/check.ts.js","/dot-gener/site/screen/loci/interpreter/check.ts":"/dot-gener/site/screen/loci/interpreter/check.ts.js","@/site/screen/loci/interpreter/v.ts":"/dot-gener/site/screen/loci/interpreter/v.ts.js","/site/screen/loci/interpreter/v.ts":"/dot-gener/site/screen/loci/interpreter/v.ts.js","/dot-gener/site/screen/loci/interpreter/v.ts":"/dot-gener/site/screen/loci/interpreter/v.ts.js","@/site/screen/loci/interpreter/var.ts":"/dot-gener/site/screen/loci/interpreter/var.ts.js","/site/screen/loci/interpreter/var.ts":"/dot-gener/site/screen/loci/interpreter/var.ts.js","/dot-gener/site/screen/loci/interpreter/var.ts":"/dot-gener/site/screen/loci/interpreter/var.ts.js","@/site/screen/loci/interpreter/fn.ts":"/dot-gener/site/screen/loci/interpreter/fn.ts.js","/site/screen/loci/interpreter/fn.ts":"/dot-gener/site/screen/loci/interpreter/fn.ts.js","/dot-gener/site/screen/loci/interpreter/fn.ts":"/dot-gener/site/screen/loci/interpreter/fn.ts.js","@/site/screen/loci/interpreter/p.ts":"/dot-gener/site/screen/loci/interpreter/p.ts.js","/site/screen/loci/interpreter/p.ts":"/dot-gener/site/screen/loci/interpreter/p.ts.js","/dot-gener/site/screen/loci/interpreter/p.ts":"/dot-gener/site/screen/loci/interpreter/p.ts.js","@/site/screen/loci/interpreter/csbi.ts":"/dot-gener/site/screen/loci/interpreter/csbi.ts.js","/site/screen/loci/interpreter/csbi.ts":"/dot-gener/site/screen/loci/interpreter/csbi.ts.js","/dot-gener/site/screen/loci/interpreter/csbi.ts":"/dot-gener/site/screen/loci/interpreter/csbi.ts.js","@/site/screen/loci/interpreter/body.ts":"/dot-gener/site/screen/loci/interpreter/body.ts.js","/site/screen/loci/interpreter/body.ts":"/dot-gener/site/screen/loci/interpreter/body.ts.js","/dot-gener/site/screen/loci/interpreter/body.ts":"/dot-gener/site/screen/loci/interpreter/body.ts.js","@/site/common/lang/loci/element/LOCIBodyElement.ts":"/dot-gener/site/common/lang/loci/element/LOCIBodyElement.ts.js","/site/common/lang/loci/element/LOCIBodyElement.ts":"/dot-gener/site/common/lang/loci/element/LOCIBodyElement.ts.js","/dot-gener/site/common/lang/loci/element/LOCIBodyElement.ts":"/dot-gener/site/common/lang/loci/element/LOCIBodyElement.ts.js","@/site/common/lang/loci/tags.ts":"/dot-gener/site/common/lang/loci/tags.ts.js","/site/common/lang/loci/tags.ts":"/dot-gener/site/common/lang/loci/tags.ts.js","/dot-gener/site/common/lang/loci/tags.ts":"/dot-gener/site/common/lang/loci/tags.ts.js","@/site/common/lang/loci/element/curve/LOCIVElement.ts":"/dot-gener/site/common/lang/loci/element/curve/LOCIVElement.ts.js","/site/common/lang/loci/element/curve/LOCIVElement.ts":"/dot-gener/site/common/lang/loci/element/curve/LOCIVElement.ts.js","/dot-gener/site/common/lang/loci/element/curve/LOCIVElement.ts":"/dot-gener/site/common/lang/loci/element/curve/LOCIVElement.ts.js","@/site/common/lang/loci/element/def/LOCIVarElement.ts":"/dot-gener/site/common/lang/loci/element/def/LOCIVarElement.ts.js","/site/common/lang/loci/element/def/LOCIVarElement.ts":"/dot-gener/site/common/lang/loci/element/def/LOCIVarElement.ts.js","/dot-gener/site/common/lang/loci/element/def/LOCIVarElement.ts":"/dot-gener/site/common/lang/loci/element/def/LOCIVarElement.ts.js","@/site/common/lang/loci/element/def/LOCIFnElement.ts":"/dot-gener/site/common/lang/loci/element/def/LOCIFnElement.ts.js","/site/common/lang/loci/element/def/LOCIFnElement.ts":"/dot-gener/site/common/lang/loci/element/def/LOCIFnElement.ts.js","/dot-gener/site/common/lang/loci/element/def/LOCIFnElement.ts":"/dot-gener/site/common/lang/loci/element/def/LOCIFnElement.ts.js","@/site/common/lang/loci/element/datum/LOCIPElement.ts":"/dot-gener/site/common/lang/loci/element/datum/LOCIPElement.ts.js","/site/common/lang/loci/element/datum/LOCIPElement.ts":"/dot-gener/site/common/lang/loci/element/datum/LOCIPElement.ts.js","/dot-gener/site/common/lang/loci/element/datum/LOCIPElement.ts":"/dot-gener/site/common/lang/loci/element/datum/LOCIPElement.ts.js","@/site/common/lang/loci/element/datum/LOCICsbiElement.ts":"/dot-gener/site/common/lang/loci/element/datum/LOCICsbiElement.ts.js","/site/common/lang/loci/element/datum/LOCICsbiElement.ts":"/dot-gener/site/common/lang/loci/element/datum/LOCICsbiElement.ts.js","/dot-gener/site/common/lang/loci/element/datum/LOCICsbiElement.ts":"/dot-gener/site/common/lang/loci/element/datum/LOCICsbiElement.ts.js","@/site/common/lang/loci/element/datum/LOCICsaxElement.ts":"/dot-gener/site/common/lang/loci/element/datum/LOCICsaxElement.ts.js","/site/common/lang/loci/element/datum/LOCICsaxElement.ts":"/dot-gener/site/common/lang/loci/element/datum/LOCICsaxElement.ts.js","/dot-gener/site/common/lang/loci/element/datum/LOCICsaxElement.ts":"/dot-gener/site/common/lang/loci/element/datum/LOCICsaxElement.ts.js","@/site/screen/Dotx.render.tsx":"/dot-gener/site/screen/Dotx.render.tsx.js","/site/screen/Dotx.render.tsx":"/dot-gener/site/screen/Dotx.render.tsx.js","/dot-gener/site/screen/Dotx.render.tsx":"/dot-gener/site/screen/Dotx.render.tsx.js","@/site/screen/dotx/render-canvas.ts":"/dot-gener/site/screen/dotx/render-canvas.ts.js","/site/screen/dotx/render-canvas.ts":"/dot-gener/site/screen/dotx/render-canvas.ts.js","/dot-gener/site/screen/dotx/render-canvas.ts":"/dot-gener/site/screen/dotx/render-canvas.ts.js","@/site/screen/dotx/render-svg.tsx":"/dot-gener/site/screen/dotx/render-svg.tsx.js","/site/screen/dotx/render-svg.tsx":"/dot-gener/site/screen/dotx/render-svg.tsx.js","/dot-gener/site/screen/dotx/render-svg.tsx":"/dot-gener/site/screen/dotx/render-svg.tsx.js","@/site/common/lang/dotx/layout.ts":"/dot-gener/site/common/lang/dotx/layout.ts.js","/site/common/lang/dotx/layout.ts":"/dot-gener/site/common/lang/dotx/layout.ts.js","/dot-gener/site/common/lang/dotx/layout.ts":"/dot-gener/site/common/lang/dotx/layout.ts.js","@/site/common/drafts/compass.ts":"/dot-gener/site/common/drafts/compass.ts.js","/site/common/drafts/compass.ts":"/dot-gener/site/common/drafts/compass.ts.js","/dot-gener/site/common/drafts/compass.ts":"/dot-gener/site/common/drafts/compass.ts.js","@/site/client/hooks/pan-zoom.ts":"/dot-gener/site/client/hooks/pan-zoom.ts.js","/site/client/hooks/pan-zoom.ts":"/dot-gener/site/client/hooks/pan-zoom.ts.js","/dot-gener/site/client/hooks/pan-zoom.ts":"/dot-gener/site/client/hooks/pan-zoom.ts.js","@/site/client/registries/for-island-canvas.ts":"/dot-gener/site/client/registries/for-island-canvas.ts.js","/site/client/registries/for-island-canvas.ts":"/dot-gener/site/client/registries/for-island-canvas.ts.js","/dot-gener/site/client/registries/for-island-canvas.ts":"/dot-gener/site/client/registries/for-island-canvas.ts.js","@/site/client/registries/for-island-svg.ts":"/dot-gener/site/client/registries/for-island-svg.ts.js","/site/client/registries/for-island-svg.ts":"/dot-gener/site/client/registries/for-island-svg.ts.js","/dot-gener/site/client/registries/for-island-svg.ts":"/dot-gener/site/client/registries/for-island-svg.ts.js","@/site/common/css/cx.ts":"/dot-gener/site/common/css/cx.ts.js","/site/common/css/cx.ts":"/dot-gener/site/common/css/cx.ts.js","/dot-gener/site/common/css/cx.ts":"/dot-gener/site/common/css/cx.ts.js","@/web/island.ts":"/dot-gener/web/island.ts.js","/web/island.ts":"/dot-gener/web/island.ts.js","/dot-gener/web/island.ts":"/dot-gener/web/island.ts.js","@/web/client.ts":"/dot-gener/web/client.ts.js","/web/client.ts":"/dot-gener/web/client.ts.js","/dot-gener/web/client.ts":"/dot-gener/web/client.ts.js"}}</script><script type="module" src="/dot-gener/web/client.ts.js"></script><script>(()=>{const r=document.documentElement;const ustaw=()=>{for(const s of["gora","dol"]){let h=0;for(const e of document.querySelectorAll('[data-listwa="'+s+'"]'))h+=e.getBoundingClientRect().height;r.style.setProperty("--listwa-"+s,h+"px");}};addEventListener("DOMContentLoaded",()=>{const o=new ResizeObserver(ustaw);for(const e of document.querySelectorAll("[data-listwa]"))o.observe(e,{box:"border-box"});ustaw();});})();</script></head><body><nav class="guidebar" aria-label="Menu stron" data-listwa="gora"><div class="guidebar-belka" data-grupa style="--glebokosc: 0"><a href="/dot-gener/404" class="guidebar-mapa" title="Mapa stron">?</a><a href="/dot-gener/" data-pos="A">1.0:. 🏠</a><a href="/dot-gener/math" data-pos="B">2.0:. 🧮Wzory</a><a href="/dot-gener/notebooks" data-pos="C" class="guidebar-otwarty">3.0:. 📚Składniki</a></div><div class="guidebar-belka" data-grupa="C" style="--glebokosc: 1"><a href="/dot-gener/notebooks/framework" data-pos="C1">3.1:. Framework</a><a href="/dot-gener/notebooks/generator-dot" data-pos="C2">3.2:. Generator Dot</a><a href="/dot-gener/notebooks/lang-dotx" data-pos="C3">3.3:. O DOTX</a><a href="/dot-gener/notebooks/lang-loci" data-pos="C4" class="guidebar-otwarty">3.4:. O LOCI</a></div><div class="guidebar-belka" data-grupa="C4" style="--glebokosc: 2"><a href="/dot-gener/notebooks/lang-loci/sandbox" data-pos="C4a" aria-current="page">3.4.1:. LOCI-SANDBOX</a></div></nav><script>(()=>{const nav=document.currentScript.previousElementSibling;const czlony=p=>p.match(/[A-Z]+|[0-9]+|[a-z]+/g)||[];const otworz=p=>{const c=czlony(p);const s=new Set(c.map((_,i)=>c.slice(0,i+1).join("")));for(const b of nav.querySelectorAll(".guidebar-belka"))b.hidden=b.dataset.grupa!==""&&!s.has(b.dataset.grupa);for(const e of nav.querySelectorAll("[data-pos]")){const o=s.has(e.dataset.pos)&&nav.querySelector('.guidebar-belka[data-grupa="'+e.dataset.pos+'"]')!==null;e.classList.toggle("guidebar-otwarty",o);if(e.localName==="button")e.setAttribute("aria-expanded",String(o));}};const biezaca=nav.querySelector('[aria-current="page"][data-pos]')?.dataset.pos??"";nav.addEventListener("click",e=>{const b=e.target.closest("button[data-pos]");if(!b)return;const p=b.dataset.pos;const c=czlony(biezaca);const wGrupie=c.some((_,i)=>c.slice(0,i+1).join("")===p);otworz(b.classList.contains("guidebar-otwarty")?czlony(p).slice(0,-1).join(""):wGrupie?biezaca:p);});})();</script><main class="page"><div class="tabela"><div class="tabela-siatka" style="width: 100%; grid-template-columns: minmax(0, 1fr); grid-template-rows: calc(100dvh - var(--listwa-gora, 0px) - var(--listwa-dol, 0px)) calc(100dvh - var(--listwa-gora, 0px) - var(--listwa-dol, 0px)); column-gap: 0.5rem; row-gap: 0.5rem"><div class="tabela-box" style="grid-column: 1 / -1; grid-row: 1 / 2"><div class="tabela-tresc"><div data-island="/site/client/VectorViewport.island.tsx" data-props="{&quot;renderer&quot;:&quot;SVG&quot;}" style="display:contents"><div class="viewport viewport-wypelnij"><div class="viewport-stol is-locked" style="width:100%;height:100%;min-height:200px;"><button type="button" class="viewport-zamek" aria-label="Odblokuj stół" title="Odblokuj przesuwanie i zoom">🔒</button><div class="viewport-tresc"><div data-island-slot style="display:contents"><svg class="loci" xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-100 -100 200 200" style="overflow:visible;"><g transform="scale(1,-1)"><polyline id="v0" class="loci-v" points="-90,10 -80,60 -60,30 -40,70 -30,10" fill="none" stroke="#cfcfd0" stroke-width="1" stroke-linejoin="round"></polyline><polygon id="v1" class="loci-v" points="10,10 20,60 40,30 60,70 70,10" fill="none" stroke="#EF9F27" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 3"></polygon><polyline id="v2" class="loci-v" points="-90,-80 -80,-30 -60,-60 -40,-20 -30,-80" fill="#5DCAA5" fill-opacity="0.3" stroke="#5DCAA5" stroke-width="2" stroke-linejoin="round"></polyline><polygon id="v3" class="loci-v" points="10.418890660015824,-59.088465180732484 45.01539671373631,-77.93339501590405 42.42640687119285,-42.426406871192846 77.95170940902572,-44.9836748188808 59.088465180732484,-10.418890660015819" fill="#ED93B1" fill-opacity="0.3" stroke="#ED93B1" stroke-width="1" stroke-linejoin="round"></polygon><polygon id="v4" class="loci-v" points="14.760095101689085,83.70865900603768 5.8170722959499274e-15,95 -14.760095101689076,83.70865900603768" fill="none" stroke="#cfcfd0" stroke-width="1" stroke-linejoin="round" stroke-dasharray="1 2"></polygon><g id="csax0" class="loci-csax" transform="translate(0 0) rotate(0)"><g class="loci-polos" transform="rotate(0)"><line x1="0" y1="0" x2="100" y2="0" stroke="#e5484d" style="stroke-width:calc(1.5px / var(--vv-s, 1));stroke-dasharray:calc(6px / var(--vv-s, 1)) calc(4px / var(--vv-s, 1));"></line><g transform="translate(100 0)"><path d="M0 0 L-10 3.5 L-10 -3.5 Z" fill="#e5484d" style="transform:scale(calc(1 / var(--vv-s, 1)));"></path></g></g><g class="loci-polos" transform="rotate(90)"><line x1="0" y1="0" x2="100" y2="0" stroke="#46a758" style="stroke-width:calc(1.5px / var(--vv-s, 1));stroke-dasharray:calc(6px / var(--vv-s, 1)) calc(4px / var(--vv-s, 1));"></line><g transform="translate(100 0)"><path d="M0 0 L-10 3.5 L-10 -3.5 Z" fill="#46a758" style="transform:scale(calc(1 / var(--vv-s, 1)));"></path></g></g><g class="loci-polos" transform="rotate(180)"><line x1="0" y1="0" x2="100" y2="0" stroke="#6b7280" style="stroke-width:calc(1px / var(--vv-s, 1));stroke-dasharray:calc(6px / var(--vv-s, 1)) calc(4px / var(--vv-s, 1));"></line></g><g class="loci-polos" transform="rotate(270)"><line x1="0" y1="0" x2="100" y2="0" stroke="#6b7280" style="stroke-width:calc(1px / var(--vv-s, 1));stroke-dasharray:calc(6px / var(--vv-s, 1)) calc(4px / var(--vv-s, 1));"></line></g><g class="loci-punkt" style="transform:scale(calc(1 / var(--vv-s, 1)));" stroke="#cfcfd0" stroke-width="1" fill="none"><line x1="-6" y1="0" x2="6" y2="0"></line><line x1="-5.79555495773441" y1="-1.5529142706151244" x2="5.79555495773441" y2="1.5529142706151244"></line><line x1="-5.196152422706632" y1="-2.9999999999999996" x2="5.196152422706632" y2="2.9999999999999996"></line><line x1="-4.242640687119286" y1="-4.242640687119285" x2="4.242640687119286" y2="4.242640687119285"></line><line x1="-3.000000000000001" y1="-5.196152422706632" x2="3.000000000000001" y2="5.196152422706632"></line><line x1="-1.5529142706151244" y1="-5.79555495773441" x2="1.5529142706151244" y2="5.79555495773441"></line><line x1="-3.6739403974420594e-16" y1="-6" x2="3.6739403974420594e-16" y2="6"></line><line x1="1.552914270615125" y1="-5.79555495773441" x2="-1.552914270615125" y2="5.79555495773441"></line><line x1="2.9999999999999987" y1="-5.196152422706632" x2="-2.9999999999999987" y2="5.196152422706632"></line><line x1="4.242640687119285" y1="-4.242640687119286" x2="-4.242640687119285" y2="4.242640687119286"></line><line x1="5.196152422706632" y1="-2.9999999999999996" x2="-5.196152422706632" y2="2.9999999999999996"></line><line x1="5.795554957734409" y1="-1.5529142706151262" x2="-5.795554957734409" y2="1.5529142706151262"></line></g></g><g id="p0" class="loci-p" transform="translate(-90 10)"><g class="loci-punkt" style="transform:scale(calc(1 / var(--vv-s, 1)));" stroke="#cfcfd0" stroke-width="1" fill="none"><line x1="-6" y1="0" x2="6" y2="0"></line><line x1="-5.79555495773441" y1="-1.5529142706151244" x2="5.79555495773441" y2="1.5529142706151244"></line><line x1="-5.196152422706632" y1="-2.9999999999999996" x2="5.196152422706632" y2="2.9999999999999996"></line><line x1="-4.242640687119286" y1="-4.242640687119285" x2="4.242640687119286" y2="4.242640687119285"></line><line x1="-3.000000000000001" y1="-5.196152422706632" x2="3.000000000000001" y2="5.196152422706632"></line><line x1="-1.5529142706151244" y1="-5.79555495773441" x2="1.5529142706151244" y2="5.79555495773441"></line><line x1="-3.6739403974420594e-16" y1="-6" x2="3.6739403974420594e-16" y2="6"></line><line x1="1.552914270615125" y1="-5.79555495773441" x2="-1.552914270615125" y2="5.79555495773441"></line><line x1="2.9999999999999987" y1="-5.196152422706632" x2="-2.9999999999999987" y2="5.196152422706632"></line><line x1="4.242640687119285" y1="-4.242640687119286" x2="-4.242640687119285" y2="4.242640687119286"></line><line x1="5.196152422706632" y1="-2.9999999999999996" x2="-5.196152422706632" y2="2.9999999999999996"></line><line x1="5.795554957734409" y1="-1.5529142706151262" x2="-5.795554957734409" y2="1.5529142706151262"></line></g></g><g id="p1" class="loci-p" transform="translate(-80 60)"><g class="loci-punkt" style="transform:scale(calc(1 / var(--vv-s, 1)));" stroke="#cfcfd0" stroke-width="1" fill="none"><line x1="-6" y1="0" x2="6" y2="0"></line><line x1="-5.79555495773441" y1="-1.5529142706151244" x2="5.79555495773441" y2="1.5529142706151244"></line><line x1="-5.196152422706632" y1="-2.9999999999999996" x2="5.196152422706632" y2="2.9999999999999996"></line><line x1="-4.242640687119286" y1="-4.242640687119285" x2="4.242640687119286" y2="4.242640687119285"></line><line x1="-3.000000000000001" y1="-5.196152422706632" x2="3.000000000000001" y2="5.196152422706632"></line><line x1="-1.5529142706151244" y1="-5.79555495773441" x2="1.5529142706151244" y2="5.79555495773441"></line><line x1="-3.6739403974420594e-16" y1="-6" x2="3.6739403974420594e-16" y2="6"></line><line x1="1.552914270615125" y1="-5.79555495773441" x2="-1.552914270615125" y2="5.79555495773441"></line><line x1="2.9999999999999987" y1="-5.196152422706632" x2="-2.9999999999999987" y2="5.196152422706632"></line><line x1="4.242640687119285" y1="-4.242640687119286" x2="-4.242640687119285" y2="4.242640687119286"></line><line x1="5.196152422706632" y1="-2.9999999999999996" x2="-5.196152422706632" y2="2.9999999999999996"></line><line x1="5.795554957734409" y1="-1.5529142706151262" x2="-5.795554957734409" y2="1.5529142706151262"></line></g></g><g id="p2" class="loci-p" transform="translate(-60 30)"><g class="loci-punkt" style="transform:scale(calc(1 / var(--vv-s, 1)));" stroke="#cfcfd0" stroke-width="1" fill="none"><line x1="-6" y1="0" x2="6" y2="0"></line><line x1="-5.79555495773441" y1="-1.5529142706151244" x2="5.79555495773441" y2="1.5529142706151244"></line><line x1="-5.196152422706632" y1="-2.9999999999999996" x2="5.196152422706632" y2="2.9999999999999996"></line><line x1="-4.242640687119286" y1="-4.242640687119285" x2="4.242640687119286" y2="4.242640687119285"></line><line x1="-3.000000000000001" y1="-5.196152422706632" x2="3.000000000000001" y2="5.196152422706632"></line><line x1="-1.5529142706151244" y1="-5.79555495773441" x2="1.5529142706151244" y2="5.79555495773441"></line><line x1="-3.6739403974420594e-16" y1="-6" x2="3.6739403974420594e-16" y2="6"></line><line x1="1.552914270615125" y1="-5.79555495773441" x2="-1.552914270615125" y2="5.79555495773441"></line><line x1="2.9999999999999987" y1="-5.196152422706632" x2="-2.9999999999999987" y2="5.196152422706632"></line><line x1="4.242640687119285" y1="-4.242640687119286" x2="-4.242640687119285" y2="4.242640687119286"></line><line x1="5.196152422706632" y1="-2.9999999999999996" x2="-5.196152422706632" y2="2.9999999999999996"></line><line x1="5.795554957734409" y1="-1.5529142706151262" x2="-5.795554957734409" y2="1.5529142706151262"></line></g></g><g id="p3" class="loci-p" transform="translate(-40 70)"><g class="loci-punkt" style="transform:scale(calc(1 / var(--vv-s, 1)));" stroke="#cfcfd0" stroke-width="1" fill="none"><line x1="-6" y1="0" x2="6" y2="0"></line><line x1="-5.79555495773441" y1="-1.5529142706151244" x2="5.79555495773441" y2="1.5529142706151244"></line><line x1="-5.196152422706632" y1="-2.9999999999999996" x2="5.196152422706632" y2="2.9999999999999996"></line><line x1="-4.242640687119286" y1="-4.242640687119285" x2="4.242640687119286" y2="4.242640687119285"></line><line x1="-3.000000000000001" y1="-5.196152422706632" x2="3.000000000000001" y2="5.196152422706632"></line><line x1="-1.5529142706151244" y1="-5.79555495773441" x2="1.5529142706151244" y2="5.79555495773441"></line><line x1="-3.6739403974420594e-16" y1="-6" x2="3.6739403974420594e-16" y2="6"></line><line x1="1.552914270615125" y1="-5.79555495773441" x2="-1.552914270615125" y2="5.79555495773441"></line><line x1="2.9999999999999987" y1="-5.196152422706632" x2="-2.9999999999999987" y2="5.196152422706632"></line><line x1="4.242640687119285" y1="-4.242640687119286" x2="-4.242640687119285" y2="4.242640687119286"></line><line x1="5.196152422706632" y1="-2.9999999999999996" x2="-5.196152422706632" y2="2.9999999999999996"></line><line x1="5.795554957734409" y1="-1.5529142706151262" x2="-5.795554957734409" y2="1.5529142706151262"></line></g></g><g id="p4" class="loci-p" transform="translate(-30 10)"><g class="loci-punkt" style="transform:scale(calc(1 / var(--vv-s, 1)));" stroke="#cfcfd0" stroke-width="1" fill="none"><line x1="-6" y1="0" x2="6" y2="0"></line><line x1="-5.79555495773441" y1="-1.5529142706151244" x2="5.79555495773441" y2="1.5529142706151244"></line><line x1="-5.196152422706632" y1="-2.9999999999999996" x2="5.196152422706632" y2="2.9999999999999996"></line><line x1="-4.242640687119286" y1="-4.242640687119285" x2="4.242640687119286" y2="4.242640687119285"></line><line x1="-3.000000000000001" y1="-5.196152422706632" x2="3.000000000000001" y2="5.196152422706632"></line><line x1="-1.5529142706151244" y1="-5.79555495773441" x2="1.5529142706151244" y2="5.79555495773441"></line><line x1="-3.6739403974420594e-16" y1="-6" x2="3.6739403974420594e-16" y2="6"></line><line x1="1.552914270615125" y1="-5.79555495773441" x2="-1.552914270615125" y2="5.79555495773441"></line><line x1="2.9999999999999987" y1="-5.196152422706632" x2="-2.9999999999999987" y2="5.196152422706632"></line><line x1="4.242640687119285" y1="-4.242640687119286" x2="-4.242640687119285" y2="4.242640687119286"></line><line x1="5.196152422706632" y1="-2.9999999999999996" x2="-5.196152422706632" y2="2.9999999999999996"></line><line x1="5.795554957734409" y1="-1.5529142706151262" x2="-5.795554957734409" y2="1.5529142706151262"></line></g></g></g></svg></div></div></div></div></div></div></div><div class="tabela-box" style="grid-column: 1 / -1; grid-row: 2 / 3"><div class="tabela-tresc"><div data-island="/site/client/VectorViewport.island.tsx" data-props="{&quot;renderer&quot;:&quot;Canvas&quot;,&quot;paint&quot;:[&quot;LOCI&quot;,{&quot;zakres&quot;:[-100,-100,100,100],&quot;punkt&quot;:[&quot;rays24&quot;,12,&quot;#cfcfd0&quot;],&quot;polosie&quot;:[[&quot;#e5484d&quot;,1.5,&quot;dashed&quot;,1],[&quot;#46a758&quot;,1.5,&quot;dashed&quot;,1],[&quot;#6b7280&quot;,1,&quot;dashed&quot;,0],[&quot;#6b7280&quot;,1,&quot;dashed&quot;,0]],&quot;csax&quot;:[{&quot;id&quot;:&quot;csax0&quot;,&quot;poczatek&quot;:[0,0],&quot;kat&quot;:0}],&quot;p&quot;:[{&quot;id&quot;:&quot;p0&quot;,&quot;in&quot;:&quot;csax0&quot;,&quot;postac&quot;:[&quot;xy&quot;,-90,10],&quot;polozenie&quot;:[-90,10]},{&quot;id&quot;:&quot;p1&quot;,&quot;in&quot;:&quot;csax0&quot;,&quot;postac&quot;:[&quot;xy&quot;,-80,60],&quot;polozenie&quot;:[-80,60]},{&quot;id&quot;:&quot;p2&quot;,&quot;in&quot;:&quot;csax0&quot;,&quot;postac&quot;:[&quot;xy&quot;,-60,30],&quot;polozenie&quot;:[-60,30]},{&quot;id&quot;:&quot;p3&quot;,&quot;in&quot;:&quot;csax0&quot;,&quot;postac&quot;:[&quot;xy&quot;,-40,70],&quot;polozenie&quot;:[-40,70]},{&quot;id&quot;:&quot;p4&quot;,&quot;in&quot;:&quot;csax0&quot;,&quot;postac&quot;:[&quot;xy&quot;,-30,10],&quot;polozenie&quot;:[-30,10]}],&quot;csbi&quot;:[],&quot;fn&quot;:[],&quot;var&quot;:[],&quot;v&quot;:[{&quot;id&quot;:&quot;v0&quot;,&quot;punkty&quot;:[[-90,10],[-80,60],[-60,30],[-40,70],[-30,10]],&quot;cycle&quot;:false,&quot;surface&quot;:false,&quot;wyglad&quot;:[&quot;#cfcfd0&quot;,1,&quot;solid&quot;]},{&quot;id&quot;:&quot;v1&quot;,&quot;punkty&quot;:[[10,10],[20,60],[40,30],[60,70],[70,10]],&quot;cycle&quot;:true,&quot;surface&quot;:false,&quot;wyglad&quot;:[&quot;#EF9F27&quot;,1,&quot;dashed&quot;]},{&quot;id&quot;:&quot;v2&quot;,&quot;punkty&quot;:[[-90,-80],[-80,-30],[-60,-60],[-40,-20],[-30,-80]],&quot;cycle&quot;:false,&quot;surface&quot;:true,&quot;wyglad&quot;:[&quot;#5DCAA5&quot;,2,&quot;solid&quot;]},{&quot;id&quot;:&quot;v3&quot;,&quot;punkty&quot;:[[10.418890660015824,-59.088465180732484],[45.01539671373631,-77.93339501590405],[42.42640687119285,-42.426406871192846],[77.95170940902572,-44.9836748188808],[59.088465180732484,-10.418890660015819]],&quot;cycle&quot;:true,&quot;surface&quot;:true,&quot;wyglad&quot;:[&quot;#ED93B1&quot;,1,&quot;solid&quot;]},{&quot;id&quot;:&quot;v4&quot;,&quot;punkty&quot;:[[14.760095101689085,83.70865900603768],[5.8170722959499274e-15,95],[-14.760095101689076,83.70865900603768]],&quot;cycle&quot;:true,&quot;surface&quot;:false,&quot;wyglad&quot;:[&quot;#cfcfd0&quot;,1,&quot;dotted&quot;]}]}],&quot;scene&quot;:[200,200]}" style="display:contents"><div class="viewport viewport-wypelnij"><div class="viewport-stol is-locked" style="width:100%;height:100%;min-height:200px;"><button type="button" class="viewport-zamek" aria-label="Odblokuj stół" title="Odblokuj przesuwanie i zoom">🔒</button><canvas class="viewport-plotno"></canvas></div></div></div></div></div></div></div></main></body></html>
