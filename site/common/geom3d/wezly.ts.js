@@ -1,0 +1,41 @@
+// @project-metadata
+// Path: site/common/geom3d/wezly.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+import { normalnaSciany, srodekSciany } from "@/site/common/geom3d/sciana.ts";
+import { razy, suma } from "@/site/common/geom3d/wektor3.ts";
+export const RODZAJE_WEZLOW = [
+  "wierzcholek",
+  "polowa",
+  "srodek",
+  "czubek"
+];
+/** Czy tekst (np. wartość z listy wyboru) jest rodzajem węzła. */ export const czyRodzajWezla = (t)=>RODZAJE_WEZLOW.some((r)=>r === t);
+/**
+ * Pula węzłów danego rodzaju, po kolei: wierzchołki w kolejności bryły, połowy w kolejności krawędzi, środki i czubki
+ * w kolejności ścian. `h` to wysokość czubka nad środkiem ściany (ujemna — do środka bryły); null — nie ma czubków.
+ * Czubki liczymy tak samo jak `podzielSciany`, więc trafiają dokładnie w jej węzły.
+ */ export function wezly(w, rodzaj, h) {
+  const punkt = (i)=>{
+    const p = w.wierzcholki[i];
+    if (p === undefined) throw new Error(`wezly: brak wierzchołka ${i}`);
+    return p;
+  };
+  switch(rodzaj){
+    case "wierzcholek":
+      return [
+        ...w.wierzcholki
+      ];
+    case "polowa":
+      return w.krawedzie.map(([a, b])=>razy(suma(punkt(a), punkt(b)), 0.5));
+    case "srodek":
+      return w.sciany.map((s)=>srodekSciany(s.map(punkt)));
+    case "czubek":
+      return h === null ? [] : w.sciany.map((s)=>{
+        const pkt = s.map(punkt);
+        return suma(srodekSciany(pkt), razy(normalnaSciany(pkt), h));
+      });
+  }
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNpdGUvY29tbW9uL2dlb20zZC93ZXpseS50cyJdLCJzb3VyY2VzQ29udGVudCI6WyIvLyBAcHJvamVjdC1tZXRhZGF0YVxuLy8gUGF0aDogc2l0ZS9jb21tb24vZ2VvbTNkL3dlemx5LnRzXG4vLyBBdXRob3I6IEphbiBSb21hbiBDaXNvd3NraVxuLy8gT1JDSUQ6IGh0dHBzOi8vb3JjaWQub3JnLzAwMDktMDAwOS0yOTA3LTM3OTJcbi8vIFJlcG9zaXRvcnk6IGh0dHBzOi8vZ2l0aHViLmNvbS9qLUNpcy9kb3QtZ2VuZXJcblxuaW1wb3J0IHsgbm9ybWFsbmFTY2lhbnksIHNyb2Rla1NjaWFueSB9IGZyb20gXCJAL3NpdGUvY29tbW9uL2dlb20zZC9zY2lhbmEudHNcIjtcbmltcG9ydCB0eXBlIHsgV2llbG9zY2lhbiB9IGZyb20gXCJAL3NpdGUvY29tbW9uL2dlb20zZC93aWVsb3NjaWFuLXd5cHVrbHkudHNcIjtcbmltcG9ydCB7IHJhenksIHN1bWEsIHR5cGUgV2VrdG9yMyB9IGZyb20gXCJAL3NpdGUvY29tbW9uL2dlb20zZC93ZWt0b3IzLnRzXCI7XG5cbi8qKlxuICogUm9kemFqIHfEmXrFgmEsIHoga3TDs3JlZ28gcHVsaSB3eWJpZXJhbXkgcHVua3QgZG8gYmxva2FkeTpcbiAqIC0gYHdpZXJ6Y2hvbGVrYCDigJQgd2llcnpjaG/FgmVrIGJyecWCeSBiYXpvd2VqO1xuICogLSBgcG9sb3dhYCDigJQgcG/Fgm93YSBrcmF3xJlkemkgYnJ5xYJ5IGJhem93ZWo7XG4gKiAtIGBzcm9kZWtgIOKAlCDFm3JvZGVrIMWbY2lhbnkgYnJ5xYJ5IGJhem93ZWo7XG4gKiAtIGBjenViZWtgIOKAlCBjenViZWsgd3lzb2tvxZtjaSBwb3N0YXdpb25laiBuYSDFm3JvZGt1IMWbY2lhbnkgKHd5cHVrxYJlaiBhbGJvIHdrbMSZc8WCZWog4oCUIHphbGXFvG5pZSBvZCB1c3Rhd2llxYQgcG9kemlhxYJ1KS5cbiAqL1xuZXhwb3J0IHR5cGUgUm9kemFqV2V6bGEgPSBcIndpZXJ6Y2hvbGVrXCIgfCBcInBvbG93YVwiIHwgXCJzcm9kZWtcIiB8IFwiY3p1YmVrXCI7XG5cbmV4cG9ydCBjb25zdCBST0RaQUpFX1dFWkxPVyA9IFsgXCJ3aWVyemNob2xla1wiLCBcInBvbG93YVwiLCBcInNyb2Rla1wiLCBcImN6dWJla1wiIF0gYXMgY29uc3Qgc2F0aXNmaWVzIHJlYWRvbmx5IFJvZHphaldlemxhW107XG5cbi8qKiBDenkgdGVrc3QgKG5wLiB3YXJ0b8WbxIcgeiBsaXN0eSB3eWJvcnUpIGplc3Qgcm9kemFqZW0gd8SZesWCYS4gKi9cbmV4cG9ydCBjb25zdCBjenlSb2R6YWpXZXpsYSA9ICggdDogc3RyaW5nICk6IHQgaXMgUm9kemFqV2V6bGEgPT4gUk9EWkFKRV9XRVpMT1cuc29tZSggKCByICkgPT4gciA9PT0gdCApO1xuXG4vKipcbiAqIFB1bGEgd8SZesWCw7N3IGRhbmVnbyByb2R6YWp1LCBwbyBrb2xlaTogd2llcnpjaG/FgmtpIHcga29sZWpub8WbY2kgYnJ5xYJ5LCBwb8WCb3d5IHcga29sZWpub8WbY2kga3Jhd8SZZHppLCDFm3JvZGtpIGkgY3p1YmtpXG4gKiB3IGtvbGVqbm/Fm2NpIMWbY2lhbi4gYGhgIHRvIHd5c29rb8WbxIcgY3p1YmthIG5hZCDFm3JvZGtpZW0gxZtjaWFueSAodWplbW5hIOKAlCBkbyDFm3JvZGthIGJyecWCeSk7IG51bGwg4oCUIG5pZSBtYSBjenVia8Ozdy5cbiAqIEN6dWJraSBsaWN6eW15IHRhayBzYW1vIGphayBgcG9kemllbFNjaWFueWAsIHdpxJljIHRyYWZpYWrEhSBkb2vFgmFkbmllIHcgamVqIHfEmXrFgnkuXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiB3ZXpseSggdzogV2llbG9zY2lhbiwgcm9kemFqOiBSb2R6YWpXZXpsYSwgaDogbnVtYmVyIHwgbnVsbCApOiBXZWt0b3IzW10ge1xuXHRjb25zdCBwdW5rdCA9ICggaTogbnVtYmVyICk6IFdla3RvcjMgPT4ge1xuXHRcdGNvbnN0IHAgPSB3LndpZXJ6Y2hvbGtpW2ldO1xuXHRcdGlmICggcCA9PT0gdW5kZWZpbmVkICkgdGhyb3cgbmV3IEVycm9yKCBgd2V6bHk6IGJyYWsgd2llcnpjaG/FgmthICR7aX1gICk7XG5cdFx0cmV0dXJuIHA7XG5cdH07XG5cdHN3aXRjaCAoIHJvZHphaiApIHtcblx0XHRjYXNlIFwid2llcnpjaG9sZWtcIjpcblx0XHRcdHJldHVybiBbIC4uLncud2llcnpjaG9sa2kgXTtcblx0XHRjYXNlIFwicG9sb3dhXCI6XG5cdFx0XHRyZXR1cm4gdy5rcmF3ZWR6aWUubWFwKCAoIFsgYSwgYiBdICkgPT4gcmF6eSggc3VtYSggcHVua3QoIGEgKSwgcHVua3QoIGIgKSApLCAwLjUgKSApO1xuXHRcdGNhc2UgXCJzcm9kZWtcIjpcblx0XHRcdHJldHVybiB3LnNjaWFueS5tYXAoICggcyApID0+IHNyb2Rla1NjaWFueSggcy5tYXAoIHB1bmt0ICkgKSApO1xuXHRcdGNhc2UgXCJjenViZWtcIjpcblx0XHRcdHJldHVybiBoID09PSBudWxsID8gW10gOiB3LnNjaWFueS5tYXAoICggcyApID0+IHtcblx0XHRcdFx0Y29uc3QgcGt0ID0gcy5tYXAoIHB1bmt0ICk7XG5cdFx0XHRcdHJldHVybiBzdW1hKCBzcm9kZWtTY2lhbnkoIHBrdCApLCByYXp5KCBub3JtYWxuYVNjaWFueSggcGt0ICksIGggKSApO1xuXHRcdFx0fSApO1xuXHR9XG59XG4iXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEsb0JBQW9CO0FBQ3BCLG9DQUFvQztBQUNwQyw2QkFBNkI7QUFDN0IsK0NBQStDO0FBQy9DLGlEQUFpRDtBQUVqRCxTQUFTLGNBQWMsRUFBRSxZQUFZLFFBQVEsaUNBQWlDO0FBRTlFLFNBQVMsSUFBSSxFQUFFLElBQUksUUFBc0Isa0NBQWtDO0FBVzNFLE9BQU8sTUFBTSxpQkFBaUI7RUFBRTtFQUFlO0VBQVU7RUFBVTtDQUFVLENBQTJDO0FBRXhILGdFQUFnRSxHQUNoRSxPQUFPLE1BQU0saUJBQWlCLENBQUUsSUFBaUMsZUFBZSxJQUFJLENBQUUsQ0FBRSxJQUFPLE1BQU0sR0FBSTtBQUV6Rzs7OztDQUlDLEdBQ0QsT0FBTyxTQUFTLE1BQU8sQ0FBYSxFQUFFLE1BQW1CLEVBQUUsQ0FBZ0I7RUFDMUUsTUFBTSxRQUFRLENBQUU7SUFDZixNQUFNLElBQUksRUFBRSxXQUFXLENBQUMsRUFBRTtJQUMxQixJQUFLLE1BQU0sV0FBWSxNQUFNLElBQUksTUFBTyxDQUFDLHdCQUF3QixFQUFFLEdBQUc7SUFDdEUsT0FBTztFQUNSO0VBQ0EsT0FBUztJQUNSLEtBQUs7TUFDSixPQUFPO1dBQUssRUFBRSxXQUFXO09BQUU7SUFDNUIsS0FBSztNQUNKLE9BQU8sRUFBRSxTQUFTLENBQUMsR0FBRyxDQUFFLENBQUUsQ0FBRSxHQUFHLEVBQUcsR0FBTSxLQUFNLEtBQU0sTUFBTyxJQUFLLE1BQU8sS0FBTztJQUMvRSxLQUFLO01BQ0osT0FBTyxFQUFFLE1BQU0sQ0FBQyxHQUFHLENBQUUsQ0FBRSxJQUFPLGFBQWMsRUFBRSxHQUFHLENBQUU7SUFDcEQsS0FBSztNQUNKLE9BQU8sTUFBTSxPQUFPLEVBQUUsR0FBRyxFQUFFLE1BQU0sQ0FBQyxHQUFHLENBQUUsQ0FBRTtRQUN4QyxNQUFNLE1BQU0sRUFBRSxHQUFHLENBQUU7UUFDbkIsT0FBTyxLQUFNLGFBQWMsTUFBTyxLQUFNLGVBQWdCLE1BQU87TUFDaEU7RUFDRjtBQUNEIn0=

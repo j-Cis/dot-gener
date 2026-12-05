@@ -1,0 +1,28 @@
+// @project-metadata
+// Path: site/common/geom3d/sciana.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+import { iloczynWektorowy, normuj, razy, suma } from "@/site/common/geom3d/wektor3.ts";
+/** Środek ściany: średnia jej wierzchołków. */ export function srodekSciany(pkt) {
+  return razy(pkt.reduce(suma, [
+    0,
+    0,
+    0
+  ]), 1 / pkt.length);
+}
+/**
+ * Jednostkowa normalna ściany (metoda Newella). Gdy wierzchołki idą przeciwnie do ruchu wskazówek zegara patrząc
+ * z zewnątrz (jak w `wieloscianWypukly`), normalna wskazuje na zewnątrz bryły.
+ */ export function normalnaSciany(pkt) {
+  let n = [
+    0,
+    0,
+    0
+  ];
+  pkt.forEach((p, i)=>{
+    n = suma(n, iloczynWektorowy(p, pkt[(i + 1) % pkt.length] ?? p));
+  });
+  return normuj(n);
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNpdGUvY29tbW9uL2dlb20zZC9zY2lhbmEudHMiXSwic291cmNlc0NvbnRlbnQiOlsiLy8gQHByb2plY3QtbWV0YWRhdGFcbi8vIFBhdGg6IHNpdGUvY29tbW9uL2dlb20zZC9zY2lhbmEudHNcbi8vIEF1dGhvcjogSmFuIFJvbWFuIENpc293c2tpXG4vLyBPUkNJRDogaHR0cHM6Ly9vcmNpZC5vcmcvMDAwOS0wMDA5LTI5MDctMzc5MlxuLy8gUmVwb3NpdG9yeTogaHR0cHM6Ly9naXRodWIuY29tL2otQ2lzL2RvdC1nZW5lclxuXG5pbXBvcnQgeyBpbG9jenluV2VrdG9yb3d5LCBub3JtdWosIHJhenksIHN1bWEsIHR5cGUgV2VrdG9yMyB9IGZyb20gXCJAL3NpdGUvY29tbW9uL2dlb20zZC93ZWt0b3IzLnRzXCI7XG5cbi8qKiDFmnJvZGVrIMWbY2lhbnk6IMWbcmVkbmlhIGplaiB3aWVyemNob8WCa8Ozdy4gKi9cbmV4cG9ydCBmdW5jdGlvbiBzcm9kZWtTY2lhbnkoIHBrdDogcmVhZG9ubHkgV2VrdG9yM1tdICk6IFdla3RvcjMge1xuXHRyZXR1cm4gcmF6eSggcGt0LnJlZHVjZTxXZWt0b3IzPiggc3VtYSwgWyAwLCAwLCAwIF0gKSwgMSAvIHBrdC5sZW5ndGggKTtcbn1cblxuLyoqXG4gKiBKZWRub3N0a293YSBub3JtYWxuYSDFm2NpYW55IChtZXRvZGEgTmV3ZWxsYSkuIEdkeSB3aWVyemNob8WCa2kgaWTEhSBwcnplY2l3bmllIGRvIHJ1Y2h1IHdza2F6w7N3ZWsgemVnYXJhIHBhdHJ6xIVjXG4gKiB6IHpld27EhXRyeiAoamFrIHcgYHdpZWxvc2NpYW5XeXB1a2x5YCksIG5vcm1hbG5hIHdza2F6dWplIG5hIHpld27EhXRyeiBicnnFgnkuXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiBub3JtYWxuYVNjaWFueSggcGt0OiByZWFkb25seSBXZWt0b3IzW10gKTogV2VrdG9yMyB7XG5cdGxldCBuOiBXZWt0b3IzID0gWyAwLCAwLCAwIF07XG5cdHBrdC5mb3JFYWNoKCAoIHAsIGkgKSA9PiB7XG5cdFx0biA9IHN1bWEoIG4sIGlsb2N6eW5XZWt0b3Jvd3koIHAsIHBrdFsoIGkgKyAxICkgJSBwa3QubGVuZ3RoXSA/PyBwICkgKTtcblx0fSApO1xuXHRyZXR1cm4gbm9ybXVqKCBuICk7XG59XG4iXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEsb0JBQW9CO0FBQ3BCLHFDQUFxQztBQUNyQyw2QkFBNkI7QUFDN0IsK0NBQStDO0FBQy9DLGlEQUFpRDtBQUVqRCxTQUFTLGdCQUFnQixFQUFFLE1BQU0sRUFBRSxJQUFJLEVBQUUsSUFBSSxRQUFzQixrQ0FBa0M7QUFFckcsNkNBQTZDLEdBQzdDLE9BQU8sU0FBUyxhQUFjLEdBQXVCO0VBQ3BELE9BQU8sS0FBTSxJQUFJLE1BQU0sQ0FBVyxNQUFNO0lBQUU7SUFBRztJQUFHO0dBQUcsR0FBSSxJQUFJLElBQUksTUFBTTtBQUN0RTtBQUVBOzs7Q0FHQyxHQUNELE9BQU8sU0FBUyxlQUFnQixHQUF1QjtFQUN0RCxJQUFJLElBQWE7SUFBRTtJQUFHO0lBQUc7R0FBRztFQUM1QixJQUFJLE9BQU8sQ0FBRSxDQUFFLEdBQUc7SUFDakIsSUFBSSxLQUFNLEdBQUcsaUJBQWtCLEdBQUcsR0FBRyxDQUFDLENBQUUsSUFBSSxDQUFFLElBQUksSUFBSSxNQUFNLENBQUMsSUFBSTtFQUNsRTtFQUNBLE9BQU8sT0FBUTtBQUNoQiJ9
