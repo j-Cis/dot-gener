@@ -8,6 +8,11 @@ import type { Blokada, NazwaOsi } from "@/site/common/geom3d/osie.ts";
 import type { Podzial } from "@/site/common/geom3d/podzial-scian.ts";
 import type { RodzajWezla } from "@/site/common/geom3d/wezly.ts";
 
+/** Co ustawia suwak przy podziale ścian: wysokość czubka albo długość boku piramidy (belki od czubka do podstawy). */
+export type MiaraSuwaka = "wysokosc" | "bok";
+
+export const MIARY_SUWAKA = [ "wysokosc", "bok" ] as const satisfies readonly MiaraSuwaka[];
+
 /** Ustawienia jednej bryły w panelu. */
 export interface StanBryly {
 	readonly widoczna: boolean;
@@ -23,8 +28,13 @@ export interface StanBryly {
 	readonly podzial: Podzial | null;
 	/** Wysokość wklęsła (czubki do środka bryły) zamiast wypukłej. */
 	readonly wklesla: boolean;
-	/** Wysokości w długościach krawędzi bryły bazowej, osobno dla wypukłej i wklęsłej. */
+	/**
+	 * Wysokości w długościach krawędzi bryły bazowej, osobno dla wypukłej i wklęsłej. Zapamiętujemy zawsze wysokość —
+	 * także gdy suwak ustawia długość boku (wtedy wysokość z niej wyliczamy).
+	 */
 	readonly wysokosci: readonly [ wypukla: number, wklesla: number ];
+	/** Co ustawia suwak: wysokość albo długość boku. */
+	readonly miara: MiaraSuwaka;
 }
 
 export const STAN_POCZATKOWY_BRYLY: StanBryly = {
@@ -36,4 +46,5 @@ export const STAN_POCZATKOWY_BRYLY: StanBryly = {
 	podzial: null,
 	wklesla: false,
 	wysokosci: [ 0, 0 ],
+	miara: "wysokosc",
 };

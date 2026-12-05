@@ -7,6 +7,7 @@
 import type { KluczBrylyPlatonskiej } from "@/site/common/geom3d/bryly-platonskie.ts";
 import type { Podzial } from "@/site/common/geom3d/podzial-scian.ts";
 import type { RodzajWezla } from "@/site/common/geom3d/wezly.ts";
+import type { MiaraSuwaka } from "@/site/client/elementy-3d/bryly-platonskie/stan.ts";
 
 /** Nazwy rodzajów węzłów w menu blokad. */
 export const NAZWY_RODZAJOW: { readonly [R in RodzajWezla]: string } = {
@@ -20,6 +21,12 @@ export const NAZWY_RODZAJOW: { readonly [R in RodzajWezla]: string } = {
 export const NAZWY_PODZIALOW: { readonly [P in Podzial]: string } = {
 	srodek: "ze środka ściany",
 	polowy: "z połów krawędzi",
+};
+
+/** Nazwy tego, co ustawia suwak podziału ścian. */
+export const NAZWY_MIAR: { readonly [M in MiaraSuwaka]: string } = {
+	wysokosc: "wysokość",
+	bok: "długość boku",
 };
 
 /** Największa wysokość czubka — w długościach krawędzi bryły bazowej — i krok suwaka. */
