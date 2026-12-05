@@ -20,6 +20,7 @@ const DLA_PRZEGLADARKI = [
 	"@preact/signals-core",
 	"@preact/signals-core/",
 	"highlight.js/",
+	"three",
 ] as const;
 
 const importy: Readonly<Record<string, string>> = konfiguracja.imports;

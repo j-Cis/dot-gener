@@ -58,7 +58,10 @@
     "https://esm.sh/preact@11.2.0/denonext/preact.mjs": "bf32c8188d0b5c1401596bcbb6d62bb44f2ff22a112545ab66f97ef3145f1bc4",
     "https://esm.sh/preact@11.2.0/hooks": "667fcb9f989f69693727fc32aa57c83f56f2d37cc81518bc93461c1f878aa1e6",
     "https://esm.sh/preact@11.2.0/jsx-runtime": "3762fdc73f964c1b3be98fb0a422f0bd23b48cf6f34441e859b120b62edf7d90",
-    "https://esm.sh/preact@11.2.0?target=denonext": "6a6deeb1de058767d8b13223d454e4ff5f9133c6def3ba618266bc5c0a772f51"
+    "https://esm.sh/preact@11.2.0?target=denonext": "6a6deeb1de058767d8b13223d454e4ff5f9133c6def3ba618266bc5c0a772f51",
+    "https://esm.sh/three@0.187.0": "75c4e9471324fe368843a4fff11a85fa3fddb6896dc5f188d0cca1ff54db305a",
+    "https://esm.sh/three@0.187.0/denonext/build/three.core.mjs": "18835cd117c0f4233dcd9090cd4dd0d2826f47d5ea0c6a69c3fe3778cebb5788",
+    "https://esm.sh/three@0.187.0/denonext/three.mjs": "2026591f4cd93413ad090a417554ed2404827eb102950ec9a2a6cbe693cd623c"
   },
   "workspace": {
     "dependencies": [

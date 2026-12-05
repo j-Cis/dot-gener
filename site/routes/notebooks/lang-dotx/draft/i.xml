@@ -1,0 +1,241 @@
+<!--SZKIC WŁASNEGO MIKRO JĘZYKA-->
+
+<!-- Rutyna (rut): blok wykonawczy działający jak funkcja lub procedura — przyjmuje wejścia w set, liczy i zwraca w ret -->
+<!-- Wersja jednoliniowa: anchor = kotwica, set = wejścia, ret = wynik, formula = równanie -->
+<let rut anchor="fA" set="{x,y}" ret="{f}" formula="f(x, y) = exp(-(x^2 + y^2)) * sin(x^2 - y^2) + ln(1 + x^2 * y^2)" />
+
+<!-- Rutyna wielolinijkowa: at = cel przypisania, put = robocza nazwa atrybutu wartości, if = warunek sterujący -->
+<let rut
+    anchor="szukajProgu"
+    set="{x, krok, limit}"
+    ret="{wynik}"
+>
+    <set at="x" put="{x + krok}" />
+    <continue if="{x < 0}" />
+    <break if="{x > limit}" />
+    <set at="wynik" put="{x * x}" />
+</let>
+
+<!-- Wartość niemutowalna (stała): samo let -->
+<let anchor="pi" set="{3.14159}" />
+
+<!-- Deklaracja mutowalna (zmienna) z wartością początkową w set -->
+<let mut anchor="licznik" set="{0}" />
+
+<!-- Sama deklaracja mutowalna bez przypisania początkowego -->
+<let mut anchor="licznik" />
+
+
+
+<!-- Dopasowanie (match) na wejściu z set; wynik zapisujemy do ret lub zmiennej przez <set> -->
+<let rut
+    anchor="klasyfikuj"
+    set="{wejscie}"
+    ret="{wynik}"
+>
+    <match at="wejscie">
+        <!-- Pojedyncza wartość / boolean -->
+        <case when="{true}">
+            <set at="wynik" put="{1}" />
+        </case>
+
+        <!-- Kilka wartości ("lub") -->
+        <case when="{2, 3, 5}">
+            <set at="wynik" put="{10}" />
+        </case>
+
+        <!-- Przedział wartości -->
+        <case when="{10..20}">
+            <set at="wynik" put="{20}" />
+        </case>
+
+        <!-- Krotka / tablica / wyliczenie / struktura -->
+        <case when="{x, 0}">
+            <set at="wynik" put="{x}" />
+        </case>
+        <case when="[1, 2, _]">
+            <set at="wynik" put="{100}" />
+        </case>
+        <case when="{Stan.Gotowy}">
+            <set at="wynik" put="{200}" />
+        </case>
+        <case when="{x: v, y: 0}">
+            <set at="wynik" put="{v}" />
+        </case>
+
+        <!-- Opcjonalny inny przypadek -->
+        <else>
+            <set at="wynik" put="{0}" />
+        </else>
+    </match>
+</let>
+
+<!-- DALSZE POMYSŁY   -->
+
+<!-- Rutyna jednoliniowa: podwojenie -->
+<let rut anchor="podwoj" set="{n}" ret="{w}" formula="w = 2 * n" />
+
+<!-- Rutyna jednoliniowa: kwadrat -->
+<let rut anchor="kwadrat" set="{n}" ret="{w}" formula="w = n ^ 2" />
+
+<!-- Rutyna wielolinijkowa: przesunięcie i próg z break / continue -->
+<let rut
+    anchor="prog"
+    set="{x, krok, limit}"
+    ret="{wynik}"
+>
+    <set at="x" put="{x + krok}" />
+    <continue if="{x < 0}" />
+    <break if="{x > limit}" />
+    <set at="wynik" put="{x}" />
+</let>
+
+<!-- Zagnieżdżone w atrybucie (trudne do czytania i parsowania) -->
+<set at="wynik" put="{<get anchor='podwoj' set='{x}' />}" />
+
+<!-- Wewnątrz tagu (czystsze, czytelniejsze) -->
+<set at="wynik"><get anchor='podwoj' set='{x}' /></set>
+
+<let rut
+    anchor="silnia"
+    set="{n}"
+    ret="{wynik}"
+>
+    <match at="n">
+        <case when="{0, 1}">
+            <set at="wynik" put="{1}" />
+        </case>
+        <else>
+            <set at="wynik"><get anchor='silnia' set='{n - 1}' /></set>
+            <set at="wynik" put="{n * wynik}" />
+        </else>
+    </match>
+</let>
+
+<let rut
+    anchor="wybierzAkcje"
+    set="{tryb, x}"
+    ret="{wynik}"
+>
+    <match at="tryb">
+        <case when="{'podwoj'}">
+            <set at="wynik" put="{<get anchor='podwoj' set='{x}' />}" />
+        </case>
+
+        <case when="{'kwadrat'}">
+            <set at="wynik" put="{<get anchor='kwadrat' set='{x}' />}" />
+        </case>
+
+        <case when="{1..5}">
+            <set at="wynik" put="{<get anchor='prog' set='{x, 1, 10}' />}" />
+        </case>
+
+        <else>
+            <set at="wynik" put="{x}" />
+        </else>
+    </match>
+</let>
+
+<!-- Rekurencyjna silnia (zastępuje pętlę licznikową) -->
+<let rut
+    anchor="silnia"
+    set="{n}"
+    ret="{wynik}"
+>
+    <match at="n">
+        <case when="{0, 1}">
+            <set at="wynik" put="{1}" />
+        </case>
+        <else>
+            <set at="wynik" put="{n * <get anchor='silnia' set='{n - 1}' />}" />
+        </else>
+    </match>
+</let>
+<let rut
+    anchor="silniaA"
+    set="{n}"
+    ret="{wynik}"
+>
+    <match at="n">
+        <case when="{0, 1}">
+            <set at="wynik" put="{1}" />
+        </case>
+        <else>
+            <set at="wynik"><get anchor='silniaA' set='{n - 1}' /></set>
+            <set at="wynik" put="{n * wynik}" />
+        </else>
+    </match>
+</let>
+
+<!-- Rekurencyjne odliczanie / krok aż do warunku (zastępuje while) -->
+<let rut
+    anchor="doZera"
+    set="{x, krok}"
+    ret="{wynik}"
+>
+    <set at="wynik" put="{x}" />
+    <set at="wynik" put="{<get anchor='doZera' set='{x - krok, krok}' />}" if="{x - krok >= 0}" />
+</let><!-- Rekurencyjna silnia (zastępuje pętlę licznikową) -->
+<let rut
+    anchor="silnia"
+    set="{n}"
+    ret="{wynik}"
+>
+    <match at="n">
+        <case when="{0, 1}">
+            <set at="wynik" put="{1}" />
+        </case>
+        <else>
+            <set at="wynik" put="{n * <get anchor='silnia' set='{n - 1}' />}" />
+        </else>
+    </match>
+</let>
+
+<!-- Rekurencyjne odliczanie / krok aż do warunku (zastępuje while) -->
+<let rut
+    anchor="doZera"
+    set="{x, krok}"
+    ret="{wynik}"
+>
+    <set at="wynik" put="{x}" />
+    <set at="wynik" put="{<get anchor='doZera' set='{x - krok, krok}' />}" if="{x - krok >= 0}" />
+</let>
+
+<!-- Suma liczb od 1 do n z akumulatorem — rekurencja bez pętli -->
+<let rut
+    anchor="sumaDo"
+    set="{n, acc}"
+    ret="{wynik}"
+>
+    <match at="n">
+        <!-- Warunek stopu: zwracamy uzbierany akumulator -->
+        <case when="{0}">
+            <set at="wynik" put="{acc}" />
+        </case>
+
+        <!-- Krok rekurencyjny: wywołujemy tę samą rutynę z n - 1 i acc + n -->
+        <else>
+            <set at="wynik">
+                <get anchor="sumaDo" set="{n - 1, acc + n}" />
+            </set>
+        </else>
+    </match>
+</let>
+
+<!-- Odliczanie w dół dopóki x - krok >= 0 -->
+<let rut
+    anchor="odlicz"
+    set="{x, krok}"
+    ret="{wynik}"
+>
+    <set at="wynik" put="{x}" />
+    <set at="wynik" if="{x - krok >= 0}">
+        <get anchor="odlicz" set="{x - krok, krok}" />
+    </set>
+</let>
+<!-- KONCEPCJA "put": -->
+<!-- 1. W <set at="..." put="{...}" />: kandydat roboczy na wartość przypisywaną pod celem z at. -->
+<!-- 2. W <get put ...>: wywołanie rutyny / funkcji ze zgodą na przekazanie zmiennych do tej rutyny: -->
+<!--    - forma krótka (z parametrami w atrybucie): np. <get put anchor="nazwaRutyny" set="{x, y}" /> -->
+<!--    - forma blokowa (z przekazywanymi wartościami / tagami wewnątrz): -->
+<!--      <get put anchor="nazwaRutyny"> ... </get> -->

@@ -1,0 +1,161 @@
+/*
+ * @project-metadata
+ * Path: site/client/Kanwa3D.island.css
+ * Author: Jan Roman Cisowski
+ * ORCID: https://orcid.org/0009-0009-2907-3792
+ * Repository: https://github.com/j-Cis/dot-gener
+ */
+
+/* Kanwa3D.island.tsx — u góry panel ustawień, uchwyt szerokości i scena obok siebie; pod nimi pasek suwaków */
+.kanwa3d {
+	--kanwa3d-tlo: #14151c;
+	--kanwa3d-tlo-panelu: #181920;
+	--kanwa3d-ramka: #2a2b36;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	min-height: 320px;
+	border: 1px solid var(--kanwa3d-ramka);
+	border-radius: 6px;
+	overflow: hidden;
+	background: var(--kanwa3d-tlo);
+}
+.kanwa3d-gora {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+}
+
+/* panel ustawień: szerokość w --kanwa3d-panel (ustawia wyspa) */
+.kanwa3d-panel {
+	display: flex;
+	flex-direction: column;
+	flex: none;
+	width: var(--kanwa3d-panel, 320px);
+	min-width: 0;
+	background: var(--kanwa3d-tlo-panelu);
+}
+.kanwa3d-panel-naglowek {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0.4rem 0.5rem 0.4rem 0.75rem;
+	border-bottom: 1px solid var(--kanwa3d-ramka);
+	font-weight: 600;
+}
+.kanwa3d-panel-tresc {
+	flex: 1;
+	overflow-y: auto; /* suwaki, gdy nie zmieszczą się w wysokości wyspy */
+	padding: 0.75rem;
+}
+.kanwa3d-pusto {
+	margin: 0;
+	opacity: 0.6;
+}
+
+/* uchwyt między panelem a sceną */
+.kanwa3d-uchwyt {
+	flex: none;
+	width: 6px;
+	cursor: col-resize;
+	touch-action: none;
+	background: var(--kanwa3d-ramka);
+}
+.kanwa3d-uchwyt:hover,
+.kanwa3d-uchwyt:active {
+	background: #3d5f94;
+}
+
+/* scena: dwa płótna jedno na drugim (WebGL i napisy) oraz przyciski */
+.kanwa3d-scena {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+}
+.kanwa3d-plotno {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.kanwa3d-napisy {
+	pointer-events: none;
+}
+
+.kanwa3d-przyciski {
+	position: absolute;
+	top: 8px;
+	z-index: 1;
+	display: flex;
+	gap: 4px;
+}
+.kanwa3d-przyciski-widok {
+	inset-inline-start: 8px;
+	flex-wrap: wrap;
+	max-width: calc(100% - 4.5rem); /* nie wchodzi na kolumnę przycisków powiększenia */
+}
+.kanwa3d-przyciski-zoom {
+	inset-inline-end: 8px;
+	flex-direction: column;
+}
+.kanwa3d-przycisk {
+	min-width: 2rem;
+	padding: 4px 8px;
+	border: 1px solid var(--kanwa3d-ramka);
+	border-radius: 6px;
+	background: rgb(30 31 40 / 0.9);
+	color: inherit;
+	font: inherit;
+	line-height: 1.2;
+	cursor: pointer;
+}
+.kanwa3d-przycisk:hover {
+	background: rgb(48 50 64 / 0.95);
+}
+.kanwa3d-przycisk:focus-visible {
+	outline: 2px solid #4a90ff;
+	outline-offset: -2px;
+}
+
+/* pasek suwaków nawigacji pod sceną */
+.kanwa3d-suwaki {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+	gap: 0.5rem 1rem;
+	padding: 0.5rem 0.75rem 0.6rem;
+	border-top: 1px solid var(--kanwa3d-ramka);
+	background: var(--kanwa3d-tlo-panelu);
+}
+.kanwa3d-suwak {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	min-width: 0;
+}
+.kanwa3d-suwak-opis {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	font-size: 0.8rem;
+}
+.kanwa3d-suwak-napis {
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+.kanwa3d-suwak-wartosc {
+	font-variant-numeric: tabular-nums;
+	opacity: 0.8;
+}
+.kanwa3d-suwak input {
+	width: 100%;
+	margin: 0;
+	accent-color: #4a90ff;
+}
+.kanwa3d-suwak-konce {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.7rem;
+	opacity: 0.6;
+}
