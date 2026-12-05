@@ -20,6 +20,11 @@
 	overflow: hidden;
 	background: var(--kanwa3d-tlo);
 }
+/* pełny ekran: rozmiar daje przeglądarka (wysokość z atrybutu style nie działa), ramka i zaokrąglenie znikają */
+.kanwa3d:fullscreen {
+	border: 0;
+	border-radius: 0;
+}
 .kanwa3d-gora {
 	display: flex;
 	flex: 1;
@@ -52,6 +57,78 @@
 .kanwa3d-pusto {
 	margin: 0;
 	opacity: 0.6;
+}
+/* ukryty panel zostaje w dokumencie (display: flex wygrałby z atrybutem hidden) */
+.kanwa3d-panel[hidden],
+.kanwa3d-uchwyt[hidden] {
+	display: none;
+}
+
+/*
+ * Sekcje elementów w panelu. Kanwa nie zna elementów — daje im tylko wspólne klasy:
+ * sekcja z tytułem, pozycja, przełącznik, próbka koloru, opis i pole (napis, kontrolka, wartość).
+ */
+.kanwa3d-sekcja + .kanwa3d-sekcja {
+	margin-top: 1rem;
+}
+.kanwa3d-sekcja-tytul {
+	margin: 0 0 0.4rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	opacity: 0.85;
+}
+.kanwa3d-pozycja {
+	padding: 0.45rem 0;
+	border-top: 1px solid var(--kanwa3d-ramka);
+}
+.kanwa3d-przelacznik {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	cursor: pointer;
+}
+.kanwa3d-probka {
+	flex: none;
+	width: 0.7rem;
+	height: 0.7rem;
+	border-radius: 50%;
+}
+.kanwa3d-opis {
+	font-size: 0.75rem;
+	opacity: 0.65;
+}
+.kanwa3d-pole {
+	display: grid;
+	grid-template-columns: 8rem minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: 0.35rem;
+	font-size: 0.8rem;
+}
+.kanwa3d-pole select,
+.kanwa3d-pole input {
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+}
+.kanwa3d-pole select {
+	padding: 2px 4px;
+	border: 1px solid var(--kanwa3d-ramka);
+	border-radius: 4px;
+	background: var(--kanwa3d-tlo);
+	color: inherit;
+	font: inherit;
+}
+.kanwa3d-pole output {
+	min-width: 2.8rem;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+.kanwa3d input[type="range"],
+.kanwa3d input[type="checkbox"] {
+	accent-color: #4a90ff;
 }
 
 /* uchwyt między panelem a sceną */
@@ -96,9 +173,8 @@
 	flex-wrap: wrap;
 	max-width: calc(100% - 4.5rem); /* nie wchodzi na kolumnę przycisków powiększenia */
 }
-.kanwa3d-przyciski-zoom {
+.kanwa3d-przyciski-ekran {
 	inset-inline-end: 8px;
-	flex-direction: column;
 }
 .kanwa3d-przycisk {
 	min-width: 2rem;
@@ -117,6 +193,17 @@
 .kanwa3d-przycisk:focus-visible {
 	outline: 2px solid #4a90ff;
 	outline-offset: -2px;
+}
+.kanwa3d-przycisk svg {
+	display: block;
+	width: 1.1rem;
+	height: 1.1rem;
+	margin: 0.05rem auto;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
 /* pasek suwaków nawigacji pod sceną */

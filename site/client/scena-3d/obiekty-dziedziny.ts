@@ -4,7 +4,7 @@
 // ORCID: https://orcid.org/0009-0009-2907-3792
 // Repository: https://github.com/j-Cis/dot-gener
 
-import { BufferGeometry, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, type Object3D } from "three";
+import { BufferGeometry, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments } from "three";
 import { type Dziedzina, krokSiatki, type Przedzial } from "@/site/client/scena-3d/dziedzina.ts";
 import type { Ustawienia3D } from "@/site/client/scena-3d/ustawienia.ts";
 
@@ -17,10 +17,24 @@ import type { Ustawienia3D } from "@/site/client/scena-3d/ustawienia.ts";
 export const KOLORY_OSI = [ "#c74440", "#388c46", "#2d70b3" ] as const satisfies readonly [ x: string, y: string, z: string ];
 const KOLOR_PUDLA = "#8a8b98";
 const KOLOR_SIATKI = "#3a3c4a";
+/** Kolor przekątnych u, v, w — delikatny szary. */
 const KOLOR_PRZEKATNYCH = "#9a9cab";
+/** Kolor przekątnej t — fiolet, odróżnialny od kolorów osi x, y, z. */
+const KOLOR_T = "#a24bff";
 
-/** Kierunki przekątnych w jednostkach danych; każda prosta biegnie przez początek układu w obie strony. */
-const PRZEKATNE = [ [ 1, 1, 1 ], [ -1, 1, 1 ], [ -1, -1, 1 ], [ 1, -1, 1 ] ] as const satisfies readonly (readonly [ x: number, y: number, z: number ])[];
+/** Przekątna: [nazwa, kierunek w jednostkach danych, kolor, krycie linii]. */
+export type Przekatna = readonly [ nazwa: string, kierunek: readonly [ x: number, y: number, z: number ], kolor: string, krycie: number ];
+
+/**
+ * Delikatne osie wzdłuż przekątnych pudła. Każda prosta biegnie przez początek układu w obie strony; nazwa stoi
+ * przy końcu w podanym kierunku (v = [1, 1, −1] to ta sama prosta co [−1, −1, 1]). Przekątna t jest wyraźniejsza.
+ */
+export const PRZEKATNE = [
+	[ "t", [ 1, 1, 1 ], KOLOR_T, 0.8 ],
+	[ "u", [ 1, -1, 1 ], KOLOR_PRZEKATNYCH, 0.35 ],
+	[ "v", [ 1, 1, -1 ], KOLOR_PRZEKATNYCH, 0.35 ],
+	[ "w", [ -1, 1, 1 ], KOLOR_PRZEKATNYCH, 0.35 ],
+] as const satisfies readonly Przekatna[];
 
 /** Odcinki jako płaska lista współrzędnych: x1, y1, z1, x2, y2, z2, … */
 type Odcinki = number[];
@@ -73,7 +87,7 @@ export function odcinekOsi( d: Dziedzina, i: 0 | 1 | 2 ): Odcinki | null {
  * Prosta przez początek układu o kierunku `k`, przycięta do pudła; null, gdy pudła nie przecina.
  * Dla każdej osi i z k[i] ≠ 0 parametr t musi spełniać min ≤ t·k[i] ≤ max — część wspólna tych przedziałów to odcinek.
  */
-function przekatna( d: Dziedzina, k: readonly [ number, number, number ] ): Odcinki | null {
+export function przekatna( d: Dziedzina, k: readonly [ number, number, number ] ): Odcinki | null {
 	let od = -Infinity, doT = Infinity;
 	for ( const i of [ 0, 1, 2 ] as const ) {
 		const [ a, b ] = d[i];
@@ -89,14 +103,16 @@ function przekatna( d: Dziedzina, k: readonly [ number, number, number ] ): Odci
 	return [ od * k[0], od * k[1], od * k[2], doT * k[0], doT * k[1], doT * k[2] ];
 }
 
-/** Grupa obiektów dziedziny według ustawień. Zwalniaj ją przez `zwolnijObiekty`. */
+/** Grupa obiektów dziedziny według ustawień. Zwalniaj ją przez `zwolnij` (zwolnij.ts). */
 export function obiektyDziedziny( d: Dziedzina, u: Ustawienia3D ): Group {
 	const grupa = new Group();
 	if ( u.pudlo ) grupa.add( linie( pudlo( d ), KOLOR_PUDLA, 0.7 ) );
 	if ( u.plaszczyzna && zawiera( d[2], 0 ) ) grupa.add( linie( siatka( d ), KOLOR_SIATKI ) );
 	if ( u.przekatne ) {
-		const odcinki = PRZEKATNE.flatMap( ( k ) => przekatna( d, k ) ?? [] );
-		if ( odcinki.length > 0 ) grupa.add( linie( odcinki, KOLOR_PRZEKATNYCH, 0.35 ) );
+		for ( const [ , kierunek, kolor, krycie ] of PRZEKATNE ) {
+			const odcinek = przekatna( d, kierunek );
+			if ( odcinek ) grupa.add( linie( odcinek, kolor, krycie ) );
+		}
 	}
 	if ( u.osie ) {
 		for ( const i of [ 0, 1, 2 ] as const ) {
@@ -105,13 +121,4 @@ export function obiektyDziedziny( d: Dziedzina, u: Ustawienia3D ): Group {
 		}
 	}
 	return grupa;
-}
-
-/** Zwalnia geometrię i materiały grupy (pamięć karty graficznej). */
-export function zwolnijObiekty( grupa: Object3D ): void {
-	grupa.traverse( ( o ) => {
-		if ( !( o instanceof LineSegments ) ) return;
-		o.geometry.dispose();
-		for ( const m of Array.isArray( o.material ) ? o.material : [ o.material ] ) m.dispose();
-	} );
 }

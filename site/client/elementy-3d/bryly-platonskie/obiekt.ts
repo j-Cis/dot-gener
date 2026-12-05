@@ -1,0 +1,82 @@
+// @project-metadata
+// Path: site/client/elementy-3d/bryly-platonskie/obiekt.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { BufferGeometry, Color, CylinderGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, SphereGeometry, Vector3 } from "three";
+import type { Wieloscian } from "@/site/common/geom3d/wieloscian-wypukly.ts";
+import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+import {
+	JASNOSC_BELEK,
+	JASNOSC_KUL,
+	KRYCIE_SCIAN,
+	ODCIEN_KOTWICY_1,
+	ODCIEN_KOTWICY_2,
+	PROMIEN_BELKI,
+	PROMIEN_KULI,
+	type PrzesuniecieHSL,
+} from "@/site/client/elementy-3d/bryly-platonskie/dane.ts";
+
+/**
+ * Obiekt three.js bryły: wierzchołki to kule, krawędzie — belki (walce), ściany — bardzo przezroczyste płaty.
+ * Kule mają odcień jaśniejszy, a belki ciemniejszy niż kolor bryły (dane.ts); węzły zakotwiczone — jeszcze inny.
+ * Kule dzielą jedną geometrię, ale każda ma własny materiał, żeby `kotwice` mogło zmienić kolor pojedynczego węzła.
+ * Belki dzielą geometrię i materiał. Ściany nie zapisują głębi, więc nie zasłaniają belek za nimi.
+ */
+export interface ObiektBryly {
+	readonly grupa: Group;
+	/** Oznacza węzły zakotwiczone kolorem: pierwszy i (gdy jest) drugi; pozostałe wracają do zwykłego odcienia. */
+	readonly kotwice: ( pierwszy: number, drugi: number | null ) => void;
+}
+
+export function obiektBryly( bryla: Wieloscian, kolor: string ): ObiektBryly {
+	const punkt = ( i: number ): Wektor3 => {
+		const p = bryla.wierzcholki[i];
+		if ( p === undefined ) throw new Error( `obiektBryly: brak wierzchołka ${i}` );
+		return p;
+	};
+	const grupa = new Group();
+	const odcien = ( [ barwa, nasycenie, jasnosc ]: PrzesuniecieHSL ): Color => new Color( kolor ).offsetHSL( barwa, nasycenie, jasnosc );
+	const material = ( c: Color ) => new MeshStandardMaterial( { color: c, roughness: 0.45, metalness: 0.1 } );
+	const kolorKul = odcien( [ 0, 0, JASNOSC_KUL ] ), kolorKotwicy1 = odcien( ODCIEN_KOTWICY_1 ), kolorKotwicy2 = odcien( ODCIEN_KOTWICY_2 );
+	const materialBelek = material( odcien( [ 0, 0, JASNOSC_BELEK ] ) );
+
+	const kula = new SphereGeometry( PROMIEN_KULI, 20, 14 );
+	const kule = bryla.wierzcholki.map( ( p ) => {
+		const m = new Mesh( kula, material( kolorKul ) );
+		m.position.set( ...p );
+		grupa.add( m );
+		return m;
+	} );
+
+	// walec three.js stoi wzdłuż osi Y i ma wysokość 1: skala Y = długość krawędzi, obrót z Y na kierunek krawędzi
+	const walec = new CylinderGeometry( PROMIEN_BELKI, PROMIEN_BELKI, 1, 12, 1, true );
+	const osWalca = new Vector3( 0, 1, 0 );
+	for ( const [ a, b ] of bryla.krawedzie ) {
+		const pa = new Vector3( ...punkt( a ) ), pb = new Vector3( ...punkt( b ) );
+		const wzdluz = pb.clone().sub( pa );
+		const m = new Mesh( walec, materialBelek );
+		m.position.copy( pa ).add( pb ).multiplyScalar( 0.5 );
+		m.scale.set( 1, wzdluz.length(), 1 );
+		m.quaternion.setFromUnitVectors( osWalca, wzdluz.normalize() );
+		grupa.add( m );
+	}
+
+	// ściany: każdy wielokąt jako wachlarz trójkątów z pierwszego wierzchołka
+	const pozycje: number[] = [];
+	for ( const s of bryla.sciany ) {
+		for ( let i = 1; i + 1 < s.length; i++ ) for ( const j of [ s[0], s[i], s[i + 1] ] ) pozycje.push( ...punkt( j ?? 0 ) );
+	}
+	const geometria = new BufferGeometry();
+	geometria.setAttribute( "position", new Float32BufferAttribute( pozycje, 3 ) );
+	grupa.add(
+		new Mesh( geometria, new MeshBasicMaterial( { color: kolor, transparent: true, opacity: KRYCIE_SCIAN, side: DoubleSide, depthWrite: false } ) ),
+	);
+	return {
+		grupa,
+		kotwice( pierwszy, drugi ) {
+			kule.forEach( ( m, i ) => m.material.color.copy( i === pierwszy ? kolorKotwicy1 : i === drugi ? kolorKotwicy2 : kolorKul ) );
+		},
+	};
+}

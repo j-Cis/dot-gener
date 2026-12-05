@@ -4,17 +4,24 @@
 // ORCID: https://orcid.org/0009-0009-2907-3792
 // Repository: https://github.com/j-Cis/dot-gener
 
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import type { Object3D } from "three";
 import { island } from "@/web/island.ts";
-import { DZIEDZINA_DOMYSLNA } from "@/site/client/scena-3d/dziedzina.ts";
+import { ELEMENTY_3D, type KluczElementu3D } from "@/site/client/registries/for-island-3d.ts";
+import { dziedzinaSymetryczna } from "@/site/client/scena-3d/dziedzina.ts";
+import type { PolaczenieZeScena } from "@/site/client/scena-3d/element-sceny.ts";
 import { type Nawigacja3D, NAWIGACJA_DOMYSLNA, type Widok, WIDOKI, ZAKRESY } from "@/site/client/scena-3d/nawigacja.ts";
 import { type Scena3D, utworzScene } from "@/site/client/scena-3d/scena.ts";
 import { USTAWIENIA_DOMYSLNE } from "@/site/client/scena-3d/ustawienia.ts";
 
 /**
- * Wyspa do eksperymentów z kanwą 3D: panel ustawień (na razie pusty), scena i pasek suwaków nawigacji pod nią.
+ * Wyspa do eksperymentów z kanwą 3D: panel ustawień, scena i pasek suwaków nawigacji pod nią.
  * Widok zmienia się tylko suwakami (OBRÓT, ODCHYLENIE, ROTACJA, ZOOM, RZUT) i przyciskami nad sceną;
  * kursor na scenie niczego nie zmienia, a kółko myszy przewija stronę.
+ *
+ * Kanwa nie zna elementów, które się na niej umieszcza: strona wybiera je kluczami z rejestru
+ * (registries/for-island-3d.ts), a każdy element dostaje w panelu swoją sekcję i połączenie ze sceną
+ * (scena-3d/element-sceny.ts).
  */
 
 /** Długość CSS wysokości wyspy. */
@@ -25,6 +32,10 @@ export interface Kanwa3DProps {
 	height?: Dlugosc3D;
 	/** Początkowa szerokość panelu w pikselach. Domyślnie 320, jak w Desmos. */
 	panelWidth?: number;
+	/** Elementy umieszczane na kanwie — klucze z registries/for-island-3d.ts. */
+	elements?: readonly KluczElementu3D[];
+	/** Zakres osi: na każdej od −range do range. Domyślnie 10, jak w Desmos. */
+	range?: number;
 }
 
 const MIN_PANEL = 200;
@@ -55,33 +66,70 @@ const OPISY: { readonly [W in Widok]: string } = {
 
 const WIDOKI_KOLEJNO = Object.keys( WIDOKI ) as Widok[];
 
+/** Ikony przycisku pełnego ekranu: narożniki na zewnątrz (wejście) i do środka (wyjście). */
+const IKONA_PELNY = "M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4";
+const IKONA_WYJDZ = "M7 3v4H3M13 3v4h4M17 13h-4v4M3 13h4v4";
+
 export default island(
 	import.meta.url,
-	function Kanwa3D( { height = "70vh", panelWidth = 320 }: Kanwa3DProps ) {
+	function Kanwa3D( { height = "70vh", panelWidth = 320, elements = [], range = 10 }: Kanwa3DProps ) {
 		const wyspa = useRef<HTMLDivElement>( null );
 		const scenaEl = useRef<HTMLDivElement>( null );
 		const plotno = useRef<HTMLCanvasElement>( null );
 		const napisy = useRef<HTMLCanvasElement>( null );
-		const scena = useRef<Scena3D | null>( null );
+		const scena = useRef<Scena3D<KluczElementu3D> | null>( null );
 		const raf = useRef<number | null>( null );
 		const uchwyt = useRef<{ id: number; x: number; szerokosc: number } | null>( null );
 		const [ nawigacja, setNawigacja ] = useState<Nawigacja3D>( NAWIGACJA_DOMYSLNA );
 		const [ panel, setPanel ] = useState( panelWidth );
 		const [ panelOtwarty, setPanelOtwarty ] = useState( true );
-		/** Nawigacja z ostatniego renderu — dla klatki rysowanej poza renderem (ResizeObserver, rAF). */
+		const [ pelnyEkran, setPelnyEkran ] = useState( false );
+		/** Nawigacja i dziedzina z ostatniego renderu — dla klatki rysowanej poza renderem (ResizeObserver, rAF). */
 		const nawigacjaTeraz = useRef( nawigacja );
 		nawigacjaTeraz.current = nawigacja;
+		const dziedzina = useMemo( () => dziedzinaSymetryczna( range ), [ range ] );
+		const dziedzinaTeraz = useRef( dziedzina );
+		dziedzinaTeraz.current = dziedzina;
+		/** Elementy bez powtórzeń, w kolejności podanej przez stronę. */
+		const klucze = useMemo( () => [ ...new Set( elements ) ], [ elements.join( "\n" ) ] );
 
 		const rysuj = () => {
 			raf.current = null;
-			scena.current?.rysuj( { nawigacja: nawigacjaTeraz.current, dziedzina: DZIEDZINA_DOMYSLNA, ustawienia: USTAWIENIA_DOMYSLNE } );
+			scena.current?.rysuj( { nawigacja: nawigacjaTeraz.current, dziedzina: dziedzinaTeraz.current, ustawienia: USTAWIENIA_DOMYSLNE } );
+		};
+		const zaplanuj = () => {
+			if ( raf.current === null ) raf.current = requestAnimationFrame( rysuj );
+		};
+
+		/**
+		 * Obiekty elementów i ich połączenia ze sceną. Elementy (dzieci w panelu) wstawiają obiekty w swoich efektach,
+		 * a te działają przed efektem wyspy, który tworzy scenę — dlatego obiekty czekają tu, aż scena powstanie.
+		 */
+		const obiekty = useRef( new Map<KluczElementu3D, Object3D>() );
+		const polaczenia = useRef( new Map<KluczElementu3D, PolaczenieZeScena>() );
+		const polaczenie = ( k: KluczElementu3D ): PolaczenieZeScena => {
+			let p = polaczenia.current.get( k );
+			if ( p === undefined ) {
+				p = {
+					ustaw: ( o ) => {
+						if ( o === null ) obiekty.current.delete( k );
+						else obiekty.current.set( k, o );
+						scena.current?.ustawElement( k, o );
+						zaplanuj();
+					},
+					odswiez: zaplanuj,
+				};
+				polaczenia.current.set( k, p );
+			}
+			return p;
 		};
 
 		useEffect( () => {
 			const el = scenaEl.current, p = plotno.current, n = napisy.current;
 			if ( !el || !p || !n ) return;
-			const s = utworzScene( p, n );
+			const s = utworzScene<KluczElementu3D>( p, n );
 			scena.current = s;
+			for ( const [ k, o ] of obiekty.current ) s.ustawElement( k, o );
 			const ro = new ResizeObserver( () => {
 				s.rozmiar( el.clientWidth, el.clientHeight, globalThis.devicePixelRatio || 1 );
 				rysuj(); // od razu, w tej samej klatce co zmiana rozmiaru — bez mignięcia pustego płótna
@@ -95,10 +143,8 @@ export default island(
 			};
 		}, [] );
 
-		// nowa klatka po każdej zmianie nawigacji
-		useEffect( () => {
-			if ( raf.current === null ) raf.current = requestAnimationFrame( rysuj );
-		}, [ nawigacja ] );
+		// nowa klatka po każdej zmianie nawigacji albo zakresu osi
+		useEffect( zaplanuj, [ nawigacja, dziedzina ] );
 
 		const zmien = ( k: keyof Nawigacja3D, v: number ) => {
 			const [ min, max ] = ZAKRESY[k];
@@ -107,6 +153,19 @@ export default island(
 		const pokazWidok = ( w: Widok ) => {
 			const [ obrot, odchylenie ] = WIDOKI[w];
 			setNawigacja( ( n ) => ( { ...n, obrot, odchylenie, rotacja: 0 } ) );
+		};
+
+		// pełny ekran całej wyspy; stan czytamy ze zdarzenia, bo wyjść można też klawiszem Esc
+		useEffect( () => {
+			const zmiana = () => setPelnyEkran( wyspa.current !== null && document.fullscreenElement === wyspa.current );
+			document.addEventListener( "fullscreenchange", zmiana );
+			return () => document.removeEventListener( "fullscreenchange", zmiana );
+		}, [] );
+		const przelaczPelnyEkran = () => {
+			const el = wyspa.current;
+			if ( el === null ) return;
+			const zadanie = document.fullscreenElement === el ? document.exitFullscreen() : el.requestFullscreen();
+			zadanie.catch( ( blad: unknown ) => console.warn( "Kanwa3D: pełny ekran niedostępny", blad ) );
 		};
 
 		// uchwyt między panelem a sceną: zmiana szerokości panelu
@@ -127,31 +186,38 @@ export default island(
 		return (
 			<div ref={wyspa} class="kanwa3d" style={`height: ${height}; --kanwa3d-panel: ${panel}px`}>
 				<div class="kanwa3d-gora">
-					{panelOtwarty && (
-						<>
-							<aside class="kanwa3d-panel" aria-label="Ustawienia sceny 3D">
-								<header class="kanwa3d-panel-naglowek">
-									<span>Ustawienia</span>
-									<button type="button" class="kanwa3d-przycisk" title="Ukryj panel" aria-label="Ukryj panel" onClick={() => setPanelOtwarty( false )}>
-										«
-									</button>
-								</header>
-								<div class="kanwa3d-panel-tresc">
-									<p class="kanwa3d-pusto">Tu będą ustawienia i suwaki.</p>
-								</div>
-							</aside>
-							<div
-								class="kanwa3d-uchwyt"
-								role="separator"
-								aria-orientation="vertical"
-								aria-label="Szerokość panelu"
-								onPointerDown={uchwytDown}
-								onPointerMove={uchwytMove}
-								onPointerUp={uchwytUp}
-								onPointerCancel={uchwytUp}
-							/>
-						</>
-					)}
+					{/* ukryty panel zostaje w dokumencie: elementy w nim trzymają swój stan i obiekty w scenie */}
+					<aside class="kanwa3d-panel" aria-label="Ustawienia sceny 3D" hidden={!panelOtwarty}>
+						<header class="kanwa3d-panel-naglowek">
+							<span>Ustawienia</span>
+							<button type="button" class="kanwa3d-przycisk" title="Ukryj panel" aria-label="Ukryj panel" onClick={() => setPanelOtwarty( false )}>
+								«
+							</button>
+						</header>
+						<div class="kanwa3d-panel-tresc">
+							{klucze.length === 0 && <p class="kanwa3d-pusto">Brak elementów na kanwie.</p>}
+							{klucze.map( ( k ) => {
+								const [ tytul, Element ] = ELEMENTY_3D[k];
+								return (
+									<section key={k} class="kanwa3d-sekcja">
+										<h3 class="kanwa3d-sekcja-tytul">{tytul}</h3>
+										<Element scena={polaczenie( k )} />
+									</section>
+								);
+							} )}
+						</div>
+					</aside>
+					<div
+						class="kanwa3d-uchwyt"
+						role="separator"
+						aria-orientation="vertical"
+						aria-label="Szerokość panelu"
+						hidden={!panelOtwarty}
+						onPointerDown={uchwytDown}
+						onPointerMove={uchwytMove}
+						onPointerUp={uchwytUp}
+						onPointerCancel={uchwytUp}
+					/>
 					<div ref={scenaEl} class="kanwa3d-scena">
 						<canvas ref={plotno} class="kanwa3d-plotno" />
 						<canvas ref={napisy} class="kanwa3d-plotno kanwa3d-napisy" />
@@ -164,21 +230,17 @@ export default island(
 							)}
 							{WIDOKI_KOLEJNO.map( ( w ) => <button key={w} type="button" class="kanwa3d-przycisk" title={OPISY[w]} onClick={() => pokazWidok( w )}>{w}</button> )}
 						</div>
-						<div class="kanwa3d-przyciski kanwa3d-przyciski-zoom">
-							<button type="button" class="kanwa3d-przycisk" title="Przybliż ×2" aria-label="Przybliż" onClick={() => zmien( "zoom", nawigacja.zoom + 1 )}>
-								+
-							</button>
-							<button type="button" class="kanwa3d-przycisk" title="Oddal ×2" aria-label="Oddal" onClick={() => zmien( "zoom", nawigacja.zoom - 1 )}>
-								−
-							</button>
+						<div class="kanwa3d-przyciski kanwa3d-przyciski-ekran">
 							<button
 								type="button"
 								class="kanwa3d-przycisk"
-								title="Powiększenie ×1"
-								aria-label="Powiększenie ×1"
-								onClick={() => zmien( "zoom", NAWIGACJA_DOMYSLNA.zoom )}
+								title={pelnyEkran ? "Wyjdź z pełnego ekranu" : "Pełny ekran"}
+								aria-label={pelnyEkran ? "Wyjdź z pełnego ekranu" : "Pełny ekran"}
+								onClick={przelaczPelnyEkran}
 							>
-								⌂
+								<svg viewBox="0 0 20 20" aria-hidden="true">
+									<path d={pelnyEkran ? IKONA_WYJDZ : IKONA_PELNY} />
+								</svg>
 							</button>
 						</div>
 					</div>

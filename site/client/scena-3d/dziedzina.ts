@@ -13,7 +13,11 @@ export type Przedzial = readonly [ min: number, max: number ];
  */
 export type Dziedzina = readonly [ x: Przedzial, y: Przedzial, z: Przedzial ];
 
-export const DZIEDZINA_DOMYSLNA: Dziedzina = [ [ -10, 10 ], [ -10, 10 ], [ -10, 10 ] ];
+/** Dziedzina sześcienna: na każdej osi od −r do r. */
+export const dziedzinaSymetryczna = ( r: number ): Dziedzina => [ [ -r, r ], [ -r, r ], [ -r, r ] ];
+
+/** Dziedzina domyślna jak w Desmos 3D: od −10 do 10 na każdej osi. */
+export const DZIEDZINA_DOMYSLNA: Dziedzina = dziedzinaSymetryczna( 10 );
 
 /** „Okrągły” krok siatki: 1, 2 albo 5 razy potęga 10, tak by na przedział przypadało około `ile` kroków. */
 export function krokSiatki( [ a, b ]: Przedzial, ile = 10 ): number {
