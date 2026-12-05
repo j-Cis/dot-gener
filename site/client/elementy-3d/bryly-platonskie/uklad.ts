@@ -103,10 +103,17 @@ export function blokada2( kx: Kontekst, rodzaj: RodzajWezla, blokada: Blokada ):
 	return wynikBlokady( kx.bazoweZero, kandydaci( kx, rodzaj ).map( ( p ) => przeksztalc( kx.zero, p ) ), kx.os1, blokada );
 }
 
-/** Geometria do narysowania: bryła bazowa albo po podziale ścian, i klucz, który zmienia się razem z nią. */
-export function geometria( kx: Kontekst, s: StanBryly ): readonly [ bryla: Wieloscian, klucz: string ] {
-	if ( s.podzial === null || kx.h === null ) return [ kx.bryla, "bazowa" ];
-	return [ podzielSciany( kx.bryla, s.podzial, kx.h ), `${s.podzial}:${kx.h}` ];
+/** Geometria do narysowania: bryła bazowa albo po podziale ścian. */
+export type Geometria = readonly [ bryla: Wieloscian, klucz: string, gwiazda: readonly boolean[] ];
+
+/**
+ * Geometria do narysowania: bryła bazowa albo po podziale ścian, klucz, który zmienia się razem z nią, i dla każdej
+ * ściany — czy to ścianka gwiazdy (z czubka wysokości).
+ */
+export function geometria( kx: Kontekst, s: StanBryly ): Geometria {
+	if ( s.podzial === null || kx.h === null ) return [ kx.bryla, "bazowa", kx.bryla.sciany.map( () => false ) ];
+	const [ bryla, gwiazda ] = podzielSciany( kx.bryla, s.podzial, kx.h );
+	return [ bryla, `${s.podzial}:${kx.h}`, gwiazda ];
 }
 
 /** Ułożenie bryły na scenie. */

@@ -4,12 +4,26 @@
 // ORCID: https://orcid.org/0009-0009-2907-3792
 // Repository: https://github.com/j-Cis/dot-gener
 
-import { BufferGeometry, Color, CylinderGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, SphereGeometry, Vector3 } from "three";
+import {
+	BackSide,
+	BufferGeometry,
+	Color,
+	CylinderGeometry,
+	Float32BufferAttribute,
+	FrontSide,
+	Group,
+	Mesh,
+	MeshBasicMaterial,
+	MeshStandardMaterial,
+	SphereGeometry,
+	Vector3,
+} from "three";
 import type { Wieloscian } from "@/site/common/geom3d/wieloscian-wypukly.ts";
 import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
 import {
 	JASNOSC_BELEK,
 	JASNOSC_KUL,
+	JASNOSC_SCIAN_GWIAZDY,
 	KRYCIE_SCIAN,
 	ODCIEN_KOTWICY_1,
 	ODCIEN_KOTWICY_2,
@@ -19,10 +33,11 @@ import {
 } from "@/site/client/elementy-3d/bryly-platonskie/dane.ts";
 
 /**
- * Obiekt three.js bryły (także po podziale ścian): węzły to kule, krawędzie — belki (walce), ściany — bardzo
- * przezroczyste płaty. Kule mają odcień jaśniejszy, a belki ciemniejszy niż kolor bryły (dane.ts); węzły
+ * Obiekt three.js bryły (także po podziale ścian): węzły to kule, krawędzie — belki (walce), ściany — przezroczyste
+ * płaty o regulowanym kryciu. Kule mają odcień jaśniejszy, a belki ciemniejszy niż kolor bryły (dane.ts); węzły
  * zakotwiczone — jeszcze inny. Kule dzielą jedną geometrię, ale każda ma własny materiał, żeby `kotwice` mogło zmienić
- * kolor pojedynczego węzła. Belki dzielą geometrię i materiał. Ściany nie zapisują głębi, więc nie zasłaniają belek.
+ * kolor pojedynczego węzła. Belki dzielą geometrię i materiał. Ściany nie zapisują głębi, więc nie zasłaniają belek
+ * leżących za nimi, dopóki są przezroczyste.
  */
 export interface ObiektBryly {
 	readonly grupa: Group;
@@ -32,12 +47,18 @@ export interface ObiektBryly {
 	 * Pozostałe kule wracają do zwykłego odcienia.
 	 */
 	readonly kotwice: ( pierwszy: Wektor3, drugi: Wektor3 | null ) => void;
+	/** Ustawia krycie ścian: 0 — niewidoczne, 1 — pełne (wtedy nieprzezroczyste i zasłaniają to, co za nimi). */
+	readonly krycieScian: ( krycie: number ) => void;
 }
 
 /** Odległość, poniżej której punkt zakotwiczony uznajemy za położony w węźle. */
 const W_WEZLE = 1e-6;
 
-export function obiektBryly( bryla: Wieloscian, kolor: string ): ObiektBryly {
+/**
+ * `gwiazda[f]` mówi, czy ściana `f` to ścianka gwiazdy (z czubka wysokości przy podziale) — takie ściany mają lekko
+ * ciemniejszy kolor niż zwykłe.
+ */
+export function obiektBryly( bryla: Wieloscian, kolor: string, gwiazda: readonly boolean[] ): ObiektBryly {
 	const punkt = ( i: number ): Wektor3 => {
 		const p = bryla.wierzcholki[i];
 		if ( p === undefined ) throw new Error( `obiektBryly: brak wierzchołka ${i}` );
@@ -70,16 +91,26 @@ export function obiektBryly( bryla: Wieloscian, kolor: string ): ObiektBryly {
 		grupa.add( m );
 	}
 
-	// ściany: każdy wielokąt jako wachlarz trójkątów z pierwszego wierzchołka
-	const pozycje: number[] = [];
-	for ( const s of bryla.sciany ) {
-		for ( let i = 1; i + 1 < s.length; i++ ) for ( const j of [ s[0], s[i], s[i + 1] ] ) pozycje.push( ...punkt( j ?? 0 ) );
-	}
-	const geometria = new BufferGeometry();
-	geometria.setAttribute( "position", new Float32BufferAttribute( pozycje, 3 ) );
-	grupa.add(
-		new Mesh( geometria, new MeshBasicMaterial( { color: kolor, transparent: true, opacity: KRYCIE_SCIAN, side: DoubleSide, depthWrite: false } ) ),
-	);
+	// ściany: każdy wielokąt jako wachlarz trójkątów z pierwszego wierzchołka; zwykłe i ścianki gwiazdy osobno
+	const zwykle: number[] = [], gwiazdy: number[] = [];
+	bryla.sciany.forEach( ( s, f ) => {
+		const cel = gwiazda[f] === true ? gwiazdy : zwykle;
+		for ( let i = 1; i + 1 < s.length; i++ ) for ( const j of [ s[0], s[i], s[i + 1] ] ) cel.push( ...punkt( j ?? 0 ) );
+	} );
+	const rodzajeScian = [ [ zwykle, new Color( kolor ) ], [ gwiazdy, odcien( [ 0, 0, JASNOSC_SCIAN_GWIAZDY ] ) ] ] as const;
+	// każdy rodzaj rysujemy dwa razy: najpierw stronę tylną, potem przednią (renderOrder). W bryle wypukłej tylne ściany
+	// leżą zawsze za przednimi, więc przezroczystość składa się w dobrej kolejności przy każdym kryciu
+	const sciany = rodzajeScian.flatMap( ( [ pozycje, c ] ) => {
+		if ( pozycje.length === 0 ) return [];
+		const geometria = new BufferGeometry();
+		geometria.setAttribute( "position", new Float32BufferAttribute( pozycje, 3 ) );
+		return [ BackSide, FrontSide ].map( ( strona, kolejnosc ) => {
+			const m = new Mesh( geometria, new MeshBasicMaterial( { color: c, transparent: true, opacity: KRYCIE_SCIAN, side: strona, depthWrite: false } ) );
+			m.renderOrder = kolejnosc;
+			grupa.add( m );
+			return m;
+		} );
+	} );
 	// znaczniki punktów zakotwiczonych, które nie są węzłami rysunku
 	const znaczniki = [ kolorKotwicy1, kolorKotwicy2 ].map( ( c ) => {
 		const m = new Mesh( kula, material( c ) );
@@ -104,6 +135,17 @@ export function obiektBryly( bryla: Wieloscian, kolor: string ): ObiektBryly {
 					znacznik.visible = true;
 				}
 			} );
+		},
+		krycieScian( krycie ) {
+			// pełne ściany są nieprzezroczyste i zapisują głębię — wtedy bryły i belki zasłaniają się poprawnie
+			const pelne = krycie >= 1;
+			for ( const m of sciany ) {
+				if ( m.material.transparent === pelne ) m.material.needsUpdate = true;
+				m.material.transparent = !pelne;
+				m.material.depthWrite = pelne;
+				m.material.opacity = krycie;
+				m.visible = krycie > 0;
+			}
 		},
 	};
 }

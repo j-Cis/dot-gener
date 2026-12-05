@@ -49,6 +49,12 @@ export const KOLORY: { readonly [K in KluczBrylyPlatonskiej]: string } = {
 export const JASNOSC_KUL = 0.16;
 export const JASNOSC_BELEK = -0.1;
 
+/**
+ * Ścianki gwiazdy (ściany piramid wyprowadzone z czubka wysokości przy podziale) są lekko ciemniejsze od zwykłych
+ * ścian — przesunięcie jasności w HSL — żeby łatwo je odróżnić.
+ */
+export const JASNOSC_SCIAN_GWIAZDY = -0.14;
+
 /** Przesunięcie odcienia w HSL: [barwa, nasycenie, jasność], każde −1…1 (barwa: 1 = pełne koło). */
 export type PrzesuniecieHSL = readonly [ barwa: number, nasycenie: number, jasnosc: number ];
 
@@ -63,5 +69,6 @@ export const ODCIEN_KOTWICY_2: PrzesuniecieHSL = [ 0.12, 0, 0.2 ];
 export const PROMIEN_KULI = 0.045;
 /** Promień belki krawędzi. */
 export const PROMIEN_BELKI = 0.015;
-/** Krycie ścian: bardzo przezroczyste, tylko delikatnie widoczne. */
+/** Krycie ścian na start: bardzo przezroczyste, tylko delikatnie widoczne. Zmienia je suwak „Krycie ścian” (0…1). */
 export const KRYCIE_SCIAN = 0.08;
+export const KROK_KRYCIA = 0.01;

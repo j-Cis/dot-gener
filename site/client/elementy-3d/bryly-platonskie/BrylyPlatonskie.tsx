@@ -9,18 +9,17 @@ import { Group } from "three";
 import type { ElementScenyProps } from "@/site/client/scena-3d/element-sceny.ts";
 import { zwolnij } from "@/site/client/scena-3d/zwolnij.ts";
 import { BRYLY_PLATONSKIE, type KluczBrylyPlatonskiej, opisS } from "@/site/common/geom3d/bryly-platonskie.ts";
-import type { Wieloscian } from "@/site/common/geom3d/wieloscian-wypukly.ts";
 import BlokadyBryly from "@/site/client/elementy-3d/bryly-platonskie/BlokadyBryly.tsx";
-import { KOLORY } from "@/site/client/elementy-3d/bryly-platonskie/dane.ts";
+import { KOLORY, KROK_KRYCIA, KRYCIE_SCIAN } from "@/site/client/elementy-3d/bryly-platonskie/dane.ts";
 import { type ObiektBryly, obiektBryly } from "@/site/client/elementy-3d/bryly-platonskie/obiekt.ts";
 import PodzialBryly from "@/site/client/elementy-3d/bryly-platonskie/PodzialBryly.tsx";
 import { STAN_POCZATKOWY_BRYLY, type StanBryly } from "@/site/client/elementy-3d/bryly-platonskie/stan.ts";
-import { geometria, type Kontekst, kontekst, type Uklad, uklad } from "@/site/client/elementy-3d/bryly-platonskie/uklad.ts";
+import { type Geometria, geometria, type Kontekst, kontekst, type Uklad, uklad } from "@/site/client/elementy-3d/bryly-platonskie/uklad.ts";
 
 /**
  * Element sceny „bryły platońskie”: w panelu każdą z pięciu brył można włączyć, zablokować jej węzły na osiach
  * i płaszczyznach (BlokadyBryly) i podzielić jej ściany (PodzialBryly). Wszystkie mają środek w (0, 0, 0) i promień
- * sfery opisanej na bryle bazowej równy 1.
+ * sfery opisanej na bryle bazowej równy 1. Jeden suwak na górze ustawia krycie ścian wszystkich brył.
  */
 
 type StanBryl = { readonly [K in KluczBrylyPlatonskiej]: StanBryly };
@@ -42,13 +41,15 @@ const OPISY_S: { readonly [K in KluczBrylyPlatonskiej]: string } = {
 };
 
 /** Wszystko, co liczymy dla widocznej bryły: dane wspólne blokad, ułożenie i geometrię z jej kluczem. */
-type Obliczenia = readonly [ kontekst: Kontekst, uklad: Uklad, geometria: readonly [ bryla: Wieloscian, klucz: string ] ];
+type Obliczenia = readonly [ kontekst: Kontekst, uklad: Uklad, geometria: Geometria ];
 
 /** Obiekt bryły na scenie i klucz geometrii, z której go zbudowano — inny klucz oznacza przebudowę. */
 type NaScenie = readonly [ obiekt: ObiektBryly, klucz: string ];
 
 export default function BrylyPlatonskie( { scena }: ElementScenyProps ) {
 	const [ stan, setStan ] = useState<StanBryl>( STAN_POCZATKOWY );
+	/** Krycie ścian wszystkich brył: 0 — niewidoczne, 1 — pełne. */
+	const [ krycie, setKrycie ] = useState( KRYCIE_SCIAN );
 	/** Grupa elementu w scenie (przez cały czas jego życia) i obiekty widocznych brył w niej. */
 	const korzen = useRef<Group | null>( null );
 	const obiekty = useRef( new Map<KluczBrylyPlatonskiej, NaScenie>() );
@@ -85,9 +86,9 @@ export default function BrylyPlatonskie( { scena }: ElementScenyProps ) {
 				naScenie = undefined;
 			}
 			if ( o === undefined ) continue;
-			const [ , u, [ bryla, klucz ] ] = o;
+			const [ , u, [ bryla, klucz, gwiazda ] ] = o;
 			if ( naScenie === undefined ) {
-				const nowy = obiektBryly( bryla, KOLORY[k] );
+				const nowy = obiektBryly( bryla, KOLORY[k], gwiazda );
 				nowy.grupa.matrixAutoUpdate = false;
 				g.add( nowy.grupa );
 				naScenie = [ nowy, klucz ];
@@ -97,14 +98,20 @@ export default function BrylyPlatonskie( { scena }: ElementScenyProps ) {
 			obiekt.grupa.matrix.copy( u.macierz );
 			obiekt.grupa.matrixWorldNeedsUpdate = true;
 			obiekt.kotwice( ...u.kotwice );
+			obiekt.krycieScian( krycie );
 		}
 		scena.odswiez();
-	}, [ stan ] );
+	}, [ stan, krycie ] );
 
 	const zmien = ( k: KluczBrylyPlatonskiej, zmiana: Partial<StanBryly> ) => setStan( ( s ) => ( { ...s, [k]: { ...s[k], ...zmiana } } ) );
 
 	return (
 		<>
+			<label class="kanwa3d-pole" title="Krycie ścian wszystkich brył: 0% — niewidoczne, 100% — pełne">
+				<span>Krycie ścian</span>
+				<input type="range" min={0} max={1} step={KROK_KRYCIA} value={krycie} onInput={( e ) => setKrycie( Number( e.currentTarget.value ) )} />
+				<output>{Math.round( krycie * 100 )}%</output>
+			</label>
 			{KLUCZE.map( ( k ) => {
 				const b = BRYLY_PLATONSKIE[k], s = stan[k], o = obliczone.get( k );
 				return (

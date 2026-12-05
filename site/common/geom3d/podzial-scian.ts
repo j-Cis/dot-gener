@@ -23,6 +23,12 @@ export const PODZIALY = [ "srodek", "polowy" ] as const satisfies readonly Podzi
 export const czyPodzial = ( t: string ): t is Podzial => PODZIALY.some( ( p ) => p === t );
 
 /**
+ * Wynik podziału: wielościan i — dla każdej jego ściany — czy to ścianka gwiazdy, czyli ściana piramidy wyprowadzona
+ * z czubka wysokości. Pozostałe ściany (narożne trójkąty przy `polowy`) leżą w płaszczyźnie dawnej ściany.
+ */
+export type PodzielonaBryla = readonly [ bryla: Wieloscian, gwiazda: readonly boolean[] ];
+
+/**
  * Dzieli każdą ścianę wielościanu. `h` to wysokość czubka nad środkiem ściany: dodatnia na zewnątrz bryły,
  * ujemna do środka (wklęsłość); 0 — czubek leży w płaszczyźnie ściany.
  *
@@ -31,10 +37,15 @@ export const czyPodzial = ( t: string ): t is Podzial => PODZIALY.some( ( p ) =>
  * krawędzi. Ściany wejściowe muszą mieć wierzchołki po kolei, przeciwnie do ruchu wskazówek zegara patrząc z zewnątrz
  * (jak z `wieloscianWypukly`). Połowy i czubki liczymy tak samo jak `wezly`.
  */
-export function podzielSciany( w: Wieloscian, podzial: Podzial, h: number ): Wieloscian {
+export function podzielSciany( w: Wieloscian, podzial: Podzial, h: number ): PodzielonaBryla {
 	const wierzcholki: Wektor3[] = [ ...w.wierzcholki ];
 	const krawedzie: Krawedz[] = [];
 	const sciany: number[][] = [];
+	const gwiazda: boolean[] = [];
+	const dodajSciane = ( s: number[], zCzubka: boolean ) => {
+		sciany.push( s );
+		gwiazda.push( zCzubka );
+	};
 	const punkt = ( i: number ): Wektor3 => {
 		const p = wierzcholki[i];
 		if ( p === undefined ) throw new Error( `podzielSciany: brak wierzchołka ${i}` );
@@ -70,7 +81,7 @@ export function podzielSciany( w: Wieloscian, podzial: Podzial, h: number ): Wie
 		if ( podzial === "srodek" ) {
 			s.forEach( ( v, i ) => {
 				krawedzie.push( [ v, a ] );
-				sciany.push( [ a, v, kolejny( s, i + 1 ) ] );
+				dodajSciane( [ a, v, kolejny( s, i + 1 ) ], true );
 			} );
 			return;
 		}
@@ -78,11 +89,11 @@ export function podzielSciany( w: Wieloscian, podzial: Podzial, h: number ): Wie
 		m.forEach( ( mi, i ) => {
 			const mn = kolejny( m, i + 1 );
 			krawedzie.push( [ mi, mn ], [ mi, a ] );
-			sciany.push( [ mi, kolejny( s, i + 1 ), mn ] ); // narożnik przy wierzchołku między dwiema połowami
-			sciany.push( [ a, mi, mn ] ); // ścianka piramidy
+			dodajSciane( [ mi, kolejny( s, i + 1 ), mn ], false ); // narożnik przy wierzchołku między dwiema połowami
+			dodajSciane( [ a, mi, mn ], true ); // ścianka piramidy
 		} );
 	} );
-	return { wierzcholki, krawedzie, sciany };
+	return [ { wierzcholki, krawedzie, sciany }, gwiazda ];
 }
 
 const kluczKrawedzi = ( a: number, b: number ): string => a < b ? `${a},${b}` : `${b},${a}`;
