@@ -19,6 +19,8 @@ const KOLOR_PUDLA = "#8a8b98";
 const KOLOR_SIATKI = "#3a3c4a";
 /** Kolor przekątnych u, v, w — delikatny szary. */
 const KOLOR_PRZEKATNYCH = "#9a9cab";
+/** Kolor osi i, j, m, n, p, q — szary ciemniejszy niż u, v, w, żeby odróżnić kierunki ścian od przekątnych pudła. */
+const KOLOR_SCIAN = "#7d8597";
 /** Kolor przekątnej t — fiolet, odróżnialny od kolorów osi x, y, z. */
 const KOLOR_T = "#a24bff";
 
@@ -26,14 +28,21 @@ const KOLOR_T = "#a24bff";
 export type Przekatna = readonly [ nazwa: string, kierunek: readonly [ x: number, y: number, z: number ], kolor: string, krycie: number ];
 
 /**
- * Delikatne osie wzdłuż przekątnych pudła. Każda prosta biegnie przez początek układu w obie strony; nazwa stoi
- * przy końcu w podanym kierunku (v = [1, 1, −1] to ta sama prosta co [−1, −1, 1]). Przekątna t jest wyraźniejsza.
+ * Delikatne osie przez początek układu: wzdłuż przekątnych pudła (t, u, v, w) i — parami, w płaszczyznach układu —
+ * w kierunkach przekątnych ścian: i, j w płaszczyźnie XY, m, n w XZ, p, q w YZ. Każda prosta biegnie w obie strony;
+ * nazwa stoi przy końcu w podanym kierunku (v = [1, 1, −1] to ta sama prosta co [−1, −1, 1]). Przekątna t jest wyraźniejsza.
  */
 export const PRZEKATNE = [
 	[ "t", [ 1, 1, 1 ], KOLOR_T, 0.8 ],
 	[ "u", [ 1, -1, 1 ], KOLOR_PRZEKATNYCH, 0.35 ],
 	[ "v", [ 1, 1, -1 ], KOLOR_PRZEKATNYCH, 0.35 ],
 	[ "w", [ -1, 1, 1 ], KOLOR_PRZEKATNYCH, 0.35 ],
+	[ "i", [ 1, 1, 0 ], KOLOR_SCIAN, 0.3 ],
+	[ "j", [ 1, -1, 0 ], KOLOR_SCIAN, 0.3 ],
+	[ "m", [ 1, 0, 1 ], KOLOR_SCIAN, 0.3 ],
+	[ "n", [ 1, 0, -1 ], KOLOR_SCIAN, 0.3 ],
+	[ "p", [ 0, 1, 1 ], KOLOR_SCIAN, 0.3 ],
+	[ "q", [ 0, 1, -1 ], KOLOR_SCIAN, 0.3 ],
 ] as const satisfies readonly Przekatna[];
 
 /** Odcinki jako płaska lista współrzędnych: x1, y1, z1, x2, y2, z2, … */

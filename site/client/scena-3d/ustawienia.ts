@@ -13,11 +13,11 @@ export interface Ustawienia3D {
 	readonly pudlo: boolean;
 	/** Osie x, y, z przez początek układu. */
 	readonly osie: boolean;
-	/** Napisy przy końcach osi (x, y, z) i przekątnych (t, u, v, w). */
+	/** Napisy przy końcach osi (x, y, z) i przekątnych (t, u, v, w, i, j, m, n, p, q). */
 	readonly etykietyOsi: boolean;
 	/** Siatka na płaszczyźnie z = 0. */
 	readonly plaszczyzna: boolean;
-	/** Delikatne osie wzdłuż przekątnych pudła: t, u, v, w (obiekty-dziedziny.ts). */
+	/** Delikatne osie: przekątne pudła t, u, v, w i kierunki przekątnych ścian i, j, m, n, p, q (obiekty-dziedziny.ts). */
 	readonly przekatne: boolean;
 }
 
