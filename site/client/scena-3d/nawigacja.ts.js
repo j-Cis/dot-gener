@@ -1,0 +1,71 @@
+// @project-metadata
+// Path: site/client/scena-3d/nawigacja.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+/**
+ * Nawigacja sceny: trzy kąty widoku, powiększenie i rodzaj rzutu. Ustawia się je tylko suwakami pod sceną
+ * i przyciskami szybkich widoków — kursor na scenie niczego nie zmienia.
+ */ export const ZAKRESY = {
+  obrot: [
+    -180,
+    180,
+    1
+  ],
+  odchylenie: [
+    -90,
+    90,
+    1
+  ],
+  rotacja: [
+    -180,
+    180,
+    1
+  ],
+  zoom: [
+    -2,
+    4,
+    0.05
+  ],
+  rzut: [
+    0,
+    6.25,
+    0.05
+  ]
+};
+/** Wysokość kamery patrzącej wzdłuż przekątnej sześcianu: atan(1/√2) ≈ 35,26°. */ const KAT_PRZEKATNEJ = Math.atan(Math.SQRT1_2) * 180 / Math.PI;
+/**
+ * Szybkie widoki: [obrót, odchylenie]; rotacja wraca do 0.
+ * ISOMETR. patrzy wzdłuż przekątnej [1, −1, 1] (z tej samej strony co domyślny widok Desmos 3D),
+ * „x+y+z=0” — wzdłuż normalnej [1, 1, 1], więc ta płaszczyzna leży równolegle do ekranu.
+ * Oba to rzut izometryczny (w rzucie równoległym), tylko z dwóch różnych stron.
+ */ export const WIDOKI = {
+  "ISOMETR.": [
+    -45,
+    KAT_PRZEKATNEJ
+  ],
+  XY: [
+    -90,
+    90
+  ],
+  XZ: [
+    -90,
+    0
+  ],
+  YZ: [
+    0,
+    0
+  ],
+  "x+y+z=0": [
+    45,
+    KAT_PRZEKATNEJ
+  ]
+};
+export const NAWIGACJA_DOMYSLNA = {
+  obrot: WIDOKI["ISOMETR."][0],
+  odchylenie: WIDOKI["ISOMETR."][1],
+  rotacja: 0,
+  zoom: 0,
+  rzut: 1
+};
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNpdGUvY2xpZW50L3NjZW5hLTNkL25hd2lnYWNqYS50cyJdLCJzb3VyY2VzQ29udGVudCI6WyIvLyBAcHJvamVjdC1tZXRhZGF0YVxuLy8gUGF0aDogc2l0ZS9jbGllbnQvc2NlbmEtM2QvbmF3aWdhY2phLnRzXG4vLyBBdXRob3I6IEphbiBSb21hbiBDaXNvd3NraVxuLy8gT1JDSUQ6IGh0dHBzOi8vb3JjaWQub3JnLzAwMDktMDAwOS0yOTA3LTM3OTJcbi8vIFJlcG9zaXRvcnk6IGh0dHBzOi8vZ2l0aHViLmNvbS9qLUNpcy9kb3QtZ2VuZXJcblxuLyoqXG4gKiBOYXdpZ2FjamEgc2Nlbnk6IHRyenkga8SFdHkgd2lkb2t1LCBwb3dpxJlrc3plbmllIGkgcm9kemFqIHJ6dXR1LiBVc3Rhd2lhIHNpxJkgamUgdHlsa28gc3V3YWthbWkgcG9kIHNjZW7EhVxuICogaSBwcnp5Y2lza2FtaSBzenlia2ljaCB3aWRva8OzdyDigJQga3Vyc29yIG5hIHNjZW5pZSBuaWN6ZWdvIG5pZSB6bWllbmlhLlxuICovXG5leHBvcnQgaW50ZXJmYWNlIE5hd2lnYWNqYTNEIHtcblx0LyoqIE9CUsOTVCDigJQgYXp5bXV0IGthbWVyeSB3IHN0b3BuaWFjaDoga8SFdCBvZCBvc2kgK3ggdyBzdHJvbsSZIG9zaSAreS4gKi9cblx0cmVhZG9ubHkgb2Jyb3Q6IG51bWJlcjtcblx0LyoqIE9EQ0hZTEVOSUUg4oCUIHd5c29rb8WbxIcga2FtZXJ5IG5hZCBwxYJhc3pjenl6bsSFIFhZIHcgc3RvcG5pYWNoOiAwID0geiBib2t1LCA5MCA9IHogZ8OzcnksIOKIkjkwID0geiBkb8WCdS4gKi9cblx0cmVhZG9ubHkgb2RjaHlsZW5pZTogbnVtYmVyO1xuXHQvKiogUk9UQUNKQSDigJQgb2Jyw7N0IG9icmF6dSB3b2vDs8WCIG9zaSBwYXRyemVuaWEgdyBzdG9wbmlhY2gsIGRvZGF0bmkgcHJ6ZWNpd25pZSBkbyBydWNodSB3c2thesOzd2VrIHplZ2FyYS4gKi9cblx0cmVhZG9ubHkgcm90YWNqYTogbnVtYmVyO1xuXHQvKiogWk9PTSDigJQgcG93acSZa3N6ZW5pZSBqYWtvIHd5a8WCYWRuaWsgcG90xJlnaSBkd8OzamtpOiAwID0gw5cxLCAxID0gw5cyLCDiiJIxID0gw5cwLDUuICovXG5cdHJlYWRvbmx5IHpvb206IG51bWJlcjtcblx0LyoqXG5cdCAqIFJaVVQg4oCUIHpuaWVrc3p0YcWCY2VuaWUgcGVyc3Bla3R5d3ksIGphayB3IERlc21vcyAzRDogMCA9IHJ6dXQgcsOzd25vbGVnxYJ5LCAxID0gcGVyc3Bla3R5d2EgZG9tecWbbG5hLFxuXHQgKiA2LDI1ID0gbmFqc2lsbmllanN6YSAoa2FtZXJhIDggamVkbm9zdGVrIG9kIMWbcm9ka2EpLlxuXHQgKi9cblx0cmVhZG9ubHkgcnp1dDogbnVtYmVyO1xufVxuXG4vKiogWmFrcmVzIHN1d2FrYTogW21pbiwgbWF4LCBrcm9rXS4gKi9cbmV4cG9ydCB0eXBlIFpha3JlcyA9IHJlYWRvbmx5IFsgbWluOiBudW1iZXIsIG1heDogbnVtYmVyLCBrcm9rOiBudW1iZXIgXTtcblxuZXhwb3J0IGNvbnN0IFpBS1JFU1k6IHsgcmVhZG9ubHkgW0sgaW4ga2V5b2YgTmF3aWdhY2phM0RdOiBaYWtyZXMgfSA9IHtcblx0b2Jyb3Q6IFsgLTE4MCwgMTgwLCAxIF0sXG5cdG9kY2h5bGVuaWU6IFsgLTkwLCA5MCwgMSBdLFxuXHRyb3RhY2phOiBbIC0xODAsIDE4MCwgMSBdLFxuXHR6b29tOiBbIC0yLCA0LCAwLjA1IF0sXG5cdHJ6dXQ6IFsgMCwgNi4yNSwgMC4wNSBdLFxufTtcblxuLyoqIFd5c29rb8WbxIcga2FtZXJ5IHBhdHJ6xIVjZWogd3pkxYJ1xbwgcHJ6ZWvEhXRuZWogc3plxZtjaWFudTogYXRhbigxL+KImjIpIOKJiCAzNSwyNsKwLiAqL1xuY29uc3QgS0FUX1BSWkVLQVRORUogPSBNYXRoLmF0YW4oIE1hdGguU1FSVDFfMiApICogMTgwIC8gTWF0aC5QSTtcblxuLyoqXG4gKiBTenlia2llIHdpZG9raTogW29icsOzdCwgb2RjaHlsZW5pZV07IHJvdGFjamEgd3JhY2EgZG8gMC5cbiAqIElTT01FVFIuIHBhdHJ6eSB3emTFgnXFvCBwcnpla8SFdG5laiBbMSwg4oiSMSwgMV0gKHogdGVqIHNhbWVqIHN0cm9ueSBjbyBkb215xZtsbnkgd2lkb2sgRGVzbW9zIDNEKSxcbiAqIOKAnngreSt6PTDigJ0g4oCUIHd6ZMWCdcW8IG5vcm1hbG5laiBbMSwgMSwgMV0sIHdpxJljIHRhIHDFgmFzemN6eXpuYSBsZcW8eSByw7N3bm9sZWdsZSBkbyBla3JhbnUuXG4gKiBPYmEgdG8gcnp1dCBpem9tZXRyeWN6bnkgKHcgcnp1Y2llIHLDs3dub2xlZ8WCeW0pLCB0eWxrbyB6IGR3w7NjaCByw7PFvG55Y2ggc3Ryb24uXG4gKi9cbmV4cG9ydCBjb25zdCBXSURPS0kgPSB7XG5cdFwiSVNPTUVUUi5cIjogWyAtNDUsIEtBVF9QUlpFS0FUTkVKIF0sXG5cdFhZOiBbIC05MCwgOTAgXSxcblx0WFo6IFsgLTkwLCAwIF0sXG5cdFlaOiBbIDAsIDAgXSxcblx0XCJ4K3krej0wXCI6IFsgNDUsIEtBVF9QUlpFS0FUTkVKIF0sXG59IGFzIGNvbnN0IHNhdGlzZmllcyBSZWFkb25seTxSZWNvcmQ8c3RyaW5nLCByZWFkb25seSBbIG9icm90OiBudW1iZXIsIG9kY2h5bGVuaWU6IG51bWJlciBdPj47XG5cbmV4cG9ydCB0eXBlIFdpZG9rID0ga2V5b2YgdHlwZW9mIFdJRE9LSTtcblxuZXhwb3J0IGNvbnN0IE5BV0lHQUNKQV9ET01ZU0xOQTogTmF3aWdhY2phM0QgPSB7IG9icm90OiBXSURPS0lbXCJJU09NRVRSLlwiXVswXSwgb2RjaHlsZW5pZTogV0lET0tJW1wiSVNPTUVUUi5cIl1bMV0sIHJvdGFjamE6IDAsIHpvb206IDAsIHJ6dXQ6IDEgfTtcbiJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQSxvQkFBb0I7QUFDcEIsMENBQTBDO0FBQzFDLDZCQUE2QjtBQUM3QiwrQ0FBK0M7QUFDL0MsaURBQWlEO0FBRWpEOzs7Q0FHQyxHQW9CRCxPQUFPLE1BQU0sVUFBeUQ7RUFDckUsT0FBTztJQUFFLENBQUM7SUFBSztJQUFLO0dBQUc7RUFDdkIsWUFBWTtJQUFFLENBQUM7SUFBSTtJQUFJO0dBQUc7RUFDMUIsU0FBUztJQUFFLENBQUM7SUFBSztJQUFLO0dBQUc7RUFDekIsTUFBTTtJQUFFLENBQUM7SUFBRztJQUFHO0dBQU07RUFDckIsTUFBTTtJQUFFO0lBQUc7SUFBTTtHQUFNO0FBQ3hCLEVBQUU7QUFFRixnRkFBZ0YsR0FDaEYsTUFBTSxpQkFBaUIsS0FBSyxJQUFJLENBQUUsS0FBSyxPQUFPLElBQUssTUFBTSxLQUFLLEVBQUU7QUFFaEU7Ozs7O0NBS0MsR0FDRCxPQUFPLE1BQU0sU0FBUztFQUNyQixZQUFZO0lBQUUsQ0FBQztJQUFJO0dBQWdCO0VBQ25DLElBQUk7SUFBRSxDQUFDO0lBQUk7R0FBSTtFQUNmLElBQUk7SUFBRSxDQUFDO0lBQUk7R0FBRztFQUNkLElBQUk7SUFBRTtJQUFHO0dBQUc7RUFDWixXQUFXO0lBQUU7SUFBSTtHQUFnQjtBQUNsQyxFQUE4RjtBQUk5RixPQUFPLE1BQU0scUJBQWtDO0VBQUUsT0FBTyxNQUFNLENBQUMsV0FBVyxDQUFDLEVBQUU7RUFBRSxZQUFZLE1BQU0sQ0FBQyxXQUFXLENBQUMsRUFBRTtFQUFFLFNBQVM7RUFBRyxNQUFNO0VBQUcsTUFBTTtBQUFFLEVBQUUifQ==
