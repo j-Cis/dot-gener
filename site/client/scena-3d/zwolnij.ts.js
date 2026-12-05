@@ -1,0 +1,19 @@
+// @project-metadata
+// Path: site/client/scena-3d/zwolnij.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+import { Line, Mesh, Points } from "three";
+/**
+ * Zwalnia geometrie i materiały obiektu oraz jego potomków (pamięć karty graficznej). three.js nie robi tego sam
+ * przy usuwaniu obiektu ze sceny. Wspólną geometrię lub materiał można zwolnić wielokrotnie — to bezpieczne.
+ */ export function zwolnij(obiekt) {
+  obiekt.traverse((o)=>{
+    if (!(o instanceof Mesh || o instanceof Line || o instanceof Points)) return;
+    o.geometry.dispose();
+    for (const m of Array.isArray(o.material) ? o.material : [
+      o.material
+    ])m.dispose();
+  });
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNpdGUvY2xpZW50L3NjZW5hLTNkL3p3b2xuaWoudHMiXSwic291cmNlc0NvbnRlbnQiOlsiLy8gQHByb2plY3QtbWV0YWRhdGFcbi8vIFBhdGg6IHNpdGUvY2xpZW50L3NjZW5hLTNkL3p3b2xuaWoudHNcbi8vIEF1dGhvcjogSmFuIFJvbWFuIENpc293c2tpXG4vLyBPUkNJRDogaHR0cHM6Ly9vcmNpZC5vcmcvMDAwOS0wMDA5LTI5MDctMzc5MlxuLy8gUmVwb3NpdG9yeTogaHR0cHM6Ly9naXRodWIuY29tL2otQ2lzL2RvdC1nZW5lclxuXG5pbXBvcnQgeyBMaW5lLCBNZXNoLCB0eXBlIE9iamVjdDNELCBQb2ludHMgfSBmcm9tIFwidGhyZWVcIjtcblxuLyoqXG4gKiBad2FsbmlhIGdlb21ldHJpZSBpIG1hdGVyaWHFgnkgb2JpZWt0dSBvcmF6IGplZ28gcG90b21rw7N3IChwYW1pxJnEhyBrYXJ0eSBncmFmaWN6bmVqKS4gdGhyZWUuanMgbmllIHJvYmkgdGVnbyBzYW1cbiAqIHByenkgdXN1d2FuaXUgb2JpZWt0dSB6ZSBzY2VueS4gV3Nww7NsbsSFIGdlb21ldHJpxJkgbHViIG1hdGVyaWHFgiBtb8W8bmEgendvbG5pxIcgd2llbG9rcm90bmllIOKAlCB0byBiZXpwaWVjem5lLlxuICovXG5leHBvcnQgZnVuY3Rpb24gendvbG5paiggb2JpZWt0OiBPYmplY3QzRCApOiB2b2lkIHtcblx0b2JpZWt0LnRyYXZlcnNlKCAoIG8gKSA9PiB7XG5cdFx0aWYgKCAhKCBvIGluc3RhbmNlb2YgTWVzaCB8fCBvIGluc3RhbmNlb2YgTGluZSB8fCBvIGluc3RhbmNlb2YgUG9pbnRzICkgKSByZXR1cm47XG5cdFx0by5nZW9tZXRyeS5kaXNwb3NlKCk7XG5cdFx0Zm9yICggY29uc3QgbSBvZiBBcnJheS5pc0FycmF5KCBvLm1hdGVyaWFsICkgPyBvLm1hdGVyaWFsIDogWyBvLm1hdGVyaWFsIF0gKSBtLmRpc3Bvc2UoKTtcblx0fSApO1xufVxuIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBLG9CQUFvQjtBQUNwQix3Q0FBd0M7QUFDeEMsNkJBQTZCO0FBQzdCLCtDQUErQztBQUMvQyxpREFBaUQ7QUFFakQsU0FBUyxJQUFJLEVBQUUsSUFBSSxFQUFpQixNQUFNLFFBQVEsUUFBUTtBQUUxRDs7O0NBR0MsR0FDRCxPQUFPLFNBQVMsUUFBUyxNQUFnQjtFQUN4QyxPQUFPLFFBQVEsQ0FBRSxDQUFFO0lBQ2xCLElBQUssQ0FBQyxDQUFFLGFBQWEsUUFBUSxhQUFhLFFBQVEsYUFBYSxNQUFPLEdBQUk7SUFDMUUsRUFBRSxRQUFRLENBQUMsT0FBTztJQUNsQixLQUFNLE1BQU0sS0FBSyxNQUFNLE9BQU8sQ0FBRSxFQUFFLFFBQVEsSUFBSyxFQUFFLFFBQVEsR0FBRztNQUFFLEVBQUUsUUFBUTtLQUFFLENBQUcsRUFBRSxPQUFPO0VBQ3ZGO0FBQ0QifQ==
