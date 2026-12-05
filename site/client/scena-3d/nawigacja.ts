@@ -4,6 +4,8 @@
 // ORCID: https://orcid.org/0009-0009-2907-3792
 // Repository: https://github.com/j-Cis/dot-gener
 
+import { type NazwaOsi, OSIE } from "@/site/common/geom3d/osie.ts";
+
 /**
  * Nawigacja sceny: trzy kąty widoku, powiększenie i rodzaj rzutu. Ustawia się je tylko suwakami pod sceną
  * i przyciskami szybkich widoków — kursor na scenie niczego nie zmienia.
@@ -35,23 +37,25 @@ export const ZAKRESY: { readonly [K in keyof Nawigacja3D]: Zakres } = {
 	rzut: [ 0, 6.25, 0.05 ],
 };
 
-/** Wysokość kamery patrzącej wzdłuż przekątnej sześcianu: atan(1/√2) ≈ 35,26°. */
-const KAT_PRZEKATNEJ = Math.atan( Math.SQRT1_2 ) * 180 / Math.PI;
-
 /**
- * Szybkie widoki: [obrót, odchylenie]; rotacja wraca do 0.
- * ISOMETR. patrzy wzdłuż przekątnej [1, −1, 1] (z tej samej strony co domyślny widok Desmos 3D),
- * „x+y+z=0” — wzdłuż normalnej [1, 1, 1], więc ta płaszczyzna leży równolegle do ekranu.
- * Oba to rzut izometryczny (w rzucie równoległym), tylko z dwóch różnych stron.
+ * Szybki widok „⊥os”: patrzymy wzdłuż osi, więc płaszczyzna ⊥os leży równolegle do ekranu. Z przodu kamera stoi
+ * po stronie końca „+” osi, z tyłu — po przeciwnej. Zwraca [obrót, odchylenie]; rotacja wraca do 0.
+ * Przy patrzeniu pionowo (oś z) azymut nie wynika z kierunku — bierzemy −90°, żeby oś x szła w prawo, a y do góry.
  */
-export const WIDOKI = {
-	"ISOMETR.": [ -45, KAT_PRZEKATNEJ ],
-	XY: [ -90, 90 ],
-	XZ: [ -90, 0 ],
-	YZ: [ 0, 0 ],
-	"x+y+z=0": [ 45, KAT_PRZEKATNEJ ],
-} as const satisfies Readonly<Record<string, readonly [ obrot: number, odchylenie: number ]>>;
+export function widokNaOs( os: NazwaOsi, zTylu: boolean ): readonly [ obrot: number, odchylenie: number ] {
+	const [ x, y, z ] = OSIE[os];
+	const odchylenie = Math.asin( z / Math.hypot( x, y, z ) ) * 180 / Math.PI;
+	const obrot = x === 0 && y === 0 ? -90 : Math.atan2( y, x ) * 180 / Math.PI;
+	return zTylu ? odwroc( obrot, odchylenie ) : [ obrot, odchylenie ];
+}
 
-export type Widok = keyof typeof WIDOKI;
+/** Ten sam kierunek patrzenia z drugiej strony: kamera po przeciwnej stronie środka. */
+export function odwroc( obrot: number, odchylenie: number ): readonly [ obrot: number, odchylenie: number ] {
+	const o = obrot + 180;
+	return [ o > 180 ? o - 360 : o, -odchylenie ];
+}
 
-export const NAWIGACJA_DOMYSLNA: Nawigacja3D = { obrot: WIDOKI["ISOMETR."][0], odchylenie: WIDOKI["ISOMETR."][1], rotacja: 0, zoom: 0, rzut: 1 };
+/** Widok na start: ⊥u z przodu — rzut izometryczny z tej samej strony co domyślny widok Desmos 3D. */
+const START = widokNaOs( "u", false );
+
+export const NAWIGACJA_DOMYSLNA: Nawigacja3D = { obrot: START[0], odchylenie: START[1], rotacja: 0, zoom: 0, rzut: 1 };

@@ -5,30 +5,26 @@
 // Repository: https://github.com/j-Cis/dot-gener
 
 import type { KluczBrylyPlatonskiej } from "@/site/common/geom3d/bryly-platonskie.ts";
-import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+import type { Podzial } from "@/site/common/geom3d/podzial-scian.ts";
+import type { RodzajWezla } from "@/site/common/geom3d/wezly.ts";
 
-/**
- * Kierunki, na których może leżeć wybrany wierzchołek bryły. Prosta przez środek i ten wierzchołek staje się osią
- * obrotu bryły; obrót wokół niej ustawia suwak.
- */
-export const KIERUNKI = [
-	[ 1, 0, 0 ],
-	[ 0, 1, 0 ],
-	[ 0, 0, 1 ],
-	[ 1, 1, 1 ],
-	[ -1, 1, 1 ],
-	[ 1, -1, 1 ],
-	[ 1, 1, -1 ],
-	[ 1, 0, 1 ],
-	[ -1, 0, 1 ],
-	[ 0, 1, 1 ],
-	[ 0, -1, 1 ],
-	[ 1, 1, 0 ],
-	[ -1, 1, 0 ],
-] as const satisfies readonly Wektor3[];
+/** Nazwy rodzajów węzłów w menu blokad. */
+export const NAZWY_RODZAJOW: { readonly [R in RodzajWezla]: string } = {
+	wierzcholek: "wierzchołek",
+	polowa: "połowa krawędzi",
+	srodek: "środek ściany",
+	czubek: "czubek wysokości",
+};
 
-/** Kierunek na start: wierzchołek na osi z, czyli „do góry”. */
-export const KIERUNEK_DOMYSLNY = 2;
+/** Nazwy sposobów podziału ścian w panelu. */
+export const NAZWY_PODZIALOW: { readonly [P in Podzial]: string } = {
+	srodek: "ze środka ściany",
+	polowy: "z połów krawędzi",
+};
+
+/** Największa wysokość czubka — w długościach krawędzi bryły bazowej — i krok suwaka. */
+export const MAKS_WYSOKOSCI = 2;
+export const KROK_WYSOKOSCI = 0.01;
 
 /** Kolory brył — różne od kolorów osi (czerwony, zielony, niebieski). */
 export const KOLORY: { readonly [K in KluczBrylyPlatonskiej]: string } = {
@@ -50,13 +46,13 @@ export const JASNOSC_BELEK = -0.1;
 export type PrzesuniecieHSL = readonly [ barwa: number, nasycenie: number, jasnosc: number ];
 
 /**
- * Węzły zakotwiczone — dla diagnostyki mają inny odcień niż pozostałe kule: pierwszy (na kierunku „1. wierzchołek na”)
- * jest prawie biały, drugi (na kierunku „2. wierzchołek na”) jasny i przesunięty w barwie.
+ * Węzły zakotwiczone — dla diagnostyki mają inny odcień niż pozostałe kule: węzeł 1. blokady jest prawie biały,
+ * węzeł 2. blokady — jasny i przesunięty w barwie.
  */
 export const ODCIEN_KOTWICY_1: PrzesuniecieHSL = [ 0, -0.2, 0.32 ];
 export const ODCIEN_KOTWICY_2: PrzesuniecieHSL = [ 0.12, 0, 0.2 ];
 
-/** Promień kuli wierzchołka (w jednostkach osi; promień sfery opisanej na bryle to 1). */
+/** Promień kuli węzła (w jednostkach osi; promień sfery opisanej na bryle bazowej to 1). */
 export const PROMIEN_KULI = 0.045;
 /** Promień belki krawędzi. */
 export const PROMIEN_BELKI = 0.015;

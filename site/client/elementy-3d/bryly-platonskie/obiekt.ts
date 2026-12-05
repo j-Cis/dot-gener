@@ -19,16 +19,23 @@ import {
 } from "@/site/client/elementy-3d/bryly-platonskie/dane.ts";
 
 /**
- * Obiekt three.js bryły: wierzchołki to kule, krawędzie — belki (walce), ściany — bardzo przezroczyste płaty.
- * Kule mają odcień jaśniejszy, a belki ciemniejszy niż kolor bryły (dane.ts); węzły zakotwiczone — jeszcze inny.
- * Kule dzielą jedną geometrię, ale każda ma własny materiał, żeby `kotwice` mogło zmienić kolor pojedynczego węzła.
- * Belki dzielą geometrię i materiał. Ściany nie zapisują głębi, więc nie zasłaniają belek za nimi.
+ * Obiekt three.js bryły (także po podziale ścian): węzły to kule, krawędzie — belki (walce), ściany — bardzo
+ * przezroczyste płaty. Kule mają odcień jaśniejszy, a belki ciemniejszy niż kolor bryły (dane.ts); węzły
+ * zakotwiczone — jeszcze inny. Kule dzielą jedną geometrię, ale każda ma własny materiał, żeby `kotwice` mogło zmienić
+ * kolor pojedynczego węzła. Belki dzielą geometrię i materiał. Ściany nie zapisują głębi, więc nie zasłaniają belek.
  */
 export interface ObiektBryly {
 	readonly grupa: Group;
-	/** Oznacza węzły zakotwiczone kolorem: pierwszy i (gdy jest) drugi; pozostałe wracają do zwykłego odcienia. */
-	readonly kotwice: ( pierwszy: number, drugi: number | null ) => void;
+	/**
+	 * Oznacza kolorem punkty zakotwiczone (w układzie bryły): pierwszy i (gdy jest) drugi. Jeśli w punkcie stoi kula
+	 * węzła, zmienia jej kolor; jeśli nie (np. środek ściany bez podziału) — pokazuje tam osobny znacznik.
+	 * Pozostałe kule wracają do zwykłego odcienia.
+	 */
+	readonly kotwice: ( pierwszy: Wektor3, drugi: Wektor3 | null ) => void;
 }
+
+/** Odległość, poniżej której punkt zakotwiczony uznajemy za położony w węźle. */
+const W_WEZLE = 1e-6;
 
 export function obiektBryly( bryla: Wieloscian, kolor: string ): ObiektBryly {
 	const punkt = ( i: number ): Wektor3 => {
@@ -73,10 +80,30 @@ export function obiektBryly( bryla: Wieloscian, kolor: string ): ObiektBryly {
 	grupa.add(
 		new Mesh( geometria, new MeshBasicMaterial( { color: kolor, transparent: true, opacity: KRYCIE_SCIAN, side: DoubleSide, depthWrite: false } ) ),
 	);
+	// znaczniki punktów zakotwiczonych, które nie są węzłami rysunku
+	const znaczniki = [ kolorKotwicy1, kolorKotwicy2 ].map( ( c ) => {
+		const m = new Mesh( kula, material( c ) );
+		m.visible = false;
+		grupa.add( m );
+		return m;
+	} );
 	return {
 		grupa,
 		kotwice( pierwszy, drugi ) {
-			kule.forEach( ( m, i ) => m.material.color.copy( i === pierwszy ? kolorKotwicy1 : i === drugi ? kolorKotwicy2 : kolorKul ) );
+			for ( const m of kule ) m.material.color.copy( kolorKul );
+			[ pierwszy, drugi ].forEach( ( p, k ) => {
+				const znacznik = znaczniki[k];
+				if ( znacznik === undefined ) return;
+				znacznik.visible = false;
+				if ( p === null ) return;
+				const w = new Vector3( ...p );
+				const kulaWezla = kule.find( ( m ) => m.position.distanceTo( w ) < W_WEZLE );
+				if ( kulaWezla !== undefined ) kulaWezla.material.color.copy( k === 0 ? kolorKotwicy1 : kolorKotwicy2 );
+				else {
+					znacznik.position.copy( w );
+					znacznik.visible = true;
+				}
+			} );
 		},
 	};
 }

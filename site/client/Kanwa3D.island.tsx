@@ -10,13 +10,14 @@ import { island } from "@/web/island.ts";
 import { ELEMENTY_3D, type KluczElementu3D } from "@/site/client/registries/for-island-3d.ts";
 import { dziedzinaSymetryczna } from "@/site/client/scena-3d/dziedzina.ts";
 import type { PolaczenieZeScena } from "@/site/client/scena-3d/element-sceny.ts";
-import { type Nawigacja3D, NAWIGACJA_DOMYSLNA, type Widok, WIDOKI, ZAKRESY } from "@/site/client/scena-3d/nawigacja.ts";
+import { type Nawigacja3D, NAWIGACJA_DOMYSLNA, odwroc, widokNaOs, ZAKRESY } from "@/site/client/scena-3d/nawigacja.ts";
 import { type Scena3D, utworzScene } from "@/site/client/scena-3d/scena.ts";
 import { USTAWIENIA_DOMYSLNE } from "@/site/client/scena-3d/ustawienia.ts";
+import { type NazwaOsi, NAZWY_OSI, plaszczyzna, rownaniePlaszczyzny } from "@/site/common/geom3d/osie.ts";
 
 /**
  * Wyspa do eksperymentów z kanwą 3D: panel ustawień, scena i pasek suwaków nawigacji pod nią.
- * Widok zmienia się tylko suwakami (OBRÓT, ODCHYLENIE, ROTACJA, ZOOM, RZUT) i przyciskami nad sceną;
+ * Widok zmienia się tylko suwakami (OBRÓT, ODCHYLENIE, ROTACJA, ZOOM, RZUT) i przyciskami szybkich widoków pod nimi;
  * kursor na scenie niczego nie zmienia, a kółko myszy przewija stronę.
  *
  * Kanwa nie zna elementów, które się na niej umieszcza: strona wybiera je kluczami z rejestru
@@ -55,16 +56,9 @@ const SUWAKI: readonly Suwak[] = [
 	[ "rzut", "RZUT", ( p ) => p.toFixed( 2 ), [ "równoległy", "perspektywiczny" ] ],
 ];
 
-/** Opisy przycisków szybkich widoków. */
-const OPISY: { readonly [W in Widok]: string } = {
-	"ISOMETR.": "Rzut izometryczny: widok wzdłuż przekątnej [1, −1, 1]",
-	XY: "Widok z góry na płaszczyznę XY",
-	XZ: "Widok z przodu na płaszczyznę XZ",
-	YZ: "Widok z boku na płaszczyznę YZ",
-	"x+y+z=0": "Widok prostopadły do płaszczyzny x + y + z = 0 (wzdłuż normalnej [1, 1, 1])",
-};
-
-const WIDOKI_KOLEJNO = Object.keys( WIDOKI ) as Widok[];
+/** Opis przycisku szybkiego widoku ⊥os. */
+const opisWidoku = ( os: NazwaOsi, zTylu: boolean ): string =>
+	`Rzut na płaszczyznę ${plaszczyzna( os )}: ${rownaniePlaszczyzny( os )} — ${zTylu ? "z tyłu, od strony −" : "z przodu, od strony +"}${os}`;
 
 /** Ikony przycisku pełnego ekranu: narożniki na zewnątrz (wejście) i do środka (wyjście). */
 const IKONA_PELNY = "M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4";
@@ -84,6 +78,8 @@ export default island(
 		const [ panel, setPanel ] = useState( panelWidth );
 		const [ panelOtwarty, setPanelOtwarty ] = useState( true );
 		const [ pelnyEkran, setPelnyEkran ] = useState( false );
+		/** Szybkie widoki od strony końca „−” osi (z tyłu płaszczyzny) zamiast „+”. */
+		const [ zTylu, setZTylu ] = useState( false );
 		/** Nawigacja i dziedzina z ostatniego renderu — dla klatki rysowanej poza renderem (ResizeObserver, rAF). */
 		const nawigacjaTeraz = useRef( nawigacja );
 		nawigacjaTeraz.current = nawigacja;
@@ -150,9 +146,17 @@ export default island(
 			const [ min, max ] = ZAKRESY[k];
 			setNawigacja( ( n ) => ( { ...n, [k]: Math.min( max, Math.max( min, v ) ) } ) );
 		};
-		const pokazWidok = ( w: Widok ) => {
-			const [ obrot, odchylenie ] = WIDOKI[w];
+		const pokazWidok = ( os: NazwaOsi ) => {
+			const [ obrot, odchylenie ] = widokNaOs( os, zTylu );
 			setNawigacja( ( n ) => ( { ...n, obrot, odchylenie, rotacja: 0 } ) );
+		};
+		/** Przełącza przód/tył dla kolejnych widoków i od razu przenosi kamerę na drugą stronę. */
+		const odwrocStrone = () => {
+			setZTylu( ( z ) => !z );
+			setNawigacja( ( n ) => {
+				const [ obrot, odchylenie ] = odwroc( n.obrot, n.odchylenie );
+				return { ...n, obrot, odchylenie };
+			} );
 		};
 
 		// pełny ekran całej wyspy; stan czytamy ze zdarzenia, bo wyjść można też klawiszem Esc
@@ -222,14 +226,13 @@ export default island(
 						<canvas ref={plotno} class="kanwa3d-plotno" />
 						<canvas ref={napisy} class="kanwa3d-plotno kanwa3d-napisy" />
 
-						<div class="kanwa3d-przyciski kanwa3d-przyciski-widok">
-							{!panelOtwarty && (
+						{!panelOtwarty && (
+							<div class="kanwa3d-przyciski kanwa3d-przyciski-panel">
 								<button type="button" class="kanwa3d-przycisk" title="Pokaż panel" aria-label="Pokaż panel" onClick={() => setPanelOtwarty( true )}>
 									»
 								</button>
-							)}
-							{WIDOKI_KOLEJNO.map( ( w ) => <button key={w} type="button" class="kanwa3d-przycisk" title={OPISY[w]} onClick={() => pokazWidok( w )}>{w}</button> )}
-						</div>
+							</div>
+						)}
 						<div class="kanwa3d-przyciski kanwa3d-przyciski-ekran">
 							<button
 								type="button"
@@ -272,6 +275,22 @@ export default island(
 							</label>
 						);
 					} )}
+				</div>
+				<div class="kanwa3d-widoki" role="group" aria-label="Szybkie widoki: rzut na płaszczyznę">
+					{NAZWY_OSI.map( ( os ) => (
+						<button key={os} type="button" class="kanwa3d-przycisk" title={opisWidoku( os, zTylu )} onClick={() => pokazWidok( os )}>
+							{plaszczyzna( os )}
+						</button>
+					) )}
+					<button
+						type="button"
+						class="kanwa3d-przycisk kanwa3d-przelacznik-strony"
+						aria-pressed={zTylu}
+						title="Patrz na płaszczyzny z drugiej strony (przód ⇄ tył)"
+						onClick={odwrocStrone}
+					>
+						{zTylu ? "tył" : "przód"}
+					</button>
 				</div>
 			</div>
 		);

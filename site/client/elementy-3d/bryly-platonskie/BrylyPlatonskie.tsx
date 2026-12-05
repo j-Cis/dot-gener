@@ -5,34 +5,33 @@
 // Repository: https://github.com/j-Cis/dot-gener
 
 import { useEffect, useRef, useState } from "preact/hooks";
-import { Group, type Matrix4 } from "three";
+import { Group } from "three";
 import type { ElementScenyProps } from "@/site/client/scena-3d/element-sceny.ts";
 import { zwolnij } from "@/site/client/scena-3d/zwolnij.ts";
 import { BRYLY_PLATONSKIE, type KluczBrylyPlatonskiej, opisS } from "@/site/common/geom3d/bryly-platonskie.ts";
-import { KIERUNEK_DOMYSLNY, KIERUNKI, KOLORY } from "@/site/client/elementy-3d/bryly-platonskie/dane.ts";
+import type { Wieloscian } from "@/site/common/geom3d/wieloscian-wypukly.ts";
+import BlokadyBryly from "@/site/client/elementy-3d/bryly-platonskie/BlokadyBryly.tsx";
+import { KOLORY } from "@/site/client/elementy-3d/bryly-platonskie/dane.ts";
 import { type ObiektBryly, obiektBryly } from "@/site/client/elementy-3d/bryly-platonskie/obiekt.ts";
-import { ulozenie, ulozenieDwomaWierzcholkami } from "@/site/client/elementy-3d/bryly-platonskie/ulozenie.ts";
+import PodzialBryly from "@/site/client/elementy-3d/bryly-platonskie/PodzialBryly.tsx";
+import { STAN_POCZATKOWY_BRYLY, type StanBryly } from "@/site/client/elementy-3d/bryly-platonskie/stan.ts";
+import { geometria, type Kontekst, kontekst, type Uklad, uklad } from "@/site/client/elementy-3d/bryly-platonskie/uklad.ts";
 
 /**
- * Element sceny „bryły platońskie”: w panelu każdą z pięciu brył można włączyć, wybrać kierunek, na którym leży jej
- * wierzchołek (to ustala oś obrotu), i obrócić bryłę wokół tej osi — suwakiem albo wybierając kierunek, na którym
- * ma leżeć drugi wierzchołek. Wszystkie mają środek w (0, 0, 0) i promień sfery opisanej równy 1.
+ * Element sceny „bryły platońskie”: w panelu każdą z pięciu brył można włączyć, zablokować jej węzły na osiach
+ * i płaszczyznach (BlokadyBryly) i podzielić jej ściany (PodzialBryly). Wszystkie mają środek w (0, 0, 0) i promień
+ * sfery opisanej na bryle bazowej równy 1.
  */
-
-interface StanBryly {
-	readonly widoczna: boolean;
-	/** Indeks w KIERUNKI. */
-	readonly kierunek: number;
-	/** Obrót wokół osi w stopniach (gdy nie ma drugiego wierzchołka). */
-	readonly obrot: number;
-	/** Indeks w KIERUNKI kierunku drugiego wierzchołka albo null — wtedy obrót ustala suwak. */
-	readonly drugi: number | null;
-}
 
 type StanBryl = { readonly [K in KluczBrylyPlatonskiej]: StanBryly };
 
-const POCZATEK: StanBryly = { widoczna: false, kierunek: KIERUNEK_DOMYSLNY, obrot: 0, drugi: null };
-const STAN_POCZATKOWY: StanBryl = { czworoscian: POCZATEK, szescian: POCZATEK, osmioscian: POCZATEK, dwunastoscian: POCZATEK, dwudziestoscian: POCZATEK };
+const STAN_POCZATKOWY: StanBryl = {
+	czworoscian: STAN_POCZATKOWY_BRYLY,
+	szescian: STAN_POCZATKOWY_BRYLY,
+	osmioscian: STAN_POCZATKOWY_BRYLY,
+	dwunastoscian: STAN_POCZATKOWY_BRYLY,
+	dwudziestoscian: STAN_POCZATKOWY_BRYLY,
+};
 const KLUCZE = Object.keys( BRYLY_PLATONSKIE ) as KluczBrylyPlatonskiej[];
 const OPISY_S: { readonly [K in KluczBrylyPlatonskiej]: string } = {
 	czworoscian: opisS( BRYLY_PLATONSKIE.czworoscian.bryla ),
@@ -42,26 +41,24 @@ const OPISY_S: { readonly [K in KluczBrylyPlatonskiej]: string } = {
 	dwudziestoscian: opisS( BRYLY_PLATONSKIE.dwudziestoscian.bryla ),
 };
 
-/**
- * Ułożenie bryły, numer drugiego węzła zakotwiczonego (null, gdy obrót ustala suwak) i jego odchyłka od wybranego
- * kierunku w stopniach. Pierwszym węzłem zakotwiczonym jest zawsze wierzchołek nr 0 (ulozenie.ts).
- */
-function ustawienie( k: KluczBrylyPlatonskiej, s: StanBryly ): readonly [ macierz: Matrix4, drugiWezel: number | null, odchylka: number | null ] {
-	const bryla = BRYLY_PLATONSKIE[k].bryla;
-	const kierunek = KIERUNKI[s.kierunek] ?? KIERUNKI[KIERUNEK_DOMYSLNY];
-	const drugi = s.drugi === null || s.drugi === s.kierunek ? undefined : KIERUNKI[s.drugi];
-	if ( drugi === undefined ) return [ ulozenie( bryla, kierunek, s.obrot ), null, null ];
-	const [ macierz, wezel, odchylka ] = ulozenieDwomaWierzcholkami( bryla, kierunek, drugi );
-	return [ macierz, wezel < 0 ? null : wezel, odchylka ];
-}
+/** Wszystko, co liczymy dla widocznej bryły: dane wspólne blokad, ułożenie i geometrię z jej kluczem. */
+type Obliczenia = readonly [ kontekst: Kontekst, uklad: Uklad, geometria: readonly [ bryla: Wieloscian, klucz: string ] ];
 
-const opisOdchylki = ( o: number ): string => Number.isNaN( o ) ? "—" : o < 0.05 ? "dokładnie" : `±${o.toFixed( 1 )}°`;
+/** Obiekt bryły na scenie i klucz geometrii, z której go zbudowano — inny klucz oznacza przebudowę. */
+type NaScenie = readonly [ obiekt: ObiektBryly, klucz: string ];
 
 export default function BrylyPlatonskie( { scena }: ElementScenyProps ) {
 	const [ stan, setStan ] = useState<StanBryl>( STAN_POCZATKOWY );
 	/** Grupa elementu w scenie (przez cały czas jego życia) i obiekty widocznych brył w niej. */
 	const korzen = useRef<Group | null>( null );
-	const obiekty = useRef( new Map<KluczBrylyPlatonskiej, ObiektBryly>() );
+	const obiekty = useRef( new Map<KluczBrylyPlatonskiej, NaScenie>() );
+
+	const obliczone = new Map<KluczBrylyPlatonskiej, Obliczenia>();
+	for ( const k of KLUCZE ) {
+		if ( !stan[k].widoczna ) continue;
+		const kx = kontekst( k, stan[k] );
+		obliczone.set( k, [ kx, uklad( kx, stan[k] ), geometria( kx, stan[k] ) ] );
+	}
 
 	useEffect( () => {
 		const g = new Group();
@@ -74,31 +71,32 @@ export default function BrylyPlatonskie( { scena }: ElementScenyProps ) {
 		};
 	}, [] );
 
-	// widoczność i ułożenie: bryłę budujemy przy włączeniu, potem zmieniamy tylko jej macierz
+	// obiekt bryły budujemy przy włączeniu i przy zmianie geometrii (podział, wysokość); poza tym zmieniamy tylko macierz
 	useEffect( () => {
 		const g = korzen.current;
 		if ( g === null ) return;
 		for ( const k of KLUCZE ) {
-			const s = stan[k];
-			let o = obiekty.current.get( k );
-			if ( !s.widoczna ) {
-				if ( o !== undefined ) {
-					g.remove( o.grupa );
-					zwolnij( o.grupa );
-					obiekty.current.delete( k );
-				}
-				continue;
+			const o = obliczone.get( k );
+			let naScenie = obiekty.current.get( k );
+			if ( naScenie !== undefined && ( o === undefined || naScenie[1] !== o[2][1] ) ) {
+				g.remove( naScenie[0].grupa );
+				zwolnij( naScenie[0].grupa );
+				obiekty.current.delete( k );
+				naScenie = undefined;
 			}
-			if ( o === undefined ) {
-				o = obiektBryly( BRYLY_PLATONSKIE[k].bryla, KOLORY[k] );
-				o.grupa.matrixAutoUpdate = false;
-				g.add( o.grupa );
-				obiekty.current.set( k, o );
+			if ( o === undefined ) continue;
+			const [ , u, [ bryla, klucz ] ] = o;
+			if ( naScenie === undefined ) {
+				const nowy = obiektBryly( bryla, KOLORY[k] );
+				nowy.grupa.matrixAutoUpdate = false;
+				g.add( nowy.grupa );
+				naScenie = [ nowy, klucz ];
+				obiekty.current.set( k, naScenie );
 			}
-			const [ macierz, drugiWezel ] = ustawienie( k, s );
-			o.grupa.matrix.copy( macierz );
-			o.grupa.matrixWorldNeedsUpdate = true;
-			o.kotwice( 0, drugiWezel );
+			const [ obiekt ] = naScenie;
+			obiekt.grupa.matrix.copy( u.macierz );
+			obiekt.grupa.matrixWorldNeedsUpdate = true;
+			obiekt.kotwice( ...u.kotwice );
 		}
 		scena.odswiez();
 	}, [ stan ] );
@@ -108,8 +106,7 @@ export default function BrylyPlatonskie( { scena }: ElementScenyProps ) {
 	return (
 		<>
 			{KLUCZE.map( ( k ) => {
-				const b = BRYLY_PLATONSKIE[k], s = stan[k];
-				const odchylka = s.widoczna ? ustawienie( k, s )[2] : null;
+				const b = BRYLY_PLATONSKIE[k], s = stan[k], o = obliczone.get( k );
 				return (
 					<div key={k} class="kanwa3d-pozycja">
 						<label class="kanwa3d-przelacznik">
@@ -120,39 +117,10 @@ export default function BrylyPlatonskie( { scena }: ElementScenyProps ) {
 							</span>
 						</label>
 						<div class="kanwa3d-opis">{OPISY_S[k]}</div>
-						{s.widoczna && (
+						{o !== undefined && (
 							<>
-								<label class="kanwa3d-pole">
-									<span>1. wierzchołek na</span>
-									<select
-										value={String( s.kierunek )}
-										onChange={( e ) => {
-											const kierunek = Number( e.currentTarget.value );
-											// drugi wierzchołek nie może leżeć na tym samym kierunku co pierwszy
-											zmien( k, { kierunek, ...( s.drugi === kierunek ? { drugi: null } : {} ) } );
-										}}
-									>
-										{KIERUNKI.map( ( d, i ) => <option key={i} value={String( i )}>[{d.join( "," )}]</option> )}
-									</select>
-								</label>
-								<label class="kanwa3d-pole">
-									<span>2. wierzchołek na</span>
-									<select
-										value={s.drugi === null ? "" : String( s.drugi )}
-										onChange={( e ) => zmien( k, { drugi: e.currentTarget.value === "" ? null : Number( e.currentTarget.value ) } )}
-									>
-										<option value="">— obrót suwakiem</option>
-										{KIERUNKI.map( ( d, i ) => i === s.kierunek ? null : <option key={i} value={String( i )}>[{d.join( "," )}]</option> )}
-									</select>
-									{odchylka !== null && <output title="Odchyłka drugiego wierzchołka od wybranego kierunku">{opisOdchylki( odchylka )}</output>}
-								</label>
-								{s.drugi === null && (
-									<label class="kanwa3d-pole">
-										<span>Obrót wokół osi</span>
-										<input type="range" min={-180} max={180} step={1} value={s.obrot} onInput={( e ) => zmien( k, { obrot: Number( e.currentTarget.value ) } )} />
-										<output>{s.obrot}°</output>
-									</label>
-								)}
+								<BlokadyBryly klucz={k} stan={s} kontekst={o[0]} uklad={o[1]} zmien={( z ) => zmien( k, z )} />
+								<PodzialBryly stan={s} kontekst={o[0]} geometria={o[2][0]} zmien={( z ) => zmien( k, z )} />
 							</>
 						)}
 					</div>

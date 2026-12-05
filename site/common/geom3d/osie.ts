@@ -1,0 +1,73 @@
+// @project-metadata
+// Path: site/common/geom3d/osie.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { iloczynSkalarny, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+
+/**
+ * Pula 13 osi przez początek układu i 13 płaszczyzn do nich prostopadłych (⊥x … ⊥q). Oś to cała prosta
+ * (−∞ … 0 … +∞); kierunek podany tu wskazuje jej koniec „+”, przy którym stoi nazwa.
+ * x, y, z — osie układu; t, u, v, w — przekątne sześcianu; i, j, m, n, p, q — przekątne ścian, parami w płaszczyznach
+ * XY (i, j), XZ (m, n) i YZ (p, q).
+ */
+export const OSIE = {
+	x: [ 1, 0, 0 ],
+	y: [ 0, 1, 0 ],
+	z: [ 0, 0, 1 ],
+	t: [ 1, 1, 1 ],
+	u: [ 1, -1, 1 ],
+	v: [ 1, 1, -1 ],
+	w: [ -1, 1, 1 ],
+	i: [ 1, 1, 0 ],
+	j: [ 1, -1, 0 ],
+	m: [ 1, 0, 1 ],
+	n: [ 1, 0, -1 ],
+	p: [ 0, 1, 1 ],
+	q: [ 0, 1, -1 ],
+} as const satisfies Readonly<Record<string, Wektor3>>;
+
+export type NazwaOsi = keyof typeof OSIE;
+
+/** Nazwy osi w kolejności puli. */
+export const NAZWY_OSI = Object.keys( OSIE ) as NazwaOsi[];
+
+/** Czy tekst (np. wartość z listy wyboru) jest nazwą osi. */
+export const czyNazwaOsi = ( t: string ): t is NazwaOsi => NAZWY_OSI.some( ( n ) => n === t );
+
+/** Płaszczyzna prostopadła do osi: „⊥x” = x = 0, „⊥t” = x + y + z = 0 itd. */
+export type NazwaPlaszczyzny = `⊥${NazwaOsi}`;
+
+/** Gdzie blokujemy wierzchołek: na osi albo na płaszczyźnie. */
+export type Blokada = NazwaOsi | NazwaPlaszczyzny;
+
+export const plaszczyzna = ( os: NazwaOsi ): NazwaPlaszczyzny => `⊥${os}`;
+
+/** Wszystkie blokady: najpierw 13 osi, potem 13 płaszczyzn. */
+export const BLOKADY: readonly Blokada[] = [ ...NAZWY_OSI, ...NAZWY_OSI.map( plaszczyzna ) ];
+
+/** Czy tekst (np. wartość z listy wyboru) jest nazwą blokady. */
+export const czyBlokada = ( t: string ): t is Blokada => BLOKADY.some( ( b ) => b === t );
+
+/** Rozbiór blokady: oś albo płaszczyzna i oś, od której pochodzi (dla płaszczyzny — jej normalna). */
+export function rozbierzBlokade( b: Blokada ): readonly [ rodzaj: "os" | "plaszczyzna", os: NazwaOsi ] {
+	for ( const n of NAZWY_OSI ) {
+		if ( b === n ) return [ "os", n ];
+		if ( b === plaszczyzna( n ) ) return [ "plaszczyzna", n ];
+	}
+	throw new Error( `rozbierzBlokade: nieznana blokada ${b}` );
+}
+
+/** Równanie płaszczyzny ⊥os w zapisie jak „x − y + z = 0”. */
+export function rownaniePlaszczyzny( os: NazwaOsi ): string {
+	const [ x, y, z ] = OSIE[os];
+	const skladniki = ( [ [ x, "x" ], [ y, "y" ], [ z, "z" ] ] as const ).filter( ( [ a ] ) => a !== 0 );
+	const tekst = skladniki.map( ( [ a, zmienna ], k ) => k === 0 ? ( a < 0 ? `−${zmienna}` : zmienna ) : `${a < 0 ? "−" : "+"} ${zmienna}` ).join( " " );
+	return `${tekst} = 0`;
+}
+
+/** Osie leżące w płaszczyźnie ⊥os (iloczyn skalarny kierunków równy 0). */
+export function osieWPlaszczyznie( os: NazwaOsi ): NazwaOsi[] {
+	return NAZWY_OSI.filter( ( n ) => n !== os && iloczynSkalarny( OSIE[n], OSIE[os] ) === 0 );
+}

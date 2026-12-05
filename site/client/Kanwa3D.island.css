@@ -107,13 +107,24 @@
 	margin-top: 0.35rem;
 	font-size: 0.8rem;
 }
+/* linia blokady: numer, potem dwa menu obok siebie (rodzaj węzła i oś albo płaszczyzna) */
+.kanwa3d-blokada {
+	display: grid;
+	grid-template-columns: 1.1rem minmax(0, 1fr) minmax(0, 1fr);
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: 0.35rem;
+	font-size: 0.8rem;
+}
 .kanwa3d-pole select,
-.kanwa3d-pole input {
+.kanwa3d-pole input,
+.kanwa3d-blokada select {
 	width: 100%;
 	min-width: 0;
 	margin: 0;
 }
-.kanwa3d-pole select {
+.kanwa3d-pole select,
+.kanwa3d-blokada select {
 	padding: 2px 4px;
 	border: 1px solid var(--kanwa3d-ramka);
 	border-radius: 4px;
@@ -125,6 +136,22 @@
 	min-width: 2.8rem;
 	font-variant-numeric: tabular-nums;
 	text-align: end;
+}
+/* wybór jednej z kilku opcji przyciskami (np. wypukła / wklęsła); wybrany ma aria-pressed="true" */
+.kanwa3d-wybor {
+	display: flex;
+	gap: 4px;
+	margin-top: 0.35rem;
+	font-size: 0.8rem;
+}
+.kanwa3d-wybor .kanwa3d-przycisk {
+	flex: 1;
+	padding: 2px 8px;
+}
+/* opis, który ostrzega: wybór nie działa przy obecnych ustawieniach */
+.kanwa3d-uwaga {
+	color: #f0b04a;
+	opacity: 0.95;
 }
 .kanwa3d input[type="range"],
 .kanwa3d input[type="checkbox"] {
@@ -168,10 +195,8 @@
 	display: flex;
 	gap: 4px;
 }
-.kanwa3d-przyciski-widok {
+.kanwa3d-przyciski-panel {
 	inset-inline-start: 8px;
-	flex-wrap: wrap;
-	max-width: calc(100% - 4.5rem); /* nie wchodzi na kolumnę przycisków powiększenia */
 }
 .kanwa3d-przyciski-ekran {
 	inset-inline-end: 8px;
@@ -214,6 +239,28 @@
 	padding: 0.5rem 0.75rem 0.6rem;
 	border-top: 1px solid var(--kanwa3d-ramka);
 	background: var(--kanwa3d-tlo-panelu);
+}
+
+/* szybkie widoki ⊥x … ⊥q i przełącznik przód/tył — w poziomie pod suwakami, zawijane przy wąskiej wyspie */
+.kanwa3d-widoki {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 0 0.75rem 0.6rem;
+	background: var(--kanwa3d-tlo-panelu);
+}
+.kanwa3d-widoki .kanwa3d-przycisk {
+	min-width: 2.4rem;
+	padding: 3px 6px;
+	font-size: 0.85rem;
+}
+.kanwa3d-przelacznik-strony {
+	margin-inline-start: auto;
+	min-width: 3.6rem;
+}
+.kanwa3d-przycisk[aria-pressed="true"] {
+	border-color: #4a90ff;
+	background: rgb(74 144 255 / 0.25);
 }
 .kanwa3d-suwak {
 	display: flex;

@@ -1,0 +1,2012 @@
+================================================================================
+PLIK: site\client\Kanwa3D.island.css
+================================================================================
+/*
+ * @project-metadata
+ * Path: site/client/Kanwa3D.island.css
+ * Author: Jan Roman Cisowski
+ * ORCID: https://orcid.org/0009-0009-2907-3792
+ * Repository: https://github.com/j-Cis/dot-gener
+ */
+
+/* Kanwa3D.island.tsx — u góry panel ustawień, uchwyt szerokości i scena obok siebie; pod nimi pasek suwaków */
+.kanwa3d {
+	--kanwa3d-tlo: #14151c;
+	--kanwa3d-tlo-panelu: #181920;
+	--kanwa3d-ramka: #2a2b36;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	min-height: 320px;
+	border: 1px solid var(--kanwa3d-ramka);
+	border-radius: 6px;
+	overflow: hidden;
+	background: var(--kanwa3d-tlo);
+}
+/* pełny ekran: rozmiar daje przeglądarka (wysokość z atrybutu style nie działa), ramka i zaokrąglenie znikają */
+.kanwa3d:fullscreen {
+	border: 0;
+	border-radius: 0;
+}
+.kanwa3d-gora {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+}
+
+/* panel ustawień: szerokość w --kanwa3d-panel (ustawia wyspa) */
+.kanwa3d-panel {
+	display: flex;
+	flex-direction: column;
+	flex: none;
+	width: var(--kanwa3d-panel, 320px);
+	min-width: 0;
+	background: var(--kanwa3d-tlo-panelu);
+}
+.kanwa3d-panel-naglowek {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0.4rem 0.5rem 0.4rem 0.75rem;
+	border-bottom: 1px solid var(--kanwa3d-ramka);
+	font-weight: 600;
+}
+.kanwa3d-panel-tresc {
+	flex: 1;
+	overflow-y: auto; /* suwaki, gdy nie zmieszczą się w wysokości wyspy */
+	padding: 0.75rem;
+}
+.kanwa3d-pusto {
+	margin: 0;
+	opacity: 0.6;
+}
+/* ukryty panel zostaje w dokumencie (display: flex wygrałby z atrybutem hidden) */
+.kanwa3d-panel[hidden],
+.kanwa3d-uchwyt[hidden] {
+	display: none;
+}
+
+/*
+ * Sekcje elementów w panelu. Kanwa nie zna elementów — daje im tylko wspólne klasy:
+ * sekcja z tytułem, pozycja, przełącznik, próbka koloru, opis i pole (napis, kontrolka, wartość).
+ */
+.kanwa3d-sekcja + .kanwa3d-sekcja {
+	margin-top: 1rem;
+}
+.kanwa3d-sekcja-tytul {
+	margin: 0 0 0.4rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	opacity: 0.85;
+}
+.kanwa3d-pozycja {
+	padding: 0.45rem 0;
+	border-top: 1px solid var(--kanwa3d-ramka);
+}
+.kanwa3d-przelacznik {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	cursor: pointer;
+}
+.kanwa3d-probka {
+	flex: none;
+	width: 0.7rem;
+	height: 0.7rem;
+	border-radius: 50%;
+}
+.kanwa3d-opis {
+	font-size: 0.75rem;
+	opacity: 0.65;
+}
+.kanwa3d-pole {
+	display: grid;
+	grid-template-columns: 8rem minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: 0.35rem;
+	font-size: 0.8rem;
+}
+/* linia blokady: numer, potem dwa menu obok siebie (rodzaj węzła i oś albo płaszczyzna) */
+.kanwa3d-blokada {
+	display: grid;
+	grid-template-columns: 1.1rem minmax(0, 1fr) minmax(0, 1fr);
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: 0.35rem;
+	font-size: 0.8rem;
+}
+.kanwa3d-pole select,
+.kanwa3d-pole input,
+.kanwa3d-blokada select {
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+}
+.kanwa3d-pole select,
+.kanwa3d-blokada select {
+	padding: 2px 4px;
+	border: 1px solid var(--kanwa3d-ramka);
+	border-radius: 4px;
+	background: var(--kanwa3d-tlo);
+	color: inherit;
+	font: inherit;
+}
+.kanwa3d-pole output {
+	min-width: 2.8rem;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+/* wybór jednej z kilku opcji przyciskami (np. wypukła / wklęsła); wybrany ma aria-pressed="true" */
+.kanwa3d-wybor {
+	display: flex;
+	gap: 4px;
+	margin-top: 0.35rem;
+	font-size: 0.8rem;
+}
+.kanwa3d-wybor .kanwa3d-przycisk {
+	flex: 1;
+	padding: 2px 8px;
+}
+/* opis, który ostrzega: wybór nie działa przy obecnych ustawieniach */
+.kanwa3d-uwaga {
+	color: #f0b04a;
+	opacity: 0.95;
+}
+.kanwa3d input[type="range"],
+.kanwa3d input[type="checkbox"] {
+	accent-color: #4a90ff;
+}
+
+/* uchwyt między panelem a sceną */
+.kanwa3d-uchwyt {
+	flex: none;
+	width: 6px;
+	cursor: col-resize;
+	touch-action: none;
+	background: var(--kanwa3d-ramka);
+}
+.kanwa3d-uchwyt:hover,
+.kanwa3d-uchwyt:active {
+	background: #3d5f94;
+}
+
+/* scena: dwa płótna jedno na drugim (WebGL i napisy) oraz przyciski */
+.kanwa3d-scena {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+}
+.kanwa3d-plotno {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.kanwa3d-napisy {
+	pointer-events: none;
+}
+
+.kanwa3d-przyciski {
+	position: absolute;
+	top: 8px;
+	z-index: 1;
+	display: flex;
+	gap: 4px;
+}
+.kanwa3d-przyciski-panel {
+	inset-inline-start: 8px;
+}
+.kanwa3d-przyciski-ekran {
+	inset-inline-end: 8px;
+}
+.kanwa3d-przycisk {
+	min-width: 2rem;
+	padding: 4px 8px;
+	border: 1px solid var(--kanwa3d-ramka);
+	border-radius: 6px;
+	background: rgb(30 31 40 / 0.9);
+	color: inherit;
+	font: inherit;
+	line-height: 1.2;
+	cursor: pointer;
+}
+.kanwa3d-przycisk:hover {
+	background: rgb(48 50 64 / 0.95);
+}
+.kanwa3d-przycisk:focus-visible {
+	outline: 2px solid #4a90ff;
+	outline-offset: -2px;
+}
+.kanwa3d-przycisk svg {
+	display: block;
+	width: 1.1rem;
+	height: 1.1rem;
+	margin: 0.05rem auto;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* pasek suwaków nawigacji pod sceną */
+.kanwa3d-suwaki {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+	gap: 0.5rem 1rem;
+	padding: 0.5rem 0.75rem 0.6rem;
+	border-top: 1px solid var(--kanwa3d-ramka);
+	background: var(--kanwa3d-tlo-panelu);
+}
+
+/* szybkie widoki ⊥x … ⊥q i przełącznik przód/tył — w poziomie pod suwakami, zawijane przy wąskiej wyspie */
+.kanwa3d-widoki {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 0 0.75rem 0.6rem;
+	background: var(--kanwa3d-tlo-panelu);
+}
+.kanwa3d-widoki .kanwa3d-przycisk {
+	min-width: 2.4rem;
+	padding: 3px 6px;
+	font-size: 0.85rem;
+}
+.kanwa3d-przelacznik-strony {
+	margin-inline-start: auto;
+	min-width: 3.6rem;
+}
+.kanwa3d-przycisk[aria-pressed="true"] {
+	border-color: #4a90ff;
+	background: rgb(74 144 255 / 0.25);
+}
+.kanwa3d-suwak {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	min-width: 0;
+}
+.kanwa3d-suwak-opis {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	font-size: 0.8rem;
+}
+.kanwa3d-suwak-napis {
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+.kanwa3d-suwak-wartosc {
+	font-variant-numeric: tabular-nums;
+	opacity: 0.8;
+}
+.kanwa3d-suwak input {
+	width: 100%;
+	margin: 0;
+	accent-color: #4a90ff;
+}
+.kanwa3d-suwak-konce {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.7rem;
+	opacity: 0.6;
+}
+
+
+================================================================================
+PLIK: site\client\Kanwa3D.island.tsx
+================================================================================
+// @project-metadata
+// Path: site/client/Kanwa3D.island.tsx
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import type { Object3D } from "three";
+import { island } from "@/web/island.ts";
+import { ELEMENTY_3D, type KluczElementu3D } from "@/site/client/registries/for-island-3d.ts";
+import { dziedzinaSymetryczna } from "@/site/client/scena-3d/dziedzina.ts";
+import type { PolaczenieZeScena } from "@/site/client/scena-3d/element-sceny.ts";
+import { type Nawigacja3D, NAWIGACJA_DOMYSLNA, odwroc, widokNaOs, ZAKRESY } from "@/site/client/scena-3d/nawigacja.ts";
+import { type Scena3D, utworzScene } from "@/site/client/scena-3d/scena.ts";
+import { USTAWIENIA_DOMYSLNE } from "@/site/client/scena-3d/ustawienia.ts";
+import { type NazwaOsi, NAZWY_OSI, plaszczyzna, rownaniePlaszczyzny } from "@/site/common/geom3d/osie.ts";
+
+/**
+ * Wyspa do eksperymentów z kanwą 3D: panel ustawień, scena i pasek suwaków nawigacji pod nią.
+ * Widok zmienia się tylko suwakami (OBRÓT, ODCHYLENIE, ROTACJA, ZOOM, RZUT) i przyciskami szybkich widoków pod nimi;
+ * kursor na scenie niczego nie zmienia, a kółko myszy przewija stronę.
+ *
+ * Kanwa nie zna elementów, które się na niej umieszcza: strona wybiera je kluczami z rejestru
+ * (registries/for-island-3d.ts), a każdy element dostaje w panelu swoją sekcję i połączenie ze sceną
+ * (scena-3d/element-sceny.ts).
+ */
+
+/** Długość CSS wysokości wyspy. */
+export type Dlugosc3D = `${number}${"rem" | "em" | "px" | "vh"}`;
+
+export interface Kanwa3DProps {
+	/** Wysokość całej wyspy (z paskiem suwaków). Domyślnie "70vh". */
+	height?: Dlugosc3D;
+	/** Początkowa szerokość panelu w pikselach. Domyślnie 320, jak w Desmos. */
+	panelWidth?: number;
+	/** Elementy umieszczane na kanwie — klucze z registries/for-island-3d.ts. */
+	elements?: readonly KluczElementu3D[];
+	/** Zakres osi: na każdej od −range do range. Domyślnie 10, jak w Desmos. */
+	range?: number;
+}
+
+const MIN_PANEL = 200;
+/** Panel zajmuje najwyżej taką część szerokości wyspy. */
+const MAX_PANEL = 0.6;
+
+const stopnie = ( v: number ): string => `${Math.round( v * 10 ) / 10}°`;
+
+/** Suwak nawigacji: [klucz, napis, wartość do wyświetlenia, opcjonalne napisy na końcach]. */
+type Suwak = readonly [ klucz: keyof Nawigacja3D, napis: string, wartosc: ( v: number ) => string, konce?: readonly [ poczatek: string, koniec: string ] ];
+
+const SUWAKI: readonly Suwak[] = [
+	[ "obrot", "OBRÓT", stopnie ],
+	[ "odchylenie", "ODCHYLENIE", stopnie ],
+	[ "rotacja", "ROTACJA", stopnie ],
+	[ "zoom", "ZOOM", ( z ) => `×${( 2 ** z ).toFixed( 2 )}` ],
+	[ "rzut", "RZUT", ( p ) => p.toFixed( 2 ), [ "równoległy", "perspektywiczny" ] ],
+];
+
+/** Opis przycisku szybkiego widoku ⊥os. */
+const opisWidoku = ( os: NazwaOsi, zTylu: boolean ): string =>
+	`Rzut na płaszczyznę ${plaszczyzna( os )}: ${rownaniePlaszczyzny( os )} — ${zTylu ? "z tyłu, od strony −" : "z przodu, od strony +"}${os}`;
+
+/** Ikony przycisku pełnego ekranu: narożniki na zewnątrz (wejście) i do środka (wyjście). */
+const IKONA_PELNY = "M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4";
+const IKONA_WYJDZ = "M7 3v4H3M13 3v4h4M17 13h-4v4M3 13h4v4";
+
+export default island(
+	import.meta.url,
+	function Kanwa3D( { height = "70vh", panelWidth = 320, elements = [], range = 10 }: Kanwa3DProps ) {
+		const wyspa = useRef<HTMLDivElement>( null );
+		const scenaEl = useRef<HTMLDivElement>( null );
+		const plotno = useRef<HTMLCanvasElement>( null );
+		const napisy = useRef<HTMLCanvasElement>( null );
+		const scena = useRef<Scena3D<KluczElementu3D> | null>( null );
+		const raf = useRef<number | null>( null );
+		const uchwyt = useRef<{ id: number; x: number; szerokosc: number } | null>( null );
+		const [ nawigacja, setNawigacja ] = useState<Nawigacja3D>( NAWIGACJA_DOMYSLNA );
+		const [ panel, setPanel ] = useState( panelWidth );
+		const [ panelOtwarty, setPanelOtwarty ] = useState( true );
+		const [ pelnyEkran, setPelnyEkran ] = useState( false );
+		/** Szybkie widoki od strony końca „−” osi (z tyłu płaszczyzny) zamiast „+”. */
+		const [ zTylu, setZTylu ] = useState( false );
+		/** Nawigacja i dziedzina z ostatniego renderu — dla klatki rysowanej poza renderem (ResizeObserver, rAF). */
+		const nawigacjaTeraz = useRef( nawigacja );
+		nawigacjaTeraz.current = nawigacja;
+		const dziedzina = useMemo( () => dziedzinaSymetryczna( range ), [ range ] );
+		const dziedzinaTeraz = useRef( dziedzina );
+		dziedzinaTeraz.current = dziedzina;
+		/** Elementy bez powtórzeń, w kolejności podanej przez stronę. */
+		const klucze = useMemo( () => [ ...new Set( elements ) ], [ elements.join( "\n" ) ] );
+
+		const rysuj = () => {
+			raf.current = null;
+			scena.current?.rysuj( { nawigacja: nawigacjaTeraz.current, dziedzina: dziedzinaTeraz.current, ustawienia: USTAWIENIA_DOMYSLNE } );
+		};
+		const zaplanuj = () => {
+			if ( raf.current === null ) raf.current = requestAnimationFrame( rysuj );
+		};
+
+		/**
+		 * Obiekty elementów i ich połączenia ze sceną. Elementy (dzieci w panelu) wstawiają obiekty w swoich efektach,
+		 * a te działają przed efektem wyspy, który tworzy scenę — dlatego obiekty czekają tu, aż scena powstanie.
+		 */
+		const obiekty = useRef( new Map<KluczElementu3D, Object3D>() );
+		const polaczenia = useRef( new Map<KluczElementu3D, PolaczenieZeScena>() );
+		const polaczenie = ( k: KluczElementu3D ): PolaczenieZeScena => {
+			let p = polaczenia.current.get( k );
+			if ( p === undefined ) {
+				p = {
+					ustaw: ( o ) => {
+						if ( o === null ) obiekty.current.delete( k );
+						else obiekty.current.set( k, o );
+						scena.current?.ustawElement( k, o );
+						zaplanuj();
+					},
+					odswiez: zaplanuj,
+				};
+				polaczenia.current.set( k, p );
+			}
+			return p;
+		};
+
+		useEffect( () => {
+			const el = scenaEl.current, p = plotno.current, n = napisy.current;
+			if ( !el || !p || !n ) return;
+			const s = utworzScene<KluczElementu3D>( p, n );
+			scena.current = s;
+			for ( const [ k, o ] of obiekty.current ) s.ustawElement( k, o );
+			const ro = new ResizeObserver( () => {
+				s.rozmiar( el.clientWidth, el.clientHeight, globalThis.devicePixelRatio || 1 );
+				rysuj(); // od razu, w tej samej klatce co zmiana rozmiaru — bez mignięcia pustego płótna
+			} );
+			ro.observe( el );
+			return () => {
+				ro.disconnect();
+				if ( raf.current !== null ) cancelAnimationFrame( raf.current );
+				s.zwolnij();
+				scena.current = null;
+			};
+		}, [] );
+
+		// nowa klatka po każdej zmianie nawigacji albo zakresu osi
+		useEffect( zaplanuj, [ nawigacja, dziedzina ] );
+
+		const zmien = ( k: keyof Nawigacja3D, v: number ) => {
+			const [ min, max ] = ZAKRESY[k];
+			setNawigacja( ( n ) => ( { ...n, [k]: Math.min( max, Math.max( min, v ) ) } ) );
+		};
+		const pokazWidok = ( os: NazwaOsi ) => {
+			const [ obrot, odchylenie ] = widokNaOs( os, zTylu );
+			setNawigacja( ( n ) => ( { ...n, obrot, odchylenie, rotacja: 0 } ) );
+		};
+		/** Przełącza przód/tył dla kolejnych widoków i od razu przenosi kamerę na drugą stronę. */
+		const odwrocStrone = () => {
+			setZTylu( ( z ) => !z );
+			setNawigacja( ( n ) => {
+				const [ obrot, odchylenie ] = odwroc( n.obrot, n.odchylenie );
+				return { ...n, obrot, odchylenie };
+			} );
+		};
+
+		// pełny ekran całej wyspy; stan czytamy ze zdarzenia, bo wyjść można też klawiszem Esc
+		useEffect( () => {
+			const zmiana = () => setPelnyEkran( wyspa.current !== null && document.fullscreenElement === wyspa.current );
+			document.addEventListener( "fullscreenchange", zmiana );
+			return () => document.removeEventListener( "fullscreenchange", zmiana );
+		}, [] );
+		const przelaczPelnyEkran = () => {
+			const el = wyspa.current;
+			if ( el === null ) return;
+			const zadanie = document.fullscreenElement === el ? document.exitFullscreen() : el.requestFullscreen();
+			zadanie.catch( ( blad: unknown ) => console.warn( "Kanwa3D: pełny ekran niedostępny", blad ) );
+		};
+
+		// uchwyt między panelem a sceną: zmiana szerokości panelu
+		const uchwytDown = ( e: PointerEvent ) => {
+			if ( e.currentTarget instanceof HTMLElement ) e.currentTarget.setPointerCapture( e.pointerId );
+			uchwyt.current = { id: e.pointerId, x: e.clientX, szerokosc: panel };
+		};
+		const uchwytMove = ( e: PointerEvent ) => {
+			const u = uchwyt.current;
+			if ( u === null || u.id !== e.pointerId ) return;
+			const max = ( wyspa.current?.clientWidth ?? 0 ) * MAX_PANEL;
+			setPanel( Math.round( Math.max( MIN_PANEL, Math.min( max, u.szerokosc + e.clientX - u.x ) ) ) );
+		};
+		const uchwytUp = () => {
+			uchwyt.current = null;
+		};
+
+		return (
+			<div ref={wyspa} class="kanwa3d" style={`height: ${height}; --kanwa3d-panel: ${panel}px`}>
+				<div class="kanwa3d-gora">
+					{/* ukryty panel zostaje w dokumencie: elementy w nim trzymają swój stan i obiekty w scenie */}
+					<aside class="kanwa3d-panel" aria-label="Ustawienia sceny 3D" hidden={!panelOtwarty}>
+						<header class="kanwa3d-panel-naglowek">
+							<span>Ustawienia</span>
+							<button type="button" class="kanwa3d-przycisk" title="Ukryj panel" aria-label="Ukryj panel" onClick={() => setPanelOtwarty( false )}>
+								«
+							</button>
+						</header>
+						<div class="kanwa3d-panel-tresc">
+							{klucze.length === 0 && <p class="kanwa3d-pusto">Brak elementów na kanwie.</p>}
+							{klucze.map( ( k ) => {
+								const [ tytul, Element ] = ELEMENTY_3D[k];
+								return (
+									<section key={k} class="kanwa3d-sekcja">
+										<h3 class="kanwa3d-sekcja-tytul">{tytul}</h3>
+										<Element scena={polaczenie( k )} />
+									</section>
+								);
+							} )}
+						</div>
+					</aside>
+					<div
+						class="kanwa3d-uchwyt"
+						role="separator"
+						aria-orientation="vertical"
+						aria-label="Szerokość panelu"
+						hidden={!panelOtwarty}
+						onPointerDown={uchwytDown}
+						onPointerMove={uchwytMove}
+						onPointerUp={uchwytUp}
+						onPointerCancel={uchwytUp}
+					/>
+					<div ref={scenaEl} class="kanwa3d-scena">
+						<canvas ref={plotno} class="kanwa3d-plotno" />
+						<canvas ref={napisy} class="kanwa3d-plotno kanwa3d-napisy" />
+
+						{!panelOtwarty && (
+							<div class="kanwa3d-przyciski kanwa3d-przyciski-panel">
+								<button type="button" class="kanwa3d-przycisk" title="Pokaż panel" aria-label="Pokaż panel" onClick={() => setPanelOtwarty( true )}>
+									»
+								</button>
+							</div>
+						)}
+						<div class="kanwa3d-przyciski kanwa3d-przyciski-ekran">
+							<button
+								type="button"
+								class="kanwa3d-przycisk"
+								title={pelnyEkran ? "Wyjdź z pełnego ekranu" : "Pełny ekran"}
+								aria-label={pelnyEkran ? "Wyjdź z pełnego ekranu" : "Pełny ekran"}
+								onClick={przelaczPelnyEkran}
+							>
+								<svg viewBox="0 0 20 20" aria-hidden="true">
+									<path d={pelnyEkran ? IKONA_WYJDZ : IKONA_PELNY} />
+								</svg>
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<div class="kanwa3d-suwaki" role="group" aria-label="Nawigacja sceny 3D">
+					{SUWAKI.map( ( [ k, napis, wartosc, konce ] ) => {
+						const [ min, max, krok ] = ZAKRESY[k];
+						return (
+							<label key={k} class="kanwa3d-suwak">
+								<span class="kanwa3d-suwak-opis">
+									<span class="kanwa3d-suwak-napis">{napis}</span>
+									<output class="kanwa3d-suwak-wartosc">{wartosc( nawigacja[k] )}</output>
+								</span>
+								<input
+									type="range"
+									min={min}
+									max={max}
+									step={krok}
+									value={nawigacja[k]}
+									onInput={( e ) => zmien( k, Number( e.currentTarget.value ) )}
+								/>
+								{konce && (
+									<span class="kanwa3d-suwak-konce">
+										<span>{konce[0]}</span>
+										<span>{konce[1]}</span>
+									</span>
+								)}
+							</label>
+						);
+					} )}
+				</div>
+				<div class="kanwa3d-widoki" role="group" aria-label="Szybkie widoki: rzut na płaszczyznę">
+					{NAZWY_OSI.map( ( os ) => (
+						<button key={os} type="button" class="kanwa3d-przycisk" title={opisWidoku( os, zTylu )} onClick={() => pokazWidok( os )}>
+							{plaszczyzna( os )}
+						</button>
+					) )}
+					<button
+						type="button"
+						class="kanwa3d-przycisk kanwa3d-przelacznik-strony"
+						aria-pressed={zTylu}
+						title="Patrz na płaszczyzny z drugiej strony (przód ⇄ tył)"
+						onClick={odwrocStrone}
+					>
+						{zTylu ? "tył" : "przód"}
+					</button>
+				</div>
+			</div>
+		);
+	},
+);
+
+
+================================================================================
+PLIK: site\client\elementy-3d\bryly-platonskie\blokada.ts
+================================================================================
+// @project-metadata
+// Path: site/client/elementy-3d/bryly-platonskie/blokada.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { katyNaPlaszczyzne, katyNaProsta, obrocWokolOsi } from "@/site/common/geom3d/obrot-wokol-osi.ts";
+import { type Blokada, type NazwaOsi, OSIE, rozbierzBlokade } from "@/site/common/geom3d/osie.ts";
+import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+
+/**
+ * Ułożenie spełniające 2. blokadę: kąt obrotu wokół osi 1. blokady (w stopniach, od −180 do 180, liczony od ułożenia
+ * z kątem 0 — tak jak suwak) i numer kandydata, który trafił na oś albo w płaszczyznę.
+ */
+export type Wariant = readonly [ katStopnie: number, kandydat: number ];
+
+/**
+ * Wynik 2. blokady:
+ * - `niemozliwa` — żaden kandydat nie trafi na wybraną oś ani w płaszczyznę;
+ * - `zawsze` — kandydat leży w płaszczyźnie przy każdym obrocie (płaszczyzna prostopadła do osi 1. blokady),
+ *   więc blokada nie ustala obrotu — dalej ustala go suwak;
+ * - `warianty` — lista różnych ułożeń, po kolei według kąta.
+ */
+export type WynikBlokady =
+	| readonly [ "niemozliwa" ]
+	| readonly [ "zawsze", kandydat: number ]
+	| readonly [ "warianty", warianty: readonly Wariant[] ];
+
+/**
+ * Szuka obrotów wokół osi `os1`, po których któryś z `kandydaci` leży na osi (na którymkolwiek jej końcu) albo
+ * w płaszczyźnie z `blokada`. Punkty są w układzie po ułożeniu z kątem 0, więc węzeł 1. blokady leży już na osi `os1`.
+ * Kandydaci nie mogą leżeć na prostej osi 1. blokady — takie trzeba odrzucić wcześniej.
+ *
+ * Dwa obroty dające to samo położenie wszystkich `bazowe` (wierzchołków bryły bazowej) to jedno ułożenie — zostaje
+ * ten z kątem najbliższym 0. Tak znikają powtórzenia wynikające z symetrii bryły.
+ */
+export function wynikBlokady( bazowe: readonly Wektor3[], kandydaci: readonly Wektor3[], os1: NazwaOsi, blokada: Blokada ): WynikBlokady {
+	if ( blokada === os1 ) return [ "niemozliwa" ];
+	const a = OSIE[os1];
+	const [ rodzaj, os ] = rozbierzBlokade( blokada );
+	const ulozenia = new Map<string, Wariant>();
+	for ( const [ i, p ] of kandydaci.entries() ) {
+		const katy = rodzaj === "os" ? katyNaProsta( p, a, OSIE[os] ) : katyNaPlaszczyzne( p, a, OSIE[os] );
+		if ( katy === "zawsze" ) return [ "zawsze", i ];
+		for ( const kat of katy ) {
+			const stopnie = naPolOkregu( naStopnie( kat ) );
+			const klucz = kluczUlozenia( bazowe, a, kat );
+			const byl = ulozenia.get( klucz );
+			if ( byl === undefined || Math.abs( stopnie ) < Math.abs( byl[0] ) - 1e-9 ) ulozenia.set( klucz, [ stopnie, i ] );
+		}
+	}
+	if ( ulozenia.size === 0 ) return [ "niemozliwa" ];
+	return [ "warianty", [ ...ulozenia.values() ].sort( ( x, y ) => x[0] - y[0] ) ];
+}
+
+/** Radiany na stopnie. */
+const naStopnie = ( kat: number ): number => kat * 180 / Math.PI;
+
+/** Kąt w stopniach sprowadzony do przedziału od −180 do 180. */
+const naPolOkregu = ( stopnie: number ): number => ( ( stopnie % 360 ) + 540 ) % 360 - 180;
+
+/** Odcisk ułożenia: położenia wierzchołków po obrocie, zaokrąglone i posortowane (kolejność wierzchołków nie gra roli). */
+function kluczUlozenia( bazowe: readonly Wektor3[], a: Wektor3, kat: number ): string {
+	return bazowe.map( ( p ) => obrocWokolOsi( p, a, kat ).map( ( x ) => Math.round( x * 1e5 ) + 0 ).join( "," ) ).sort().join( ";" );
+}
+
+
+================================================================================
+PLIK: site\client\elementy-3d\bryly-platonskie\BlokadyBryly.tsx
+================================================================================
+// @project-metadata
+// Path: site/client/elementy-3d/bryly-platonskie/BlokadyBryly.tsx
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import type { KluczBrylyPlatonskiej } from "@/site/common/geom3d/bryly-platonskie.ts";
+import { type Blokada, BLOKADY, czyBlokada, czyNazwaOsi, NAZWY_OSI, OSIE, plaszczyzna, rownaniePlaszczyzny, rozbierzBlokade } from "@/site/common/geom3d/osie.ts";
+import { czyRodzajWezla, RODZAJE_WEZLOW } from "@/site/common/geom3d/wezly.ts";
+import type { WynikBlokady } from "@/site/client/elementy-3d/bryly-platonskie/blokada.ts";
+import { NAZWY_RODZAJOW } from "@/site/client/elementy-3d/bryly-platonskie/dane.ts";
+import type { StanBryly } from "@/site/client/elementy-3d/bryly-platonskie/stan.ts";
+import { blokada2, kandydaci, type Kontekst, pierwszyMozliwy, type Uklad } from "@/site/client/elementy-3d/bryly-platonskie/uklad.ts";
+
+/**
+ * Panel blokad jednej bryły. Każda linia ma dwa menu: najpierw rodzaj węzła (wierzchołek, połowa krawędzi, środek
+ * ściany, czubek wysokości), potem miejsce. 1. blokada kładzie węzeł na końcu „+” osi — ta oś staje się osią obrotu.
+ * 2. blokada kładzie inny węzeł (nie leżący na osi 1. blokady) na osi albo w płaszczyźnie; opcje niemożliwe są
+ * wyłączone, a gdy możliwych ułożeń jest kilka — wybiera się je z listy.
+ */
+interface Props {
+	readonly klucz: KluczBrylyPlatonskiej;
+	readonly stan: StanBryly;
+	readonly kontekst: Kontekst;
+	readonly uklad: Uklad;
+	readonly zmien: ( zmiana: Partial<StanBryly> ) => void;
+}
+
+/** Kąt do wyświetlenia: jedno miejsce po przecinku, bez „−0.0”. */
+const stopnie = ( v: number ): string => `${( Math.round( v * 10 ) / 10 + 0 ).toFixed( 1 )}°`;
+
+/** „ułożenie / ułożenia / ułożeń” zależnie od liczby. */
+function ulozen( n: number ): string {
+	if ( n === 1 ) return "ułożenie";
+	const j = n % 10, d = n % 100;
+	return j >= 2 && j <= 4 && ( d < 12 || d > 14 ) ? "ułożenia" : "ułożeń";
+}
+
+export default function BlokadyBryly( { klucz, stan, kontekst, uklad, zmien }: Props ) {
+	const [ rodzaj1, os1 ] = stan.pierwszy;
+	const [ rodzaj2, blokada ] = stan.drugi;
+	const wyniki = new Map<Blokada, WynikBlokady>( BLOKADY.map( ( b ) => [ b, blokada2( kontekst, rodzaj2, b ) ] ) );
+	const wynik = ( b: Blokada ): WynikBlokady => wyniki.get( b ) ?? [ "niemozliwa" ];
+	const osie = NAZWY_OSI.filter( ( n ) => wynik( n )[0] === "warianty" ).length;
+	const plaszczyzny = NAZWY_OSI.filter( ( n ) => wynik( plaszczyzna( n ) )[0] !== "niemozliwa" ).length;
+
+	const opcja = ( b: Blokada ) => {
+		const [ rodzaj, os ] = rozbierzBlokade( b );
+		const w = wynik( b );
+		const nazwa = rodzaj === "os" ? `oś ${os}` : `${b}: ${rownaniePlaszczyzny( os )}`;
+		const dopisek = b === os1
+			? " — oś 1. blokady"
+			: w[0] === "niemozliwa"
+			? " — niemożliwe"
+			: w[0] === "zawsze"
+			? " — przy każdym obrocie"
+			: w[1].length > 1
+			? ` — ${w[1].length} ${ulozen( w[1].length )}`
+			: "";
+		return <option key={b} value={b} disabled={w[0] === "niemozliwa"}>{nazwa}{dopisek}</option>;
+	};
+
+	const w2 = uklad.wynik2;
+	return (
+		<>
+			<div class="kanwa3d-blokada">
+				<span title="1. blokada: węzeł na końcu „+” osi — ta oś staje się osią obrotu bryły">1.</span>
+				<select
+					aria-label="1. blokada: rodzaj węzła"
+					value={rodzaj1}
+					onChange={( e ) => {
+						const v = e.currentTarget.value;
+						if ( czyRodzajWezla( v ) ) zmien( { pierwszy: [ v, os1 ], wariant: 0 } );
+					}}
+				>
+					{RODZAJE_WEZLOW.map( ( r ) => <option key={r} value={r} disabled={!pierwszyMozliwy( klucz, stan, r )}>{NAZWY_RODZAJOW[r]}</option> )}
+				</select>
+				<select
+					aria-label="1. blokada: oś"
+					value={os1}
+					onChange={( e ) => {
+						const v = e.currentTarget.value;
+						if ( czyNazwaOsi( v ) ) zmien( { pierwszy: [ rodzaj1, v ], wariant: 0 } );
+					}}
+				>
+					{NAZWY_OSI.map( ( n ) => <option key={n} value={n}>oś {n} [{OSIE[n].join( ", " )}]</option> )}
+				</select>
+			</div>
+			{!kontekst.pierwszyMozliwy && <div class="kanwa3d-opis kanwa3d-uwaga">Ten węzeł nie istnieje albo leży w środku bryły — użyto wierzchołka.</div>}
+
+			<div class="kanwa3d-blokada">
+				<span title="2. blokada: inny węzeł (nie na osi 1. blokady) na osi albo w płaszczyźnie">2.</span>
+				<select
+					aria-label="2. blokada: rodzaj węzła"
+					value={rodzaj2}
+					onChange={( e ) => {
+						const v = e.currentTarget.value;
+						if ( czyRodzajWezla( v ) ) zmien( { drugi: [ v, blokada ], wariant: 0 } );
+					}}
+				>
+					{RODZAJE_WEZLOW.map( ( r ) => <option key={r} value={r} disabled={kandydaci( kontekst, r ).length === 0}>{NAZWY_RODZAJOW[r]}</option> )}
+				</select>
+				<select
+					aria-label="2. blokada: oś albo płaszczyzna"
+					value={blokada ?? ""}
+					onChange={( e ) => {
+						const v = e.currentTarget.value;
+						if ( v === "" || czyBlokada( v ) ) zmien( { drugi: [ rodzaj2, v === "" ? null : v ], wariant: 0 } );
+					}}
+				>
+					<option value="">— obrót suwakiem</option>
+					<optgroup label="na osi">{NAZWY_OSI.map( opcja )}</optgroup>
+					<optgroup label="w płaszczyźnie">{NAZWY_OSI.map( ( n ) => opcja( plaszczyzna( n ) ) )}</optgroup>
+				</select>
+			</div>
+			<div class="kanwa3d-opis">dostępne: osie {osie}/12 · płaszczyzny {plaszczyzny}/13</div>
+
+			{w2 !== null && w2[0] === "warianty" && w2[1].length > 1 && (
+				<label class="kanwa3d-pole">
+					<span>Ułożenie</span>
+					<select value={String( uklad.wariant )} onChange={( e ) => zmien( { wariant: Number( e.currentTarget.value ) } )}>
+						{w2[1].map( ( [ kat ], i ) => <option key={i} value={String( i )}>{i + 1} z {w2[1].length}: obrót {stopnie( kat )}</option> )}
+					</select>
+				</label>
+			)}
+			{w2 !== null && w2[0] === "warianty" && w2[1].length === 1 && <div class="kanwa3d-opis">jedno ułożenie: obrót {stopnie( w2[1][0]?.[0] ?? 0 )}</div>}
+			{w2 !== null && w2[0] === "zawsze" && <div class="kanwa3d-opis">Węzeł leży w tej płaszczyźnie przy każdym obrocie — obrót ustala suwak.</div>}
+			{w2 !== null && w2[0] === "niemozliwa" && <div class="kanwa3d-opis kanwa3d-uwaga">Przy obecnych ustawieniach niemożliwe — obrót ustala suwak.</div>}
+			{uklad.suwak && (
+				<label class="kanwa3d-pole">
+					<span>Obrót wokół osi {os1}</span>
+					<input type="range" min={-180} max={180} step={1} value={stan.obrot} onInput={( e ) => zmien( { obrot: Number( e.currentTarget.value ) } )} />
+					<output>{stan.obrot}°</output>
+				</label>
+			)}
+		</>
+	);
+}
+
+
+================================================================================
+PLIK: site\client\elementy-3d\bryly-platonskie\BrylyPlatonskie.tsx
+================================================================================
+// @project-metadata
+// Path: site/client/elementy-3d/bryly-platonskie/BrylyPlatonskie.tsx
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { useEffect, useRef, useState } from "preact/hooks";
+import { Group } from "three";
+import type { ElementScenyProps } from "@/site/client/scena-3d/element-sceny.ts";
+import { zwolnij } from "@/site/client/scena-3d/zwolnij.ts";
+import { BRYLY_PLATONSKIE, type KluczBrylyPlatonskiej, opisS } from "@/site/common/geom3d/bryly-platonskie.ts";
+import type { Wieloscian } from "@/site/common/geom3d/wieloscian-wypukly.ts";
+import BlokadyBryly from "@/site/client/elementy-3d/bryly-platonskie/BlokadyBryly.tsx";
+import { KOLORY } from "@/site/client/elementy-3d/bryly-platonskie/dane.ts";
+import { type ObiektBryly, obiektBryly } from "@/site/client/elementy-3d/bryly-platonskie/obiekt.ts";
+import PodzialBryly from "@/site/client/elementy-3d/bryly-platonskie/PodzialBryly.tsx";
+import { STAN_POCZATKOWY_BRYLY, type StanBryly } from "@/site/client/elementy-3d/bryly-platonskie/stan.ts";
+import { geometria, type Kontekst, kontekst, type Uklad, uklad } from "@/site/client/elementy-3d/bryly-platonskie/uklad.ts";
+
+/**
+ * Element sceny „bryły platońskie”: w panelu każdą z pięciu brył można włączyć, zablokować jej węzły na osiach
+ * i płaszczyznach (BlokadyBryly) i podzielić jej ściany (PodzialBryly). Wszystkie mają środek w (0, 0, 0) i promień
+ * sfery opisanej na bryle bazowej równy 1.
+ */
+
+type StanBryl = { readonly [K in KluczBrylyPlatonskiej]: StanBryly };
+
+const STAN_POCZATKOWY: StanBryl = {
+	czworoscian: STAN_POCZATKOWY_BRYLY,
+	szescian: STAN_POCZATKOWY_BRYLY,
+	osmioscian: STAN_POCZATKOWY_BRYLY,
+	dwunastoscian: STAN_POCZATKOWY_BRYLY,
+	dwudziestoscian: STAN_POCZATKOWY_BRYLY,
+};
+const KLUCZE = Object.keys( BRYLY_PLATONSKIE ) as KluczBrylyPlatonskiej[];
+const OPISY_S: { readonly [K in KluczBrylyPlatonskiej]: string } = {
+	czworoscian: opisS( BRYLY_PLATONSKIE.czworoscian.bryla ),
+	szescian: opisS( BRYLY_PLATONSKIE.szescian.bryla ),
+	osmioscian: opisS( BRYLY_PLATONSKIE.osmioscian.bryla ),
+	dwunastoscian: opisS( BRYLY_PLATONSKIE.dwunastoscian.bryla ),
+	dwudziestoscian: opisS( BRYLY_PLATONSKIE.dwudziestoscian.bryla ),
+};
+
+/** Wszystko, co liczymy dla widocznej bryły: dane wspólne blokad, ułożenie i geometrię z jej kluczem. */
+type Obliczenia = readonly [ kontekst: Kontekst, uklad: Uklad, geometria: readonly [ bryla: Wieloscian, klucz: string ] ];
+
+/** Obiekt bryły na scenie i klucz geometrii, z której go zbudowano — inny klucz oznacza przebudowę. */
+type NaScenie = readonly [ obiekt: ObiektBryly, klucz: string ];
+
+export default function BrylyPlatonskie( { scena }: ElementScenyProps ) {
+	const [ stan, setStan ] = useState<StanBryl>( STAN_POCZATKOWY );
+	/** Grupa elementu w scenie (przez cały czas jego życia) i obiekty widocznych brył w niej. */
+	const korzen = useRef<Group | null>( null );
+	const obiekty = useRef( new Map<KluczBrylyPlatonskiej, NaScenie>() );
+
+	const obliczone = new Map<KluczBrylyPlatonskiej, Obliczenia>();
+	for ( const k of KLUCZE ) {
+		if ( !stan[k].widoczna ) continue;
+		const kx = kontekst( k, stan[k] );
+		obliczone.set( k, [ kx, uklad( kx, stan[k] ), geometria( kx, stan[k] ) ] );
+	}
+
+	useEffect( () => {
+		const g = new Group();
+		korzen.current = g;
+		scena.ustaw( g );
+		return () => {
+			scena.ustaw( null ); // kanwa zwalnia grupę razem z bryłami
+			korzen.current = null;
+			obiekty.current.clear();
+		};
+	}, [] );
+
+	// obiekt bryły budujemy przy włączeniu i przy zmianie geometrii (podział, wysokość); poza tym zmieniamy tylko macierz
+	useEffect( () => {
+		const g = korzen.current;
+		if ( g === null ) return;
+		for ( const k of KLUCZE ) {
+			const o = obliczone.get( k );
+			let naScenie = obiekty.current.get( k );
+			if ( naScenie !== undefined && ( o === undefined || naScenie[1] !== o[2][1] ) ) {
+				g.remove( naScenie[0].grupa );
+				zwolnij( naScenie[0].grupa );
+				obiekty.current.delete( k );
+				naScenie = undefined;
+			}
+			if ( o === undefined ) continue;
+			const [ , u, [ bryla, klucz ] ] = o;
+			if ( naScenie === undefined ) {
+				const nowy = obiektBryly( bryla, KOLORY[k] );
+				nowy.grupa.matrixAutoUpdate = false;
+				g.add( nowy.grupa );
+				naScenie = [ nowy, klucz ];
+				obiekty.current.set( k, naScenie );
+			}
+			const [ obiekt ] = naScenie;
+			obiekt.grupa.matrix.copy( u.macierz );
+			obiekt.grupa.matrixWorldNeedsUpdate = true;
+			obiekt.kotwice( ...u.kotwice );
+		}
+		scena.odswiez();
+	}, [ stan ] );
+
+	const zmien = ( k: KluczBrylyPlatonskiej, zmiana: Partial<StanBryly> ) => setStan( ( s ) => ( { ...s, [k]: { ...s[k], ...zmiana } } ) );
+
+	return (
+		<>
+			{KLUCZE.map( ( k ) => {
+				const b = BRYLY_PLATONSKIE[k], s = stan[k], o = obliczone.get( k );
+				return (
+					<div key={k} class="kanwa3d-pozycja">
+						<label class="kanwa3d-przelacznik">
+							<input type="checkbox" checked={s.widoczna} onChange={( e ) => zmien( k, { widoczna: e.currentTarget.checked } )} />
+							<span class="kanwa3d-probka" style={`background: ${KOLORY[k]}`} />
+							<span>
+								{b.nazwa} <span class="kanwa3d-opis">({b.nazwaAng})</span>
+							</span>
+						</label>
+						<div class="kanwa3d-opis">{OPISY_S[k]}</div>
+						{o !== undefined && (
+							<>
+								<BlokadyBryly klucz={k} stan={s} kontekst={o[0]} uklad={o[1]} zmien={( z ) => zmien( k, z )} />
+								<PodzialBryly stan={s} kontekst={o[0]} geometria={o[2][0]} zmien={( z ) => zmien( k, z )} />
+							</>
+						)}
+					</div>
+				);
+			} )}
+		</>
+	);
+}
+
+
+================================================================================
+PLIK: site\client\elementy-3d\bryly-platonskie\dane.ts
+================================================================================
+// @project-metadata
+// Path: site/client/elementy-3d/bryly-platonskie/dane.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import type { KluczBrylyPlatonskiej } from "@/site/common/geom3d/bryly-platonskie.ts";
+import type { Podzial } from "@/site/common/geom3d/podzial-scian.ts";
+import type { RodzajWezla } from "@/site/common/geom3d/wezly.ts";
+
+/** Nazwy rodzajów węzłów w menu blokad. */
+export const NAZWY_RODZAJOW: { readonly [R in RodzajWezla]: string } = {
+	wierzcholek: "wierzchołek",
+	polowa: "połowa krawędzi",
+	srodek: "środek ściany",
+	czubek: "czubek wysokości",
+};
+
+/** Nazwy sposobów podziału ścian w panelu. */
+export const NAZWY_PODZIALOW: { readonly [P in Podzial]: string } = {
+	srodek: "ze środka ściany",
+	polowy: "z połów krawędzi",
+};
+
+/** Największa wysokość czubka — w długościach krawędzi bryły bazowej — i krok suwaka. */
+export const MAKS_WYSOKOSCI = 2;
+export const KROK_WYSOKOSCI = 0.01;
+
+/** Kolory brył — różne od kolorów osi (czerwony, zielony, niebieski). */
+export const KOLORY: { readonly [K in KluczBrylyPlatonskiej]: string } = {
+	czworoscian: "#fa7e19",
+	szescian: "#9b6cf0",
+	osmioscian: "#1fb5a8",
+	dwunastoscian: "#e05bb5",
+	dwudziestoscian: "#e3c13b",
+};
+
+/**
+ * Odcień kul i belek względem koloru bryły — przesunięcie jasności w HSL (−1…1): kule jaśniejsze, belki ciemniejsze,
+ * żeby węzły nie zlewały się z krawędziami.
+ */
+export const JASNOSC_KUL = 0.16;
+export const JASNOSC_BELEK = -0.1;
+
+/** Przesunięcie odcienia w HSL: [barwa, nasycenie, jasność], każde −1…1 (barwa: 1 = pełne koło). */
+export type PrzesuniecieHSL = readonly [ barwa: number, nasycenie: number, jasnosc: number ];
+
+/**
+ * Węzły zakotwiczone — dla diagnostyki mają inny odcień niż pozostałe kule: węzeł 1. blokady jest prawie biały,
+ * węzeł 2. blokady — jasny i przesunięty w barwie.
+ */
+export const ODCIEN_KOTWICY_1: PrzesuniecieHSL = [ 0, -0.2, 0.32 ];
+export const ODCIEN_KOTWICY_2: PrzesuniecieHSL = [ 0.12, 0, 0.2 ];
+
+/** Promień kuli węzła (w jednostkach osi; promień sfery opisanej na bryle bazowej to 1). */
+export const PROMIEN_KULI = 0.045;
+/** Promień belki krawędzi. */
+export const PROMIEN_BELKI = 0.015;
+/** Krycie ścian: bardzo przezroczyste, tylko delikatnie widoczne. */
+export const KRYCIE_SCIAN = 0.08;
+
+
+================================================================================
+PLIK: site\client\elementy-3d\bryly-platonskie\obiekt.ts
+================================================================================
+// @project-metadata
+// Path: site/client/elementy-3d/bryly-platonskie/obiekt.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { BufferGeometry, Color, CylinderGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, SphereGeometry, Vector3 } from "three";
+import type { Wieloscian } from "@/site/common/geom3d/wieloscian-wypukly.ts";
+import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+import {
+	JASNOSC_BELEK,
+	JASNOSC_KUL,
+	KRYCIE_SCIAN,
+	ODCIEN_KOTWICY_1,
+	ODCIEN_KOTWICY_2,
+	PROMIEN_BELKI,
+	PROMIEN_KULI,
+	type PrzesuniecieHSL,
+} from "@/site/client/elementy-3d/bryly-platonskie/dane.ts";
+
+/**
+ * Obiekt three.js bryły (także po podziale ścian): węzły to kule, krawędzie — belki (walce), ściany — bardzo
+ * przezroczyste płaty. Kule mają odcień jaśniejszy, a belki ciemniejszy niż kolor bryły (dane.ts); węzły
+ * zakotwiczone — jeszcze inny. Kule dzielą jedną geometrię, ale każda ma własny materiał, żeby `kotwice` mogło zmienić
+ * kolor pojedynczego węzła. Belki dzielą geometrię i materiał. Ściany nie zapisują głębi, więc nie zasłaniają belek.
+ */
+export interface ObiektBryly {
+	readonly grupa: Group;
+	/**
+	 * Oznacza kolorem punkty zakotwiczone (w układzie bryły): pierwszy i (gdy jest) drugi. Jeśli w punkcie stoi kula
+	 * węzła, zmienia jej kolor; jeśli nie (np. środek ściany bez podziału) — pokazuje tam osobny znacznik.
+	 * Pozostałe kule wracają do zwykłego odcienia.
+	 */
+	readonly kotwice: ( pierwszy: Wektor3, drugi: Wektor3 | null ) => void;
+}
+
+/** Odległość, poniżej której punkt zakotwiczony uznajemy za położony w węźle. */
+const W_WEZLE = 1e-6;
+
+export function obiektBryly( bryla: Wieloscian, kolor: string ): ObiektBryly {
+	const punkt = ( i: number ): Wektor3 => {
+		const p = bryla.wierzcholki[i];
+		if ( p === undefined ) throw new Error( `obiektBryly: brak wierzchołka ${i}` );
+		return p;
+	};
+	const grupa = new Group();
+	const odcien = ( [ barwa, nasycenie, jasnosc ]: PrzesuniecieHSL ): Color => new Color( kolor ).offsetHSL( barwa, nasycenie, jasnosc );
+	const material = ( c: Color ) => new MeshStandardMaterial( { color: c, roughness: 0.45, metalness: 0.1 } );
+	const kolorKul = odcien( [ 0, 0, JASNOSC_KUL ] ), kolorKotwicy1 = odcien( ODCIEN_KOTWICY_1 ), kolorKotwicy2 = odcien( ODCIEN_KOTWICY_2 );
+	const materialBelek = material( odcien( [ 0, 0, JASNOSC_BELEK ] ) );
+
+	const kula = new SphereGeometry( PROMIEN_KULI, 20, 14 );
+	const kule = bryla.wierzcholki.map( ( p ) => {
+		const m = new Mesh( kula, material( kolorKul ) );
+		m.position.set( ...p );
+		grupa.add( m );
+		return m;
+	} );
+
+	// walec three.js stoi wzdłuż osi Y i ma wysokość 1: skala Y = długość krawędzi, obrót z Y na kierunek krawędzi
+	const walec = new CylinderGeometry( PROMIEN_BELKI, PROMIEN_BELKI, 1, 12, 1, true );
+	const osWalca = new Vector3( 0, 1, 0 );
+	for ( const [ a, b ] of bryla.krawedzie ) {
+		const pa = new Vector3( ...punkt( a ) ), pb = new Vector3( ...punkt( b ) );
+		const wzdluz = pb.clone().sub( pa );
+		const m = new Mesh( walec, materialBelek );
+		m.position.copy( pa ).add( pb ).multiplyScalar( 0.5 );
+		m.scale.set( 1, wzdluz.length(), 1 );
+		m.quaternion.setFromUnitVectors( osWalca, wzdluz.normalize() );
+		grupa.add( m );
+	}
+
+	// ściany: każdy wielokąt jako wachlarz trójkątów z pierwszego wierzchołka
+	const pozycje: number[] = [];
+	for ( const s of bryla.sciany ) {
+		for ( let i = 1; i + 1 < s.length; i++ ) for ( const j of [ s[0], s[i], s[i + 1] ] ) pozycje.push( ...punkt( j ?? 0 ) );
+	}
+	const geometria = new BufferGeometry();
+	geometria.setAttribute( "position", new Float32BufferAttribute( pozycje, 3 ) );
+	grupa.add(
+		new Mesh( geometria, new MeshBasicMaterial( { color: kolor, transparent: true, opacity: KRYCIE_SCIAN, side: DoubleSide, depthWrite: false } ) ),
+	);
+	// znaczniki punktów zakotwiczonych, które nie są węzłami rysunku
+	const znaczniki = [ kolorKotwicy1, kolorKotwicy2 ].map( ( c ) => {
+		const m = new Mesh( kula, material( c ) );
+		m.visible = false;
+		grupa.add( m );
+		return m;
+	} );
+	return {
+		grupa,
+		kotwice( pierwszy, drugi ) {
+			for ( const m of kule ) m.material.color.copy( kolorKul );
+			[ pierwszy, drugi ].forEach( ( p, k ) => {
+				const znacznik = znaczniki[k];
+				if ( znacznik === undefined ) return;
+				znacznik.visible = false;
+				if ( p === null ) return;
+				const w = new Vector3( ...p );
+				const kulaWezla = kule.find( ( m ) => m.position.distanceTo( w ) < W_WEZLE );
+				if ( kulaWezla !== undefined ) kulaWezla.material.color.copy( k === 0 ? kolorKotwicy1 : kolorKotwicy2 );
+				else {
+					znacznik.position.copy( w );
+					znacznik.visible = true;
+				}
+			} );
+		},
+	};
+}
+
+
+================================================================================
+PLIK: site\client\elementy-3d\bryly-platonskie\PodzialBryly.tsx
+================================================================================
+// @project-metadata
+// Path: site/client/elementy-3d/bryly-platonskie/PodzialBryly.tsx
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { opisS } from "@/site/common/geom3d/bryly-platonskie.ts";
+import { czyPodzial, PODZIALY } from "@/site/common/geom3d/podzial-scian.ts";
+import type { Wieloscian } from "@/site/common/geom3d/wieloscian-wypukly.ts";
+import { dlugosc } from "@/site/common/geom3d/wektor3.ts";
+import { wezly } from "@/site/common/geom3d/wezly.ts";
+import { KROK_WYSOKOSCI, MAKS_WYSOKOSCI, NAZWY_PODZIALOW } from "@/site/client/elementy-3d/bryly-platonskie/dane.ts";
+import type { StanBryly } from "@/site/client/elementy-3d/bryly-platonskie/stan.ts";
+import type { Kontekst } from "@/site/client/elementy-3d/bryly-platonskie/uklad.ts";
+
+/**
+ * Panel podziału ścian jednej bryły: sposób podziału, przełącznik wypukła / wklęsła i suwak wysokości czubków.
+ * Wypukła i wklęsła mają osobne wartości — przełącznik zmienia, którą z nich pokazuje i ustawia suwak.
+ * Wysokość jest w długościach krawędzi bryły bazowej (a), od 0 do MAKS_WYSOKOSCI.
+ */
+interface Props {
+	readonly stan: StanBryly;
+	readonly kontekst: Kontekst;
+	/** Geometria po podziale — do opisu S. */
+	readonly geometria: Wieloscian;
+	readonly zmien: ( zmiana: Partial<StanBryly> ) => void;
+}
+
+export default function PodzialBryly( { stan, kontekst, geometria, zmien }: Props ) {
+	const a = kontekst.krawedz;
+	const wysokosc = stan.wklesla ? stan.wysokosci[1] : stan.wysokosci[0];
+	/** Odległość środka ściany od środka bryły (promień kuli wpisanej), w długościach krawędzi. */
+	const doSrodka = dlugosc( wezly( kontekst.bryla, "srodek", null )[0] ?? [ 0, 0, 0 ] ) / a;
+	return (
+		<>
+			<label class="kanwa3d-pole">
+				<span>Podział ścian</span>
+				<select
+					value={stan.podzial ?? ""}
+					onChange={( e ) => {
+						const v = e.currentTarget.value;
+						if ( v === "" || czyPodzial( v ) ) zmien( { podzial: v === "" ? null : v } );
+					}}
+				>
+					<option value="">bez podziału</option>
+					{PODZIALY.map( ( p ) => <option key={p} value={p}>{NAZWY_PODZIALOW[p]}</option> )}
+				</select>
+			</label>
+			{stan.podzial !== null && (
+				<>
+					<div class="kanwa3d-wybor" role="group" aria-label="Kierunek wysokości">
+						<button type="button" class="kanwa3d-przycisk" aria-pressed={!stan.wklesla} onClick={() => zmien( { wklesla: false } )}>wypukła</button>
+						<button type="button" class="kanwa3d-przycisk" aria-pressed={stan.wklesla} onClick={() => zmien( { wklesla: true } )}>wklęsła</button>
+					</div>
+					<label class="kanwa3d-pole">
+						<span>Wysokość {stan.wklesla ? "wklęsła" : "wypukła"}</span>
+						<input
+							type="range"
+							min={0}
+							max={MAKS_WYSOKOSCI}
+							step={KROK_WYSOKOSCI}
+							value={wysokosc}
+							onInput={( e ) => {
+								const v = Number( e.currentTarget.value );
+								zmien( { wysokosci: stan.wklesla ? [ stan.wysokosci[0], v ] : [ v, stan.wysokosci[1] ] } );
+							}}
+						/>
+						<output>{wysokosc.toFixed( 2 )}·a</output>
+					</label>
+					<div class="kanwa3d-opis">
+						a = {a.toFixed( 3 )} — krawędź bryły bazowej
+						{stan.wklesla && `; czubki mijają środek bryły przy ${doSrodka.toFixed( 3 )}·a`}
+					</div>
+					<div class="kanwa3d-opis">po podziale — {opisS( geometria )}</div>
+				</>
+			)}
+		</>
+	);
+}
+
+
+================================================================================
+PLIK: site\client\elementy-3d\bryly-platonskie\stan.ts
+================================================================================
+// @project-metadata
+// Path: site/client/elementy-3d/bryly-platonskie/stan.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import type { Blokada, NazwaOsi } from "@/site/common/geom3d/osie.ts";
+import type { Podzial } from "@/site/common/geom3d/podzial-scian.ts";
+import type { RodzajWezla } from "@/site/common/geom3d/wezly.ts";
+
+/** Ustawienia jednej bryły w panelu. */
+export interface StanBryly {
+	readonly widoczna: boolean;
+	/** 1. blokada: węzeł jakiego rodzaju trafia na koniec „+” której osi. Ta oś staje się osią obrotu bryły. */
+	readonly pierwszy: readonly [ rodzaj: RodzajWezla, os: NazwaOsi ];
+	/** 2. blokada: rodzaj węzła i oś albo płaszczyzna, na której ma leżeć; null — obrót ustala suwak. */
+	readonly drugi: readonly [ rodzaj: RodzajWezla, blokada: Blokada | null ];
+	/** Numer ułożenia, gdy 2. blokadę spełnia kilka różnych ułożeń. */
+	readonly wariant: number;
+	/** Obrót wokół osi 1. blokady w stopniach — używany, gdy 2. blokada nie ustala obrotu. */
+	readonly obrot: number;
+	/** Podział ścian albo null (bez podziału). */
+	readonly podzial: Podzial | null;
+	/** Wysokość wklęsła (czubki do środka bryły) zamiast wypukłej. */
+	readonly wklesla: boolean;
+	/** Wysokości w długościach krawędzi bryły bazowej, osobno dla wypukłej i wklęsłej. */
+	readonly wysokosci: readonly [ wypukla: number, wklesla: number ];
+}
+
+export const STAN_POCZATKOWY_BRYLY: StanBryly = {
+	widoczna: false,
+	pierwszy: [ "wierzcholek", "z" ],
+	drugi: [ "wierzcholek", null ],
+	wariant: 0,
+	obrot: 0,
+	podzial: null,
+	wklesla: false,
+	wysokosci: [ 0, 0 ],
+};
+
+
+================================================================================
+PLIK: site\client\elementy-3d\bryly-platonskie\uklad.ts
+================================================================================
+// @project-metadata
+// Path: site/client/elementy-3d/bryly-platonskie/uklad.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import type { Matrix4 } from "three";
+import { BRYLY_PLATONSKIE, type KluczBrylyPlatonskiej } from "@/site/common/geom3d/bryly-platonskie.ts";
+import { type Blokada, type NazwaOsi, OSIE } from "@/site/common/geom3d/osie.ts";
+import { podzielSciany } from "@/site/common/geom3d/podzial-scian.ts";
+import type { Wieloscian } from "@/site/common/geom3d/wieloscian-wypukly.ts";
+import { dlugosc, iloczynWektorowy, roznica, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+import { type RodzajWezla, wezly } from "@/site/common/geom3d/wezly.ts";
+import { type WynikBlokady, wynikBlokady } from "@/site/client/elementy-3d/bryly-platonskie/blokada.ts";
+import type { StanBryly } from "@/site/client/elementy-3d/bryly-platonskie/stan.ts";
+import { przeksztalc, ulozenie } from "@/site/client/elementy-3d/bryly-platonskie/ulozenie.ts";
+
+/**
+ * Z ustawień bryły (stan.ts) liczy wszystko, czego potrzebują scena i panel: geometrię po podziale, ułożenie,
+ * węzły zakotwiczone i dostępność blokad. Bryły platońskie są wierzchołkowo-, krawędziowo- i ścianowo-przechodnie,
+ * więc w 1. blokadzie wystarczy wziąć pierwszy węzeł danego rodzaju — każdy inny daje to samo po obrocie.
+ */
+
+/** Tolerancja dla współrzędnych rzędu 1. */
+const EPS = 1e-7;
+
+/** Dane wspólne dla obu blokad, liczone raz dla bryły i jej ustawień. */
+export interface Kontekst {
+	/** Bryła bazowa (przed podziałem ścian). */
+	readonly bryla: Wieloscian;
+	/** Długość krawędzi bryły bazowej. */
+	readonly krawedz: number;
+	/** Wysokość czubków nad środkami ścian (ujemna — wklęsła) albo null, gdy ściany nie są dzielone. */
+	readonly h: number | null;
+	readonly os1: NazwaOsi;
+	/** Węzeł 1. blokady w układzie bryły. */
+	readonly p0: Wektor3;
+	/** Czy wybrany rodzaj węzła 1. blokady dało się użyć; jeśli nie — `p0` to wierzchołek nr 0. */
+	readonly pierwszyMozliwy: boolean;
+	/** Punkt ustalający kąt 0 obrotu wokół osi (ulozenie.ts). */
+	readonly odniesienie: Wektor3;
+	/** Wierzchołki bryły bazowej po ułożeniu z kątem 0. */
+	readonly bazoweZero: readonly Wektor3[];
+	/** Macierz ułożenia z kątem 0. */
+	readonly zero: Matrix4;
+}
+
+const krawedzBryly = ( b: Wieloscian ): number => {
+	const [ a, c ] = b.krawedzie[0] ?? [ 0, 0 ];
+	return dlugosc( roznica( b.wierzcholki[a] ?? [ 0, 0, 0 ], b.wierzcholki[c] ?? [ 0, 0, 0 ] ) );
+};
+
+/** Wysokość czubków w jednostkach osi albo null, gdy ściany nie są dzielone. */
+export function wysokosc( s: StanBryly, krawedz: number ): number | null {
+	if ( s.podzial === null ) return null;
+	return s.wklesla ? -s.wysokosci[1] * krawedz : s.wysokosci[0] * krawedz;
+}
+
+/** Czy punkty leżą na jednej prostej przez środek (albo któryś jest w środku). */
+const naJednejProstej = ( p: Wektor3, q: Wektor3 ): boolean => dlugosc( iloczynWektorowy( p, q ) ) < EPS * Math.max( 1, dlugosc( p ) * dlugosc( q ) );
+
+/** Pierwszy węzeł danego rodzaju albo null, gdy nie ma żadnego albo leży w środku bryły (nie wyznacza kierunku). */
+function wezelPierwszy( bryla: Wieloscian, rodzaj: RodzajWezla, h: number | null ): Wektor3 | null {
+	const p = wezly( bryla, rodzaj, h )[0];
+	return p === undefined || dlugosc( p ) < EPS ? null : p;
+}
+
+/** Czy węzeł tego rodzaju może być węzłem 1. blokady przy obecnych ustawieniach bryły. */
+export function pierwszyMozliwy( k: KluczBrylyPlatonskiej, s: StanBryly, rodzaj: RodzajWezla ): boolean {
+	const bryla = BRYLY_PLATONSKIE[k].bryla;
+	return wezelPierwszy( bryla, rodzaj, wysokosc( s, krawedzBryly( bryla ) ) ) !== null;
+}
+
+export function kontekst( k: KluczBrylyPlatonskiej, s: StanBryly ): Kontekst {
+	const bryla = BRYLY_PLATONSKIE[k].bryla;
+	const krawedz = krawedzBryly( bryla );
+	const h = wysokosc( s, krawedz );
+	const [ rodzaj1, os1 ] = s.pierwszy;
+	const wybrany = wezelPierwszy( bryla, rodzaj1, h );
+	const p0 = wybrany ?? bryla.wierzcholki[0] ?? [ 0, 0, 1 ];
+	const odniesienie = bryla.wierzcholki.find( ( v ) => !naJednejProstej( v, p0 ) ) ?? [ 1, 0, 0 ];
+	const zero = ulozenie( p0, odniesienie, OSIE[os1], 0 );
+	return {
+		bryla,
+		krawedz,
+		h,
+		os1,
+		p0,
+		pierwszyMozliwy: wybrany !== null,
+		odniesienie,
+		bazoweZero: bryla.wierzcholki.map( ( p ) => przeksztalc( zero, p ) ),
+		zero,
+	};
+}
+
+/** Kandydaci do 2. blokady w układzie bryły: węzły danego rodzaju, które nie leżą na prostej osi 1. blokady. */
+export function kandydaci( kx: Kontekst, rodzaj: RodzajWezla ): Wektor3[] {
+	return wezly( kx.bryla, rodzaj, kx.h ).filter( ( p ) => !naJednejProstej( p, kx.p0 ) );
+}
+
+/** Wynik 2. blokady dla węzłów danego rodzaju na osi albo płaszczyźnie `blokada`. */
+export function blokada2( kx: Kontekst, rodzaj: RodzajWezla, blokada: Blokada ): WynikBlokady {
+	return wynikBlokady( kx.bazoweZero, kandydaci( kx, rodzaj ).map( ( p ) => przeksztalc( kx.zero, p ) ), kx.os1, blokada );
+}
+
+/** Geometria do narysowania: bryła bazowa albo po podziale ścian, i klucz, który zmienia się razem z nią. */
+export function geometria( kx: Kontekst, s: StanBryly ): readonly [ bryla: Wieloscian, klucz: string ] {
+	if ( s.podzial === null || kx.h === null ) return [ kx.bryla, "bazowa" ];
+	return [ podzielSciany( kx.bryla, s.podzial, kx.h ), `${s.podzial}:${kx.h}` ];
+}
+
+/** Ułożenie bryły na scenie. */
+export interface Uklad {
+	readonly macierz: Matrix4;
+	/** Węzły zakotwiczone w układzie bryły: 1. blokady i (gdy jest) 2. blokady. */
+	readonly kotwice: readonly [ pierwsza: Wektor3, druga: Wektor3 | null ];
+	/** Wynik 2. blokady albo null, gdy jej nie wybrano. */
+	readonly wynik2: WynikBlokady | null;
+	/** Numer użytego ułożenia z listy wariantów (już w zakresie listy). */
+	readonly wariant: number;
+	/** Czy obrót ustala suwak (2. blokada nie ustala go albo jej nie ma). */
+	readonly suwak: boolean;
+}
+
+export function uklad( kx: Kontekst, s: StanBryly ): Uklad {
+	const [ rodzaj2, blokada ] = s.drugi;
+	const wynik2 = blokada === null ? null : blokada2( kx, rodzaj2, blokada );
+	const kand = kandydaci( kx, rodzaj2 );
+	let kat = s.obrot, druga: Wektor3 | null = null, wariant = 0, suwak = true;
+	if ( wynik2 !== null && wynik2[0] === "warianty" ) {
+		wariant = s.wariant % wynik2[1].length;
+		const [ katWariantu, i ] = wynik2[1][wariant] ?? [ 0, -1 ];
+		kat = katWariantu;
+		druga = kand[i] ?? null;
+		suwak = false;
+	} else if ( wynik2 !== null && wynik2[0] === "zawsze" ) druga = kand[wynik2[1]] ?? null;
+	return { macierz: ulozenie( kx.p0, kx.odniesienie, OSIE[kx.os1], kat ), kotwice: [ kx.p0, druga ], wynik2, wariant, suwak };
+}
+
+
+================================================================================
+PLIK: site\client\elementy-3d\bryly-platonskie\ulozenie.ts
+================================================================================
+// @project-metadata
+// Path: site/client/elementy-3d/bryly-platonskie/ulozenie.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { MathUtils, Matrix4, Quaternion, Vector3 } from "three";
+import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+
+/**
+ * Ułożenie bryły o środku w (0, 0, 0): punkt `p0` bryły trafia na koniec „+” osi o kierunku `kierunek` (najkrótszą
+ * drogą), a potem bryła jest obrócona wokół tej osi o `katStopnie`.
+ *
+ * Kąt 0 jest ustalony tak: punkt `odniesienie` (dowolny punkt bryły, który nie leży na prostej przez środek i `p0`)
+ * leży w półpłaszczyźnie wyznaczonej przez oś obrotu i oś z — po stronie +z. Gdy oś obrotu to sama oś z, zamiast osi z
+ * bierzemy oś x. Dzięki temu ten sam kąt daje zawsze to samo ułożenie, niezależnie od wewnętrznej numeracji.
+ */
+export function ulozenie( p0: Wektor3, odniesienie: Wektor3, kierunek: Wektor3, katStopnie: number ): Matrix4 {
+	const os = new Vector3( ...kierunek ).normalize();
+	const doOsi = new Quaternion().setFromUnitVectors( new Vector3( ...p0 ).normalize(), os );
+	// rzuty na płaszczyznę prostopadłą do osi
+	const naPlaszczyzne = ( v: Vector3 ) => v.addScaledVector( os, -v.dot( os ) ).normalize();
+	const a = naPlaszczyzne( new Vector3( ...odniesienie ).applyQuaternion( doOsi ) );
+	const b = naPlaszczyzne( Math.abs( os.z ) < 0.999 ? new Vector3( 0, 0, 1 ) : new Vector3( 1, 0, 0 ) );
+	const kat = Math.atan2( new Vector3().crossVectors( a, b ).dot( os ), a.dot( b ) );
+	const obrot = new Quaternion().setFromAxisAngle( os, kat + MathUtils.degToRad( katStopnie ) ).multiply( doOsi );
+	return new Matrix4().makeRotationFromQuaternion( obrot );
+}
+
+/** Punkt przekształcony macierzą ułożenia. */
+export function przeksztalc( m: Matrix4, p: Wektor3 ): Wektor3 {
+	const v = new Vector3( ...p ).applyMatrix4( m );
+	return [ v.x, v.y, v.z ];
+}
+
+
+================================================================================
+PLIK: site\client\scena-3d\nawigacja.ts
+================================================================================
+// @project-metadata
+// Path: site/client/scena-3d/nawigacja.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { type NazwaOsi, OSIE } from "@/site/common/geom3d/osie.ts";
+
+/**
+ * Nawigacja sceny: trzy kąty widoku, powiększenie i rodzaj rzutu. Ustawia się je tylko suwakami pod sceną
+ * i przyciskami szybkich widoków — kursor na scenie niczego nie zmienia.
+ */
+export interface Nawigacja3D {
+	/** OBRÓT — azymut kamery w stopniach: kąt od osi +x w stronę osi +y. */
+	readonly obrot: number;
+	/** ODCHYLENIE — wysokość kamery nad płaszczyzną XY w stopniach: 0 = z boku, 90 = z góry, −90 = z dołu. */
+	readonly odchylenie: number;
+	/** ROTACJA — obrót obrazu wokół osi patrzenia w stopniach, dodatni przeciwnie do ruchu wskazówek zegara. */
+	readonly rotacja: number;
+	/** ZOOM — powiększenie jako wykładnik potęgi dwójki: 0 = ×1, 1 = ×2, −1 = ×0,5. */
+	readonly zoom: number;
+	/**
+	 * RZUT — zniekształcenie perspektywy, jak w Desmos 3D: 0 = rzut równoległy, 1 = perspektywa domyślna,
+	 * 6,25 = najsilniejsza (kamera 8 jednostek od środka).
+	 */
+	readonly rzut: number;
+}
+
+/** Zakres suwaka: [min, max, krok]. */
+export type Zakres = readonly [ min: number, max: number, krok: number ];
+
+export const ZAKRESY: { readonly [K in keyof Nawigacja3D]: Zakres } = {
+	obrot: [ -180, 180, 1 ],
+	odchylenie: [ -90, 90, 1 ],
+	rotacja: [ -180, 180, 1 ],
+	zoom: [ -2, 4, 0.05 ],
+	rzut: [ 0, 6.25, 0.05 ],
+};
+
+/**
+ * Szybki widok „⊥os”: patrzymy wzdłuż osi, więc płaszczyzna ⊥os leży równolegle do ekranu. Z przodu kamera stoi
+ * po stronie końca „+” osi, z tyłu — po przeciwnej. Zwraca [obrót, odchylenie]; rotacja wraca do 0.
+ * Przy patrzeniu pionowo (oś z) azymut nie wynika z kierunku — bierzemy −90°, żeby oś x szła w prawo, a y do góry.
+ */
+export function widokNaOs( os: NazwaOsi, zTylu: boolean ): readonly [ obrot: number, odchylenie: number ] {
+	const [ x, y, z ] = OSIE[os];
+	const odchylenie = Math.asin( z / Math.hypot( x, y, z ) ) * 180 / Math.PI;
+	const obrot = x === 0 && y === 0 ? -90 : Math.atan2( y, x ) * 180 / Math.PI;
+	return zTylu ? odwroc( obrot, odchylenie ) : [ obrot, odchylenie ];
+}
+
+/** Ten sam kierunek patrzenia z drugiej strony: kamera po przeciwnej stronie środka. */
+export function odwroc( obrot: number, odchylenie: number ): readonly [ obrot: number, odchylenie: number ] {
+	const o = obrot + 180;
+	return [ o > 180 ? o - 360 : o, -odchylenie ];
+}
+
+/** Widok na start: ⊥u z przodu — rzut izometryczny z tej samej strony co domyślny widok Desmos 3D. */
+const START = widokNaOs( "u", false );
+
+export const NAWIGACJA_DOMYSLNA: Nawigacja3D = { obrot: START[0], odchylenie: START[1], rotacja: 0, zoom: 0, rzut: 1 };
+
+
+================================================================================
+PLIK: site\client\scena-3d\obiekty-dziedziny.ts
+================================================================================
+// @project-metadata
+// Path: site/client/scena-3d/obiekty-dziedziny.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { BufferGeometry, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments } from "three";
+import { type Dziedzina, krokSiatki, type Przedzial } from "@/site/client/scena-3d/dziedzina.ts";
+import type { Ustawienia3D } from "@/site/client/scena-3d/ustawienia.ts";
+import { type NazwaOsi, OSIE } from "@/site/common/geom3d/osie.ts";
+import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+
+/**
+ * Obiekty dziedziny (nazwa jak w Desmos 3D: „domain objects”) — pudło, osie, delikatne przekątne i siatka płaszczyzny
+ * z = 0. Współrzędne są w jednostkach danych; skalę do pudła sceny nadaje grupa nadrzędna (scena.ts).
+ */
+
+/** Kolory osi x, y, z — czerwony, zielony i niebieski z palety Desmos. */
+export const KOLORY_OSI = [ "#c74440", "#388c46", "#2d70b3" ] as const satisfies readonly [ x: string, y: string, z: string ];
+const KOLOR_PUDLA = "#8a8b98";
+const KOLOR_SIATKI = "#3a3c4a";
+/** Kolor przekątnych u, v, w — delikatny szary. */
+const KOLOR_PRZEKATNYCH = "#9a9cab";
+/** Kolor osi i, j, m, n, p, q — szary ciemniejszy niż u, v, w, żeby odróżnić kierunki ścian od przekątnych pudła. */
+const KOLOR_SCIAN = "#7d8597";
+/** Kolor przekątnej t — fiolet, odróżnialny od kolorów osi x, y, z. */
+const KOLOR_T = "#a24bff";
+
+/** Przekątna: [nazwa, kierunek w jednostkach danych, kolor, krycie linii]. */
+export type Przekatna = readonly [ nazwa: NazwaOsi, kierunek: Wektor3, kolor: string, krycie: number ];
+
+/** Wygląd delikatnych osi (wszystkie z puli osie.ts poza x, y, z): [kolor, krycie]. Przekątna t jest wyraźniejsza. */
+const WYGLAD_PRZEKATNYCH: { readonly [N in Exclude<NazwaOsi, "x" | "y" | "z">]: readonly [ kolor: string, krycie: number ] } = {
+	t: [ KOLOR_T, 0.8 ],
+	u: [ KOLOR_PRZEKATNYCH, 0.35 ],
+	v: [ KOLOR_PRZEKATNYCH, 0.35 ],
+	w: [ KOLOR_PRZEKATNYCH, 0.35 ],
+	i: [ KOLOR_SCIAN, 0.3 ],
+	j: [ KOLOR_SCIAN, 0.3 ],
+	m: [ KOLOR_SCIAN, 0.3 ],
+	n: [ KOLOR_SCIAN, 0.3 ],
+	p: [ KOLOR_SCIAN, 0.3 ],
+	q: [ KOLOR_SCIAN, 0.3 ],
+};
+
+/**
+ * Delikatne osie przez początek układu (pula w osie.ts): przekątne pudła t, u, v, w i — parami, w płaszczyznach
+ * układu — kierunki przekątnych ścian: i, j w XY, m, n w XZ, p, q w YZ. Każda prosta biegnie w obie strony;
+ * nazwa stoi przy końcu „+” (v = [1, 1, −1] to ta sama prosta co [−1, −1, 1]).
+ */
+export const PRZEKATNE: readonly Przekatna[] = ( Object.keys( WYGLAD_PRZEKATNYCH ) as (keyof typeof WYGLAD_PRZEKATNYCH)[] ).map( ( n ) => [
+	n,
+	OSIE[n],
+	...WYGLAD_PRZEKATNYCH[n],
+] );
+
+/** Odcinki jako płaska lista współrzędnych: x1, y1, z1, x2, y2, z2, … */
+type Odcinki = number[];
+
+const zawiera = ( [ a, b ]: Przedzial, v: number ): boolean => a <= v && v <= b;
+
+function linie( odcinki: Odcinki, kolor: string, krycie = 1 ): LineSegments {
+	const geometria = new BufferGeometry();
+	geometria.setAttribute( "position", new Float32BufferAttribute( odcinki, 3 ) );
+	return new LineSegments( geometria, new LineBasicMaterial( { color: kolor, transparent: krycie < 1, opacity: krycie } ) );
+}
+
+/** 12 krawędzi pudła. */
+function pudlo( [ [ x0, x1 ], [ y0, y1 ], [ z0, z1 ] ]: Dziedzina ): Odcinki {
+	const wynik: Odcinki = [];
+	for ( const y of [ y0, y1 ] ) for ( const z of [ z0, z1 ] ) wynik.push( x0, y, z, x1, y, z );
+	for ( const x of [ x0, x1 ] ) for ( const z of [ z0, z1 ] ) wynik.push( x, y0, z, x, y1, z );
+	for ( const x of [ x0, x1 ] ) for ( const y of [ y0, y1 ] ) wynik.push( x, y, z0, x, y, z1 );
+	return wynik;
+}
+
+/** Wielokrotności kroku leżące w przedziale. */
+function podzialka( p: Przedzial ): number[] {
+	const krok = krokSiatki( p );
+	const wynik: number[] = [];
+	for ( let i = Math.ceil( p[0] / krok ); i * krok <= p[1]; i++ ) wynik.push( i * krok );
+	return wynik;
+}
+
+/** Siatka na płaszczyźnie z = 0 (bez linii osi — te rysuje `osie`). */
+function siatka( [ x, y ]: Dziedzina ): Odcinki {
+	const wynik: Odcinki = [];
+	for ( const v of podzialka( x ) ) if ( v !== 0 ) wynik.push( v, y[0], 0, v, y[1], 0 );
+	for ( const v of podzialka( y ) ) if ( v !== 0 ) wynik.push( x[0], v, 0, x[1], v, 0 );
+	return wynik;
+}
+
+/** Odcinek osi `i` (0 = x, 1 = y, 2 = z) albo null, gdy oś nie przechodzi przez pudło. */
+export function odcinekOsi( d: Dziedzina, i: 0 | 1 | 2 ): Odcinki | null {
+	const pozostale = d.filter( ( _, j ) => j !== i );
+	if ( !pozostale.every( ( p ) => zawiera( p, 0 ) ) ) return null;
+	const [ a, b ] = d[i];
+	const p0 = [ 0, 0, 0 ], p1 = [ 0, 0, 0 ];
+	p0[i] = a;
+	p1[i] = b;
+	return [ ...p0, ...p1 ];
+}
+
+/**
+ * Prosta przez początek układu o kierunku `k`, przycięta do pudła; null, gdy pudła nie przecina.
+ * Dla każdej osi i z k[i] ≠ 0 parametr t musi spełniać min ≤ t·k[i] ≤ max — część wspólna tych przedziałów to odcinek.
+ */
+export function przekatna( d: Dziedzina, k: readonly [ number, number, number ] ): Odcinki | null {
+	let od = -Infinity, doT = Infinity;
+	for ( const i of [ 0, 1, 2 ] as const ) {
+		const [ a, b ] = d[i];
+		const s = k[i];
+		if ( s === 0 ) {
+			if ( !zawiera( d[i], 0 ) ) return null;
+			continue;
+		}
+		od = Math.max( od, Math.min( a / s, b / s ) );
+		doT = Math.min( doT, Math.max( a / s, b / s ) );
+	}
+	if ( !( od < doT ) ) return null;
+	return [ od * k[0], od * k[1], od * k[2], doT * k[0], doT * k[1], doT * k[2] ];
+}
+
+/** Grupa obiektów dziedziny według ustawień. Zwalniaj ją przez `zwolnij` (zwolnij.ts). */
+export function obiektyDziedziny( d: Dziedzina, u: Ustawienia3D ): Group {
+	const grupa = new Group();
+	if ( u.pudlo ) grupa.add( linie( pudlo( d ), KOLOR_PUDLA, 0.7 ) );
+	if ( u.plaszczyzna && zawiera( d[2], 0 ) ) grupa.add( linie( siatka( d ), KOLOR_SIATKI ) );
+	if ( u.przekatne ) {
+		for ( const [ , kierunek, kolor, krycie ] of PRZEKATNE ) {
+			const odcinek = przekatna( d, kierunek );
+			if ( odcinek ) grupa.add( linie( odcinek, kolor, krycie ) );
+		}
+	}
+	if ( u.osie ) {
+		for ( const i of [ 0, 1, 2 ] as const ) {
+			const odcinek = odcinekOsi( d, i );
+			if ( odcinek ) grupa.add( linie( odcinek, KOLORY_OSI[i] ) );
+		}
+	}
+	return grupa;
+}
+
+
+================================================================================
+PLIK: site\common\geom3d\obrot-wokol-osi.ts
+================================================================================
+// @project-metadata
+// Path: site/common/geom3d/obrot-wokol-osi.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { dlugosc, iloczynSkalarny, iloczynWektorowy, normuj, razy, roznica, suma, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+
+/**
+ * Obrót wokół osi przez początek układu i warunki na kąt obrotu. Kąty są w radianach, dodatnie zgodnie z regułą
+ * prawej dłoni względem kierunku osi `a` (jak w three.js).
+ */
+
+/** Tolerancja dla współrzędnych rzędu 1. */
+const EPS = 1e-7;
+
+/** Punkt `p` obrócony wokół osi o kierunku `a` o kąt `kat` (wzór Rodriguesa). */
+export function obrocWokolOsi( p: Wektor3, a: Wektor3, kat: number ): Wektor3 {
+	const k = normuj( a );
+	const c = Math.cos( kat ), s = Math.sin( kat );
+	return suma( suma( razy( p, c ), razy( iloczynWektorowy( k, p ), s ) ), razy( k, iloczynSkalarny( k, p ) * ( 1 - c ) ) );
+}
+
+/**
+ * Kąty obrotu wokół osi `a`, po których punkt `p` leży na prostej o kierunku `d` (na jednym albo drugim jej końcu).
+ * Obrót nie zmienia kąta między punktem a osią, więc trafienie jest możliwe tylko wtedy, gdy ten kąt równa się kątowi
+ * między osią a jednym z końców prostej. Punkt leżący na osi niczego nie ustala — dla niego wynik jest pusty.
+ */
+export function katyNaProsta( p: Wektor3, a: Wektor3, d: Wektor3 ): number[] {
+	const k = normuj( a ), r = dlugosc( p );
+	const pp = prostopadla( p, k );
+	if ( dlugosc( pp ) < EPS * Math.max( 1, r ) ) return [];
+	const cosP = iloczynSkalarny( p, k ) / r;
+	const wynik: number[] = [];
+	for ( const koniec of [ normuj( d ), razy( normuj( d ), -1 ) ] ) {
+		if ( Math.abs( iloczynSkalarny( koniec, k ) - cosP ) > EPS ) continue;
+		wynik.push( katMiedzy( pp, prostopadla( razy( koniec, r ), k ), k ) );
+	}
+	return wynik;
+}
+
+/**
+ * Kąty obrotu wokół osi `a`, po których punkt `p` leży w płaszczyźnie przez początek układu o normalnej `n`.
+ * Warunek ma postać A cos ψ + B sin ψ = C, więc rozwiązania są zwykle dwa (albo jedno, albo żadne).
+ * „zawsze” — gdy płaszczyzna jest prostopadła do osi, a punkt leży w niej przy każdym obrocie.
+ */
+export function katyNaPlaszczyzne( p: Wektor3, a: Wektor3, n: Wektor3 ): number[] | "zawsze" {
+	const k = normuj( a ), nn = normuj( n );
+	const pp = prostopadla( p, k );
+	if ( dlugosc( pp ) < EPS * Math.max( 1, dlugosc( p ) ) ) return [];
+	const A = iloczynSkalarny( pp, nn );
+	const B = iloczynSkalarny( iloczynWektorowy( k, pp ), nn );
+	const C = -iloczynSkalarny( p, k ) * iloczynSkalarny( k, nn );
+	const R = Math.hypot( A, B );
+	if ( R < EPS ) return Math.abs( C ) < EPS ? "zawsze" : [];
+	if ( Math.abs( C ) > R + EPS ) return [];
+	const srodek = Math.atan2( B, A );
+	const rozrzut = Math.acos( Math.min( 1, Math.max( -1, C / R ) ) );
+	return rozrzut < EPS ? [ srodek ] : [ srodek - rozrzut, srodek + rozrzut ];
+}
+
+/** Część wektora prostopadła do osi jednostkowej `k`. */
+const prostopadla = ( v: Wektor3, k: Wektor3 ): Wektor3 => roznica( v, razy( k, iloczynSkalarny( v, k ) ) );
+
+/** Kąt obrotu wokół osi `k`, który przenosi kierunek `u` na kierunek `v` (oba prostopadłe do osi). */
+const katMiedzy = ( u: Wektor3, v: Wektor3, k: Wektor3 ): number => Math.atan2( iloczynSkalarny( iloczynWektorowy( u, v ), k ), iloczynSkalarny( u, v ) );
+
+
+================================================================================
+PLIK: site\common\geom3d\osie.ts
+================================================================================
+// @project-metadata
+// Path: site/common/geom3d/osie.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { iloczynSkalarny, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+
+/**
+ * Pula 13 osi przez początek układu i 13 płaszczyzn do nich prostopadłych (⊥x … ⊥q). Oś to cała prosta
+ * (−∞ … 0 … +∞); kierunek podany tu wskazuje jej koniec „+”, przy którym stoi nazwa.
+ * x, y, z — osie układu; t, u, v, w — przekątne sześcianu; i, j, m, n, p, q — przekątne ścian, parami w płaszczyznach
+ * XY (i, j), XZ (m, n) i YZ (p, q).
+ */
+export const OSIE = {
+	x: [ 1, 0, 0 ],
+	y: [ 0, 1, 0 ],
+	z: [ 0, 0, 1 ],
+	t: [ 1, 1, 1 ],
+	u: [ 1, -1, 1 ],
+	v: [ 1, 1, -1 ],
+	w: [ -1, 1, 1 ],
+	i: [ 1, 1, 0 ],
+	j: [ 1, -1, 0 ],
+	m: [ 1, 0, 1 ],
+	n: [ 1, 0, -1 ],
+	p: [ 0, 1, 1 ],
+	q: [ 0, 1, -1 ],
+} as const satisfies Readonly<Record<string, Wektor3>>;
+
+export type NazwaOsi = keyof typeof OSIE;
+
+/** Nazwy osi w kolejności puli. */
+export const NAZWY_OSI = Object.keys( OSIE ) as NazwaOsi[];
+
+/** Czy tekst (np. wartość z listy wyboru) jest nazwą osi. */
+export const czyNazwaOsi = ( t: string ): t is NazwaOsi => NAZWY_OSI.some( ( n ) => n === t );
+
+/** Płaszczyzna prostopadła do osi: „⊥x” = x = 0, „⊥t” = x + y + z = 0 itd. */
+export type NazwaPlaszczyzny = `⊥${NazwaOsi}`;
+
+/** Gdzie blokujemy wierzchołek: na osi albo na płaszczyźnie. */
+export type Blokada = NazwaOsi | NazwaPlaszczyzny;
+
+export const plaszczyzna = ( os: NazwaOsi ): NazwaPlaszczyzny => `⊥${os}`;
+
+/** Wszystkie blokady: najpierw 13 osi, potem 13 płaszczyzn. */
+export const BLOKADY: readonly Blokada[] = [ ...NAZWY_OSI, ...NAZWY_OSI.map( plaszczyzna ) ];
+
+/** Czy tekst (np. wartość z listy wyboru) jest nazwą blokady. */
+export const czyBlokada = ( t: string ): t is Blokada => BLOKADY.some( ( b ) => b === t );
+
+/** Rozbiór blokady: oś albo płaszczyzna i oś, od której pochodzi (dla płaszczyzny — jej normalna). */
+export function rozbierzBlokade( b: Blokada ): readonly [ rodzaj: "os" | "plaszczyzna", os: NazwaOsi ] {
+	for ( const n of NAZWY_OSI ) {
+		if ( b === n ) return [ "os", n ];
+		if ( b === plaszczyzna( n ) ) return [ "plaszczyzna", n ];
+	}
+	throw new Error( `rozbierzBlokade: nieznana blokada ${b}` );
+}
+
+/** Równanie płaszczyzny ⊥os w zapisie jak „x − y + z = 0”. */
+export function rownaniePlaszczyzny( os: NazwaOsi ): string {
+	const [ x, y, z ] = OSIE[os];
+	const skladniki = ( [ [ x, "x" ], [ y, "y" ], [ z, "z" ] ] as const ).filter( ( [ a ] ) => a !== 0 );
+	const tekst = skladniki.map( ( [ a, zmienna ], k ) => k === 0 ? ( a < 0 ? `−${zmienna}` : zmienna ) : `${a < 0 ? "−" : "+"} ${zmienna}` ).join( " " );
+	return `${tekst} = 0`;
+}
+
+/** Osie leżące w płaszczyźnie ⊥os (iloczyn skalarny kierunków równy 0). */
+export function osieWPlaszczyznie( os: NazwaOsi ): NazwaOsi[] {
+	return NAZWY_OSI.filter( ( n ) => n !== os && iloczynSkalarny( OSIE[n], OSIE[os] ) === 0 );
+}
+
+
+================================================================================
+PLIK: site\common\geom3d\podzial-scian.ts
+================================================================================
+// @project-metadata
+// Path: site/common/geom3d/podzial-scian.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { normalnaSciany, srodekSciany } from "@/site/common/geom3d/sciana.ts";
+import type { Krawedz, Wieloscian } from "@/site/common/geom3d/wieloscian-wypukly.ts";
+import { razy, suma, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+
+/**
+ * Sposób podziału ścian:
+ * - `srodek` — ze środka ściany wysokość wzdłuż normalnej; czubek łączy się belkami z wierzchołkami ściany,
+ *   więc n-kąt zamienia się w n trójkątów (piramidę);
+ * - `polowy` — połowy krawędzi łączą się kolejno w wielokąt wewnętrzny, w narożnikach zostają trójkąty, a nad
+ *   środkiem stoi czubek wysokości połączony z połowami (piramida na wielokącie wewnętrznym).
+ */
+export type Podzial = "srodek" | "polowy";
+
+export const PODZIALY = [ "srodek", "polowy" ] as const satisfies readonly Podzial[];
+
+/** Czy tekst (np. wartość z listy wyboru) jest sposobem podziału. */
+export const czyPodzial = ( t: string ): t is Podzial => PODZIALY.some( ( p ) => p === t );
+
+/**
+ * Dzieli każdą ścianę wielościanu. `h` to wysokość czubka nad środkiem ściany: dodatnia na zewnątrz bryły,
+ * ujemna do środka (wklęsłość); 0 — czubek leży w płaszczyźnie ściany.
+ *
+ * Wierzchołki wejściowe zachowują numery 0…V−1, nowe węzły dostają dalsze: najpierw połowy krawędzi (tylko `polowy`,
+ * w kolejności krawędzi), potem czubki (w kolejności ścian). Połowa krawędzi jest wspólna dla obu ścian przy tej
+ * krawędzi. Ściany wejściowe muszą mieć wierzchołki po kolei, przeciwnie do ruchu wskazówek zegara patrząc z zewnątrz
+ * (jak z `wieloscianWypukly`). Połowy i czubki liczymy tak samo jak `wezly`.
+ */
+export function podzielSciany( w: Wieloscian, podzial: Podzial, h: number ): Wieloscian {
+	const wierzcholki: Wektor3[] = [ ...w.wierzcholki ];
+	const krawedzie: Krawedz[] = [];
+	const sciany: number[][] = [];
+	const punkt = ( i: number ): Wektor3 => {
+		const p = wierzcholki[i];
+		if ( p === undefined ) throw new Error( `podzielSciany: brak wierzchołka ${i}` );
+		return p;
+	};
+	const dodaj = ( p: Wektor3 ): number => wierzcholki.push( p ) - 1;
+	/** i-ty element listy, z zawinięciem. */
+	const kolejny = ( s: readonly number[], i: number ): number => s[i % s.length] ?? 0;
+
+	// połowy krawędzi: jeden węzeł na krawędź, krawędź dzieli się na dwie
+	const polowy = new Map<string, number>();
+	if ( podzial === "polowy" ) {
+		for ( const [ a, b ] of w.krawedzie ) {
+			const m = dodaj( razy( suma( punkt( a ), punkt( b ) ), 0.5 ) );
+			polowy.set( kluczKrawedzi( a, b ), m );
+			krawedzie.push( [ a, m ], [ m, b ] );
+		}
+	} else krawedzie.push( ...w.krawedzie );
+	const polowa = ( a: number, b: number ): number => {
+		const m = polowy.get( kluczKrawedzi( a, b ) );
+		if ( m === undefined ) throw new Error( `podzielSciany: ściana ma bok ${a}–${b}, którego nie ma wśród krawędzi` );
+		return m;
+	};
+
+	// czubki: w kolejności ścian, zaraz po połowach
+	const czubki = w.sciany.map( ( s ) => {
+		const pkt = s.map( punkt );
+		return dodaj( suma( srodekSciany( pkt ), razy( normalnaSciany( pkt ), h ) ) );
+	} );
+
+	w.sciany.forEach( ( s, f ) => {
+		const a = czubki[f] ?? 0;
+		if ( podzial === "srodek" ) {
+			s.forEach( ( v, i ) => {
+				krawedzie.push( [ v, a ] );
+				sciany.push( [ a, v, kolejny( s, i + 1 ) ] );
+			} );
+			return;
+		}
+		const m = s.map( ( v, i ) => polowa( v, kolejny( s, i + 1 ) ) );
+		m.forEach( ( mi, i ) => {
+			const mn = kolejny( m, i + 1 );
+			krawedzie.push( [ mi, mn ], [ mi, a ] );
+			sciany.push( [ mi, kolejny( s, i + 1 ), mn ] ); // narożnik przy wierzchołku między dwiema połowami
+			sciany.push( [ a, mi, mn ] ); // ścianka piramidy
+		} );
+	} );
+	return { wierzcholki, krawedzie, sciany };
+}
+
+const kluczKrawedzi = ( a: number, b: number ): string => a < b ? `${a},${b}` : `${b},${a}`;
+
+
+================================================================================
+PLIK: site\common\geom3d\sciana.ts
+================================================================================
+// @project-metadata
+// Path: site/common/geom3d/sciana.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { iloczynWektorowy, normuj, razy, suma, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+
+/** Środek ściany: średnia jej wierzchołków. */
+export function srodekSciany( pkt: readonly Wektor3[] ): Wektor3 {
+	return razy( pkt.reduce<Wektor3>( suma, [ 0, 0, 0 ] ), 1 / pkt.length );
+}
+
+/**
+ * Jednostkowa normalna ściany (metoda Newella). Gdy wierzchołki idą przeciwnie do ruchu wskazówek zegara patrząc
+ * z zewnątrz (jak w `wieloscianWypukly`), normalna wskazuje na zewnątrz bryły.
+ */
+export function normalnaSciany( pkt: readonly Wektor3[] ): Wektor3 {
+	let n: Wektor3 = [ 0, 0, 0 ];
+	pkt.forEach( ( p, i ) => {
+		n = suma( n, iloczynWektorowy( p, pkt[( i + 1 ) % pkt.length] ?? p ) );
+	} );
+	return normuj( n );
+}
+
+
+================================================================================
+PLIK: site\common\geom3d\wektor3.ts
+================================================================================
+// @project-metadata
+// Path: site/common/geom3d/wektor3.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+/** Wektor (albo punkt) w przestrzeni 3D. */
+export type Wektor3 = readonly [ x: number, y: number, z: number ];
+
+export const roznica = ( a: Wektor3, b: Wektor3 ): Wektor3 => [ a[0] - b[0], a[1] - b[1], a[2] - b[2] ];
+
+export const suma = ( a: Wektor3, b: Wektor3 ): Wektor3 => [ a[0] + b[0], a[1] + b[1], a[2] + b[2] ];
+
+/** Wektor razy liczba. */
+export const razy = ( a: Wektor3, k: number ): Wektor3 => [ a[0] * k, a[1] * k, a[2] * k ];
+
+export const iloczynSkalarny = ( a: Wektor3, b: Wektor3 ): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+export const iloczynWektorowy = ( a: Wektor3, b: Wektor3 ): Wektor3 => [ a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0] ];
+
+export const dlugosc = ( a: Wektor3 ): number => Math.hypot( a[0], a[1], a[2] );
+
+/** Wektor o tym samym kierunku i długości 1. */
+export function normuj( a: Wektor3 ): Wektor3 {
+	const d = dlugosc( a );
+	return [ a[0] / d, a[1] / d, a[2] / d ];
+}
+
+
+================================================================================
+PLIK: site\common\geom3d\wezly.ts
+================================================================================
+// @project-metadata
+// Path: site/common/geom3d/wezly.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import { normalnaSciany, srodekSciany } from "@/site/common/geom3d/sciana.ts";
+import type { Wieloscian } from "@/site/common/geom3d/wieloscian-wypukly.ts";
+import { razy, suma, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+
+/**
+ * Rodzaj węzła, z którego puli wybieramy punkt do blokady:
+ * - `wierzcholek` — wierzchołek bryły bazowej;
+ * - `polowa` — połowa krawędzi bryły bazowej;
+ * - `srodek` — środek ściany bryły bazowej;
+ * - `czubek` — czubek wysokości postawionej na środku ściany (wypukłej albo wklęsłej — zależnie od ustawień podziału).
+ */
+export type RodzajWezla = "wierzcholek" | "polowa" | "srodek" | "czubek";
+
+export const RODZAJE_WEZLOW = [ "wierzcholek", "polowa", "srodek", "czubek" ] as const satisfies readonly RodzajWezla[];
+
+/** Czy tekst (np. wartość z listy wyboru) jest rodzajem węzła. */
+export const czyRodzajWezla = ( t: string ): t is RodzajWezla => RODZAJE_WEZLOW.some( ( r ) => r === t );
+
+/**
+ * Pula węzłów danego rodzaju, po kolei: wierzchołki w kolejności bryły, połowy w kolejności krawędzi, środki i czubki
+ * w kolejności ścian. `h` to wysokość czubka nad środkiem ściany (ujemna — do środka bryły); null — nie ma czubków.
+ * Czubki liczymy tak samo jak `podzielSciany`, więc trafiają dokładnie w jej węzły.
+ */
+export function wezly( w: Wieloscian, rodzaj: RodzajWezla, h: number | null ): Wektor3[] {
+	const punkt = ( i: number ): Wektor3 => {
+		const p = w.wierzcholki[i];
+		if ( p === undefined ) throw new Error( `wezly: brak wierzchołka ${i}` );
+		return p;
+	};
+	switch ( rodzaj ) {
+		case "wierzcholek":
+			return [ ...w.wierzcholki ];
+		case "polowa":
+			return w.krawedzie.map( ( [ a, b ] ) => razy( suma( punkt( a ), punkt( b ) ), 0.5 ) );
+		case "srodek":
+			return w.sciany.map( ( s ) => srodekSciany( s.map( punkt ) ) );
+		case "czubek":
+			return h === null ? [] : w.sciany.map( ( s ) => {
+				const pkt = s.map( punkt );
+				return suma( srodekSciany( pkt ), razy( normalnaSciany( pkt ), h ) );
+			} );
+	}
+}
+
+
+

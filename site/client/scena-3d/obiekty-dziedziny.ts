@@ -7,6 +7,8 @@
 import { BufferGeometry, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments } from "three";
 import { type Dziedzina, krokSiatki, type Przedzial } from "@/site/client/scena-3d/dziedzina.ts";
 import type { Ustawienia3D } from "@/site/client/scena-3d/ustawienia.ts";
+import { type NazwaOsi, OSIE } from "@/site/common/geom3d/osie.ts";
+import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
 
 /**
  * Obiekty dziedziny (nazwa jak w Desmos 3D: „domain objects”) — pudło, osie, delikatne przekątne i siatka płaszczyzny
@@ -25,25 +27,32 @@ const KOLOR_SCIAN = "#7d8597";
 const KOLOR_T = "#a24bff";
 
 /** Przekątna: [nazwa, kierunek w jednostkach danych, kolor, krycie linii]. */
-export type Przekatna = readonly [ nazwa: string, kierunek: readonly [ x: number, y: number, z: number ], kolor: string, krycie: number ];
+export type Przekatna = readonly [ nazwa: NazwaOsi, kierunek: Wektor3, kolor: string, krycie: number ];
+
+/** Wygląd delikatnych osi (wszystkie z puli osie.ts poza x, y, z): [kolor, krycie]. Przekątna t jest wyraźniejsza. */
+const WYGLAD_PRZEKATNYCH: { readonly [N in Exclude<NazwaOsi, "x" | "y" | "z">]: readonly [ kolor: string, krycie: number ] } = {
+	t: [ KOLOR_T, 0.8 ],
+	u: [ KOLOR_PRZEKATNYCH, 0.35 ],
+	v: [ KOLOR_PRZEKATNYCH, 0.35 ],
+	w: [ KOLOR_PRZEKATNYCH, 0.35 ],
+	i: [ KOLOR_SCIAN, 0.3 ],
+	j: [ KOLOR_SCIAN, 0.3 ],
+	m: [ KOLOR_SCIAN, 0.3 ],
+	n: [ KOLOR_SCIAN, 0.3 ],
+	p: [ KOLOR_SCIAN, 0.3 ],
+	q: [ KOLOR_SCIAN, 0.3 ],
+};
 
 /**
- * Delikatne osie przez początek układu: wzdłuż przekątnych pudła (t, u, v, w) i — parami, w płaszczyznach układu —
- * w kierunkach przekątnych ścian: i, j w płaszczyźnie XY, m, n w XZ, p, q w YZ. Każda prosta biegnie w obie strony;
- * nazwa stoi przy końcu w podanym kierunku (v = [1, 1, −1] to ta sama prosta co [−1, −1, 1]). Przekątna t jest wyraźniejsza.
+ * Delikatne osie przez początek układu (pula w osie.ts): przekątne pudła t, u, v, w i — parami, w płaszczyznach
+ * układu — kierunki przekątnych ścian: i, j w XY, m, n w XZ, p, q w YZ. Każda prosta biegnie w obie strony;
+ * nazwa stoi przy końcu „+” (v = [1, 1, −1] to ta sama prosta co [−1, −1, 1]).
  */
-export const PRZEKATNE = [
-	[ "t", [ 1, 1, 1 ], KOLOR_T, 0.8 ],
-	[ "u", [ 1, -1, 1 ], KOLOR_PRZEKATNYCH, 0.35 ],
-	[ "v", [ 1, 1, -1 ], KOLOR_PRZEKATNYCH, 0.35 ],
-	[ "w", [ -1, 1, 1 ], KOLOR_PRZEKATNYCH, 0.35 ],
-	[ "i", [ 1, 1, 0 ], KOLOR_SCIAN, 0.3 ],
-	[ "j", [ 1, -1, 0 ], KOLOR_SCIAN, 0.3 ],
-	[ "m", [ 1, 0, 1 ], KOLOR_SCIAN, 0.3 ],
-	[ "n", [ 1, 0, -1 ], KOLOR_SCIAN, 0.3 ],
-	[ "p", [ 0, 1, 1 ], KOLOR_SCIAN, 0.3 ],
-	[ "q", [ 0, 1, -1 ], KOLOR_SCIAN, 0.3 ],
-] as const satisfies readonly Przekatna[];
+export const PRZEKATNE: readonly Przekatna[] = ( Object.keys( WYGLAD_PRZEKATNYCH ) as (keyof typeof WYGLAD_PRZEKATNYCH)[] ).map( ( n ) => [
+	n,
+	OSIE[n],
+	...WYGLAD_PRZEKATNYCH[n],
+] );
 
 /** Odcinki jako płaska lista współrzędnych: x1, y1, z1, x2, y2, z2, … */
 type Odcinki = number[];
