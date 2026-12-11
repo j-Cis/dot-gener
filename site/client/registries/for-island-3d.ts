@@ -6,6 +6,7 @@
 
 import type { ElementSceny } from "@/site/client/scena-3d/element-sceny.ts";
 import BrylyPlatonskie from "@/site/client/elementy-3d/bryly-platonskie/BrylyPlatonskie.tsx";
+import Punkty from "@/site/client/elementy-3d/punkty/Punkty.tsx";
 
 /**
  * Wykaz elementów, które można umieścić na Kanwa3D: klucz → [tytuł sekcji w panelu, element].
@@ -14,6 +15,7 @@ import BrylyPlatonskie from "@/site/client/elementy-3d/bryly-platonskie/BrylyPla
  */
 export const ELEMENTY_3D = {
 	"bryly-platonskie": [ "Bryły platońskie", BrylyPlatonskie ],
+	punkty: [ "Punkty", Punkty ],
 } as const satisfies Readonly<Record<string, readonly [ tytul: string, element: ElementSceny ]>>;
 
 export type KluczElementu3D = keyof typeof ELEMENTY_3D;

@@ -6,6 +6,15 @@
 
 import type { FunctionComponent } from "preact";
 import type { Object3D } from "three";
+import type { Dziedzina } from "@/site/client/scena-3d/dziedzina.ts";
+import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
+
+/**
+ * Napis elementu na scenie: tekst, kolor tekstu, położenie w jednostkach osi, tło (null — sam tekst, kolor — znacznik
+ * z tłem jak w tabeli) i o ile pikseli nad tym położeniem stoi napis. Kanwa rozsuwa napisy elementów razem z napisami
+ * osi, więc w żadnym rzucie nie nachodzą na siebie.
+ */
+export type NapisElementu = readonly [ tekst: string, kolor: string, polozenie: Wektor3, tlo: string | null, nad: number ];
 
 /**
  * Kontrakt między Kanwa3D a elementami, które się na niej umieszcza (bryły, później wykresy…). Kanwa nie wie, czym
@@ -20,10 +29,14 @@ export interface PolaczenieZeScena {
 	readonly ustaw: ( obiekt: Object3D | null ) => void;
 	/** Prosi o nową klatkę po zmianie obiektu w miejscu (macierz, dzieci, widoczność). */
 	readonly odswiez: () => void;
+	/** Ustawia napisy elementu; kolejne wywołanie je zastępuje, a `null` usuwa. */
+	readonly napisy: ( lista: readonly NapisElementu[] | null ) => void;
 }
 
 export interface ElementScenyProps {
 	readonly scena: PolaczenieZeScena;
+	/** Zakres osi kanwy (pudło) — dla elementów, które coś na nim kładą. */
+	readonly dziedzina: Dziedzina;
 }
 
 /** Element sceny: komponent panelu ustawień, który przez `scena` pokazuje swoje obiekty. */

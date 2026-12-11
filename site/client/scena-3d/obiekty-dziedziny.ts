@@ -15,14 +15,28 @@ import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
  * z = 0. Współrzędne są w jednostkach danych; skalę do pudła sceny nadaje grupa nadrzędna (scena.ts).
  */
 
-/** Kolory osi x, y, z — czerwony, zielony i niebieski z palety Desmos. */
-export const KOLORY_OSI = [ "#c74440", "#388c46", "#2d70b3" ] as const satisfies readonly [ x: string, y: string, z: string ];
+/** Kolory osi x, y, z — czerwony, zielony i niebieski (osie.md). */
+export const KOLORY_OSI = [ "#c4433f", "#388c46", "#2d70b3" ] as const satisfies readonly [ x: string, y: string, z: string ];
 const KOLOR_PUDLA = "#8a8b98";
+/** Krycie krawędzi pudła — to samo mają krawędzie ośmiościanu z punktów ścianowych. */
+const KRYCIE_PUDLA = 0.7;
 const KOLOR_SIATKI = "#3a3c4a";
 /** Kolor przekątnych u, v, w — delikatny szary. */
 const KOLOR_PRZEKATNYCH = "#9a9cab";
-/** Kolor osi i, j, m, n, p, q — szary ciemniejszy niż u, v, w, żeby odróżnić kierunki ścian od przekątnych pudła. */
-const KOLOR_SCIAN = "#7d8597";
+/**
+ * Kolory osi przez środki krawędzi (osie.md): odcienie koloru osi układu, przy której leżą — jaśniejszy dla sumy
+ * (i = x + y, m = y + z, p = z + x), ciemniejszy dla różnicy (j = x − z, n = y − x, q = z − y).
+ */
+const KOLORY_KRAWEDZIOWYCH = {
+	i: "#e07b77",
+	j: "#962f2b",
+	m: "#6bb876",
+	n: "#25693a",
+	p: "#6aa1d8",
+	q: "#1d4f85",
+} as const satisfies { readonly [N in "i" | "j" | "m" | "n" | "p" | "q"]: string };
+/** Kolor cienkich kresek przez połowy krawędzi pudła — szary, bo każda łączy końce dwóch różnych osi i … q. */
+const KOLOR_POLOW = "#7d8597";
 /** Kolor przekątnej t — fiolet, odróżnialny od kolorów osi x, y, z. */
 const KOLOR_T = "#a24bff";
 
@@ -35,18 +49,18 @@ const WYGLAD_PRZEKATNYCH: { readonly [N in Exclude<NazwaOsi, "x" | "y" | "z">]: 
 	u: [ KOLOR_PRZEKATNYCH, 0.35 ],
 	v: [ KOLOR_PRZEKATNYCH, 0.35 ],
 	w: [ KOLOR_PRZEKATNYCH, 0.35 ],
-	i: [ KOLOR_SCIAN, 0.3 ],
-	j: [ KOLOR_SCIAN, 0.3 ],
-	m: [ KOLOR_SCIAN, 0.3 ],
-	n: [ KOLOR_SCIAN, 0.3 ],
-	p: [ KOLOR_SCIAN, 0.3 ],
-	q: [ KOLOR_SCIAN, 0.3 ],
+	i: [ KOLORY_KRAWEDZIOWYCH.i, 0.3 ],
+	j: [ KOLORY_KRAWEDZIOWYCH.j, 0.3 ],
+	m: [ KOLORY_KRAWEDZIOWYCH.m, 0.3 ],
+	n: [ KOLORY_KRAWEDZIOWYCH.n, 0.3 ],
+	p: [ KOLORY_KRAWEDZIOWYCH.p, 0.3 ],
+	q: [ KOLORY_KRAWEDZIOWYCH.q, 0.3 ],
 };
 
 /**
  * Delikatne osie przez początek układu (pula w osie.ts): przekątne pudła t, u, v, w i — parami, w płaszczyznach
- * układu — kierunki przekątnych ścian: i, j w XY, m, n w XZ, p, q w YZ. Każda prosta biegnie w obie strony;
- * nazwa stoi przy końcu „+” (v = [1, 1, −1] to ta sama prosta co [−1, −1, 1]).
+ * układu — kierunki przekątnych ścian: i, n w XY, j, p w XZ, m, q w YZ. Każda prosta biegnie w obie strony;
+ * nazwa stoi przy końcu „+” (v = [−1, −1, 1] to ta sama prosta co [1, 1, −1]).
  */
 export const PRZEKATNE: readonly Przekatna[] = ( Object.keys( WYGLAD_PRZEKATNYCH ) as (keyof typeof WYGLAD_PRZEKATNYCH)[] ).map( ( n ) => [
 	n,
@@ -71,6 +85,70 @@ function pudlo( [ [ x0, x1 ], [ y0, y1 ], [ z0, z1 ] ]: Dziedzina ): Odcinki {
 	for ( const y of [ y0, y1 ] ) for ( const z of [ z0, z1 ] ) wynik.push( x0, y, z, x1, y, z );
 	for ( const x of [ x0, x1 ] ) for ( const z of [ z0, z1 ] ) wynik.push( x, y0, z, x, y1, z );
 	for ( const x of [ x0, x1 ] ) for ( const y of [ y0, y1 ] ) wynik.push( x, y, z0, x, y, z1 );
+	return wynik;
+}
+
+/**
+ * Krycie cienkich kresek-cięć pudła. Kreski przez połowy krawędzi są szare (KOLOR_POLOW), kreski przez wierzchołki
+ * mają kolor osi u, v, w.
+ */
+const KRYCIE_CIEC = 0.25;
+
+const polowa = ( [ a, b ]: Przedzial ): number => ( a + b ) / 2;
+
+/**
+ * 24 kreski łączące połowy krawędzi pudła. Przy każdym z 8 wierzchołków schodzą się 3 krawędzie; ich połowy łączymy
+ * w trójkąt (np. przy pT⁺: pI⁺, pM⁺, pP⁺). To cięcia pudła płaszczyznami T±², U±², V±², W±² (środki pA±′).
+ * Każda kreska leży na ścianie pudła, a 4 kreski jednej ściany tworzą kwadrat wpisany w tę ścianę.
+ */
+function polowyKrawedzi( [ x, y, z ]: Dziedzina ): Odcinki {
+	const wynik: Odcinki = [];
+	const sx = polowa( x ), sy = polowa( y ), sz = polowa( z );
+	for ( const a of x ) {
+		for ( const b of y ) {
+			for ( const c of z ) {
+				// połowy krawędzi wychodzących z wierzchołka (a, b, c): wzdłuż x, wzdłuż y i wzdłuż z
+				const px = [ sx, b, c ], py = [ a, sy, c ], pz = [ a, b, sz ];
+				wynik.push( ...px, ...py, ...py, ...pz, ...pz, ...px );
+			}
+		}
+	}
+	return wynik;
+}
+
+/**
+ * Cięcia pudła płaszczyznami T±¹, U±¹, V±¹, W±¹ (środki pA±″). Każda z nich przechodzi przez 3 wierzchołki pudła:
+ * sąsiadów jednego wierzchołka po krawędziach (np. T⁺¹ przez pU⁻, pV⁻, pW⁻ — sąsiadów pT⁺). Tnie więc pudło
+ * w trójkąt, którego boki to przekątne ścian. 8 trójkątów ma 24 boki, ale każda przekątna ściany należy do dwóch
+ * takich płaszczyzn — rysujemy więc 12 różnych kresek: obie przekątne każdej ściany. Razem to krawędzie dwóch
+ * czworościanów foremnych: pT⁺ pU⁺ pV⁺ pW⁺ i pT⁻ pU⁻ pV⁻ pW⁻.
+ */
+function cieciaPrzezWierzcholki( [ x, y, z ]: Dziedzina ): Odcinki {
+	const [ x0, x1 ] = x, [ y0, y1 ] = y, [ z0, z1 ] = z;
+	const wynik: Odcinki = [];
+	for ( const a of x ) wynik.push( a, y0, z0, a, y1, z1, a, y0, z1, a, y1, z0 ); // ściany x = a
+	for ( const b of y ) wynik.push( x0, b, z0, x1, b, z1, x0, b, z1, x1, b, z0 ); // ściany y = b
+	for ( const c of z ) wynik.push( x0, y0, c, x1, y1, c, x0, y1, c, x1, y0, c ); // ściany z = c
+	return wynik;
+}
+
+/**
+ * 12 krawędzi ośmiościanu foremnego z punktów ścianowych pudła (pX±, pY±, pZ±): każdy punkt łączymy z czterema
+ * pozostałymi poza przeciwległym. Połowy tych krawędzi to punkty pI±′ … pQ±′, a ściany ośmiościanu leżą
+ * w płaszczyznach T±¹, U±¹, V±¹, W±¹ (środki ścian to pA±″).
+ */
+function osmioscian( [ x, y, z ]: Dziedzina ): Odcinki {
+	const sx = polowa( x ), sy = polowa( y ), sz = polowa( z );
+	/** Pary przeciwległych punktów ścianowych: na osi x, y i z. */
+	const pary: readonly (readonly [ Wektor3, Wektor3 ])[] = [
+		[ [ x[0], sy, sz ], [ x[1], sy, sz ] ],
+		[ [ sx, y[0], sz ], [ sx, y[1], sz ] ],
+		[ [ sx, sy, z[0] ], [ sx, sy, z[1] ] ],
+	];
+	const wynik: Odcinki = [];
+	pary.forEach( ( para, i ) => {
+		for ( const inna of pary.slice( i + 1 ) ) for ( const a of para ) for ( const b of inna ) wynik.push( ...a, ...b );
+	} );
 	return wynik;
 }
 
@@ -124,7 +202,10 @@ export function przekatna( d: Dziedzina, k: readonly [ number, number, number ] 
 /** Grupa obiektów dziedziny według ustawień. Zwalniaj ją przez `zwolnij` (zwolnij.ts). */
 export function obiektyDziedziny( d: Dziedzina, u: Ustawienia3D ): Group {
 	const grupa = new Group();
-	if ( u.pudlo ) grupa.add( linie( pudlo( d ), KOLOR_PUDLA, 0.7 ) );
+	if ( u.pudlo ) grupa.add( linie( pudlo( d ), KOLOR_PUDLA, KRYCIE_PUDLA ) );
+	if ( u.osmioscian ) grupa.add( linie( osmioscian( d ), KOLOR_PUDLA, KRYCIE_PUDLA ) );
+	if ( u.polowyKrawedzi ) grupa.add( linie( polowyKrawedzi( d ), KOLOR_POLOW, KRYCIE_CIEC ) );
+	if ( u.cieciaPrzezWierzcholki ) grupa.add( linie( cieciaPrzezWierzcholki( d ), KOLOR_PRZEKATNYCH, KRYCIE_CIEC ) );
 	if ( u.plaszczyzna && zawiera( d[2], 0 ) ) grupa.add( linie( siatka( d ), KOLOR_SIATKI ) );
 	if ( u.przekatne ) {
 		for ( const [ , kierunek, kolor, krycie ] of PRZEKATNE ) {

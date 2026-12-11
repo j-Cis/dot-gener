@@ -14,7 +14,7 @@ export const menu = menuStrony( { pos: "A", name: "🧊D3", tag: "1.0" } );
 export default function WebPage() {
 	return (
 		<main class="page">
-			<Kanwa3D elements={[ "bryly-platonskie" ]} range={1.5} />
+			<Kanwa3D elements={[ "bryly-platonskie", "punkty" ]} range={1.5} />
 			<hr />
 			🫟
 			<ChudaStopka />

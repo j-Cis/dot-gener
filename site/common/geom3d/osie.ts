@@ -8,24 +8,29 @@ import { iloczynSkalarny, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
 
 /**
  * Pula 13 osi przez początek układu i 13 płaszczyzn do nich prostopadłych (⊥x … ⊥q). Oś to cała prosta
- * (−∞ … 0 … +∞); kierunek podany tu wskazuje jej koniec „+”, przy którym stoi nazwa.
- * x, y, z — osie układu; t, u, v, w — przekątne sześcianu; i, j, m, n, p, q — przekątne ścian, parami w płaszczyznach
- * XY (i, j), XZ (m, n) i YZ (p, q).
+ * (−∞ … 0 … +∞); kierunek podany tu wskazuje jej koniec „+” (punkt pA⁺ sześcianu o wierzchołkach (±1, ±1, ±1)),
+ * przy którym stoi nazwa; koniec „−” to pA⁻ = −pA⁺.
+ * - x, y, z — osie przez środki ścian sześcianu (osie układu);
+ * - t, u, v, w — osie przez wierzchołki sześcianu; ich końce „+” to wierzchołki czworościanu foremnego
+ *   (suma równa 0, każda para pod kątem 109.47°);
+ * - i, j, m, n, p, q — osie przez środki krawędzi, po dwie przy każdej osi układu: i = x + y, j = x − z (przy x),
+ *   m = y + z, n = y − x (przy y), p = z + x, q = z − y (przy z). W każdej płaszczyźnie układu leży jedna para:
+ *   i, n w XY, j, p w XZ, m, q w YZ; n, j, q to i, p, m obrócone o +90° (reguła prawej dłoni) wokół z, y i x.
  */
 export const OSIE = {
-	x: [ 1, 0, 0 ],
-	y: [ 0, 1, 0 ],
-	z: [ 0, 0, 1 ],
+	v: [ -1, -1, 1 ],
 	t: [ 1, 1, 1 ],
-	u: [ 1, -1, 1 ],
-	v: [ 1, 1, -1 ],
-	w: [ -1, 1, 1 ],
+	x: [ 1, 0, 0 ], // (-)->(+):  0,0
+	y: [ 0, 1, 0 ], // (-)->(+): -90, 0
+	z: [ 0, 0, 1 ], // -90, 90
+	u: [ -1, 1, -1 ],
+	w: [ 1, -1, -1 ],
 	i: [ 1, 1, 0 ],
-	j: [ 1, -1, 0 ],
-	m: [ 1, 0, 1 ],
-	n: [ 1, 0, -1 ],
-	p: [ 0, 1, 1 ],
-	q: [ 0, 1, -1 ],
+	j: [ 1, 0, -1 ],
+	m: [ 0, 1, 1 ],
+	n: [ -1, 1, 0 ],
+	p: [ 1, 0, 1 ],
+	q: [ 0, -1, 1 ],
 } as const satisfies Readonly<Record<string, Wektor3>>;
 
 export type NazwaOsi = keyof typeof OSIE;

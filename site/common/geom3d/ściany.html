@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Iosevka Etoile";
+    font-weight: 500;
+    font-style: oblique;
+    margin: 0;
+    padding: 0;
+    background-color: #0d1117;
+  }
+
+  .sciany {
+    border-collapse: collapse;
+
+    th {
+      color: white;
+    }
+
+    td {
+      border: 1px solid #ccc;
+      color: white;
+      padding: 0.2em 0.4em;
+      vertical-align: middle;
+
+      span[r="90"] {
+        writing-mode: vertical-rl;
+        rotate: 180deg;
+        vertical-align: middle;
+        margin-right: 0.2em;
+        /* opcjonalny odstęp od symbolu Z⁺/Y⁺/X⁺ */
+      }
+    }
+
+
+    td[q="0"] {
+      border: 0px solid #0d1117;
+      color: #0d1117;
+      padding: 0.2em 0.4em;
+    }
+  }
+
+
+  .bg-x {
+    background-color: #99000022;
+  }
+
+  .bg-y {
+    background-color: #00770022;
+  }
+
+  .bg-z {
+    background-color: #0000ff22;
+  }
+
+
+  .bg-u {
+    background-color: #cc550022;
+  }
+
+  .bg-v {
+    background-color: #88880022;
+  }
+
+  .bg-w {
+    background-color: #00888822;
+  }
+
+  .bg-t {
+    background-color: #9900cc22;
+  }
+
+  code {
+    display: inline-block;
+    background-color: #999;
+    color: #333;
+    margin: 0.2em 0.05em;
+    padding: 0.2em 0.4em;
+    border-radius: 0.3em;
+    font-family: "Iosevka Etoile";
+    font-weight: 500;
+    font-style: oblique;
+  }
+
+  code[a="u"] {
+    display: inline-block;
+    background-color: #cc5500;
+    color: black;
+  }
+
+  code[a="v"] {
+    display: inline-block;
+    background-color: #888800;
+    color: black;
+  }
+
+  code[a="w"] {
+    display: inline-block;
+    background-color: #008888;
+    color: black;
+  }
+
+  code[a="t"] {
+    display: inline-block;
+    background-color: #9900cc;
+    color: black;
+  }
+
+  code[a="uz"] {
+    display: inline-block;
+    background-color: #813300;
+    color: white;
+  }
+
+  code[a="vz"] {
+    display: inline-block;
+    background-color: #555502;
+    color: white;
+  }
+
+  code[a="wz"] {
+    display: inline-block;
+    background-color: #035252;
+    color: white;
+  }
+
+  code[a="tz"] {
+    display: inline-block;
+    background-color: #570176;
+    color: white;
+  }
+
+  code[a="uy"] {
+    display: inline-block;
+    background-color: #a74503;
+    color: white;
+  }
+
+  code[a="vy"] {
+    display: inline-block;
+    background-color: #707002;
+    color: white;
+  }
+
+  code[a="wy"] {
+    display: inline-block;
+    background-color: #016e6e;
+    color: white;
+  }
+
+  code[a="ty"] {
+    display: inline-block;
+    background-color: #7900a3;
+    color: white;
+  }
+
+  code[a="ux"] {
+    display: inline-block;
+    background-color: #fa7e3f;
+    color: black;
+  }
+
+  code[a="vx"] {
+    display: inline-block;
+    background-color: #afb142;
+    color: black;
+  }
+
+  code[a="wx"] {
+    display: inline-block;
+    background-color: #45b0b0;
+    color: black;
+  }
+
+  code[a="tx"] {
+    display: inline-block;
+    background-color: #c348f9;
+    color: black;
+  }
+
+  code[a="x"] {
+    display: inline-block;
+    background-color: #c4433f;
+    color: black;
+  }
+
+  code[a="j"] {
+    display: inline-block;
+    background-color: #962f2b;
+    color: black;
+  }
+
+  code[a="i"] {
+    display: inline-block;
+    background-color: #e07b77;
+    color: black;
+  }
+
+  code[a="y"] {
+    display: inline-block;
+    background-color: #388c46;
+    color: black;
+  }
+
+  code[a="m"] {
+    display: inline-block;
+    background-color: #6bb876;
+    color: black;
+  }
+
+  code[a="n"] {
+    display: inline-block;
+    background-color: #25693a;
+    color: black;
+  }
+
+  code[a="z"] {
+    display: inline-block;
+    background-color: #2d70b3;
+    color: black;
+  }
+
+  code[a="p"] {
+    display: inline-block;
+    background-color: #6aa1d8;
+    color: black;
+  }
+
+  code[a="q"] {
+    display: inline-block;
+    background-color: #1d4f85;
+    color: black;
+  }
+
+  code[a="0"] {
+    display: inline-block;
+    background-color: black;
+    color: white;
+    border: 1px solid #444;
+  }
+  </style>
+</head>
+
+<body>
+  <table class="sciany">
+    <tr>
+      <th colspan="7">środek</th>
+    </tr>
+    <tr>
+      <th colspan="7"><code a="0">p0 = (0, 0, 0)</code></th>
+    </tr>
+    <tr>
+      <th>wierzchołki<br />ośm.ścianu</th>
+      <th>wierzchołki<br />ośm.ścianu</th>
+      <th>wierzchołki<br />ośm.ścianu</th>
+      <th>wierzchołki<br />sześcianu</th>
+      <th>wierzchołki<br />sześcianu</th>
+      <th>wierzchołki<br />sześcianu</th>
+      <th>wierzchołki<br />sześcianu</th>
+    </tr>
+    <tr>
+      <td><code a="z">pZ⁺ = (0, 0, 1)</code></td>
+      <td><code a="y">pY⁺ = (0, 1, 0)</code></td>
+      <td><code a="x">pX⁺ = (1, 0, 0)</code></td>
+      <td><code a="w">pW⁺ = (1, -1, -1)</code></td>
+      <td><code a="v">pV⁺ = (-1, -1, 1)</code></td>
+      <td><code a="u">pU⁺ = (-1, 1, -1)</code></td>
+      <td><code a="t">pT⁺ = (1, 1, 1)</code></td>
+    </tr>
+    <tr>
+      <td><code a="z">pZ⁻ = (0, 0, -1)</code></td>
+      <td><code a="y">pY⁻ = (0, -1, 0)</code></td>
+      <td><code a="x">pX⁻ = (-1, 0, 0)</code></td>
+      <td><code a="w">pW⁻ = (-1, 1, 1)</code></td>
+      <td><code a="v">pV⁻ = (1, 1, -1)</code></td>
+      <td><code a="u">pU⁻ = (1, -1, 1)</code></td>
+      <td><code a="t">pT⁻ = (-1, -1, -1)</code></td>
+    </tr>
+
+    <tr>
+      <td q="0" colspan="7">.</td>
+    </tr>
+    <tr>
+      <th>środek ścianki<br />sześcianu<br />
+        <code a="z">Z⁺</code> & <code a="z">Z⁻</code>.
+      </th>
+      <th>środek ścianki<br />sześcianu<br />
+        <code a="y">Y⁺</code> & <code a="y">Y⁻</code>.
+      </th>
+      <th>środek ścianki<br />sześcianu<br />
+        <code a="x">X⁺</code> & <code a="x">X⁻</code>.
+      </th>
+      <th>środek ścianki<br />ośm.ścianu<br />
+        <code a="w">W⁺</code> & <code a="w">W⁻</code>,<br />
+        <code a="w">W⁺′</code> & <code a="w">W⁻′</code>.
+      </th>
+      <th>środek ścianki<br />ośm.ścianu<br />
+        <code a="v">V⁺</code> & <code a="v">V⁻</code>,<br />
+        <code a="v">V⁺′</code> & <code a="v">V⁻′</code>.
+      </th>
+      <th>środek ścianki<br />ośm.ścianu<br />
+        <code a="u">U⁺</code> & <code a="u">U⁻</code>,<br />
+        <code a="u">U⁺′</code> & <code a="u">U⁻′</code>.
+      </th>
+      <th>środek ścianki<br />ośm.ścianu<br />
+        <code a="t">T⁺</code> & <code a="t">T⁻</code>,<br />
+        <code a="t">T⁺′</code> & <code a="t">T⁻′</code>.
+      </th>
+    </tr>
+    <tr>
+      <td><code a="z">pZ⁺ = (0, 0, 1)</code></td>
+      <td><code a="y">pY⁺ = (0, 1, 0)</code></td>
+      <td><code a="x">pX⁺ = (1, 0, 0)</code></td>
+      <td><code a="w">pW⁺″ = (1/3, -1/3, -1/3)</code></td>
+      <td><code a="v">pV⁺″ = (-1/3, -1/3, 1/3)</code></td>
+      <td><code a="u">pU⁺″ = (-1/3, 1/3, -1/3)</code></td>
+      <td><code a="t">pT⁺″ = (1/3, 1/3, 1/3)</code></td>
+    </tr>
+    <tr>
+      <td><code a="z">pZ⁻ = (0, 0, -1)</code></td>
+      <td><code a="y">pY⁻ = (0, -1, 0)</code></td>
+      <td><code a="x">pX⁻ = (-1, 0, 0)</code></td>
+      <td><code a="w">pW⁻″ = (-1/3, 1/3, 1/3)</code></td>
+      <td><code a="v">pV⁻″ = (1/3, 1/3, -1/3)</code></td>
+      <td><code a="u">pU⁻″ = (1/3, -1/3, 1/3)</code></td>
+      <td><code a="t">pT⁻″ = (-1/3, -1/3, -1/3)</code></td>
+    </tr>
+
+    <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><code a="w">pW⁺′ = (2/3, -2/3, -2/3)</code></td>
+      <td><code a="v">pV⁺′ = (-2/3, -2/3, 2/3)</code></td>
+      <td><code a="u">pU⁺′ = (-2/3, 2/3, -2/3)</code></td>
+      <td><code a="t">pT⁺′ = (2/3, 2/3, 2/3)</code></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td><code a="w">pW⁻′ = (-2/3, 2/3, 2/3)</code></td>
+      <td><code a="v">pV⁻′ = (2/3, 2/3, -2/3)</code></td>
+      <td><code a="u">pU⁻′ = (2/3, -2/3, 2/3)</code></td>
+      <td><code a="t">pT⁻′ = (-2/3, -2/3, -2/3)</code></td>
+    </tr>
+
+    <tr>
+      <td q="0" colspan="7">.</td>
+    </tr>
+    <tr>
+      <th>środek krawędzi<br />sześcianu<br />
+        <code a="p">P⁺</code>,<code a="q">Q⁺</code>,<br /><code
+          a="p">P⁻</code>,<code a="q">Q⁻</code>.
+      </th>
+      <th>środek krawędzi<br />sześcianu<br />
+        <code a="m">M⁺</code>,<code a="n">N⁺</code>,<br /><code
+          a="m">M⁻</code>,<code a="n">N⁻</code>.
+      </th>
+      <th>środek krawędzi<br />sześcianu<br />
+        <code a="i">I⁺</code>,<code a="j">J⁺</code>,<br /><code
+          a="i">I⁻</code>,<code a="j">J⁻</code>.
+      </th>
+      <th>środek krawędzi<br />ośm.ścianu<br /><code a="w">.</code> & <code
+          a="w">.</code></th>
+      <th>środek krawędzi<br />ośm.ścianu<br /><code a="v">.</code> & <code
+          a="v">.</code></th>
+      <th>środek krawędzi<br />ośm.ścianu<br /><code a="u">.</code> & <code
+          a="u">.</code></th>
+      <th>środek krawędzi<br />ośm.ścianu<br /><code a="t">.</code> & <code
+          a="t">.</code></th>
+    </tr>
+    <tr>
+      <td><code a="p">pP⁺ = (1, 0, 1)</code></td>
+      <td><code a="m">pM⁺ = (0, 1, 1)</code></td>
+      <td><code a="i">pI⁺ = (1, 1, 0)</code></td>
+      <td colspan="4"> </td>
+    </tr>
+    <tr>
+      <td><code a="q">pQ⁺ = (0, -1, 1)</code></td>
+      <td><code a="n">pN⁺ = (-1, 1, 0)</code></td>
+      <td><code a="j">pJ⁺ = (1, 0, -1)</code></td>
+      <td colspan="4"> </td>
+    </tr>
+
+    <tr>
+      <td><code a="p">pP⁻ = (-1, 0, -1)</code></td>
+      <td><code a="m">pM⁻ = (0, -1, -1)</code></td>
+      <td><code a="i">pI⁻ = (-1, -1, 0)</code></td>
+      <td colspan="4"> </td>
+    </tr>
+    <tr>
+      <td><code a="q">pQ⁻ = (0, 1, -1)</code></td>
+      <td><code a="n">pN⁻ = (1, -1, 0)</code></td>
+      <td><code a="j">pJ⁻ = (-1, 0, 1)</code></td>
+      <td colspan="4"> </td>
+    </tr>
+    <tr>
+      <td colspan="7"> </td>
+    </tr>
+    <tr>
+      <td colspan="3"> </td>
+      <td><code a="wz">pWᶻ⁺= (1/2, -1/2, 1)</code></td>
+      <td><code a="vz">pVᶻ⁺= (-1/2, -1/2, 1)</code></td>
+      <td><code a="uz">pUᶻ⁺= (-1/2, 1/2, 1)</code></td>
+      <td><code a="tz">pTᶻ⁺= (1/2, 1/2, 1)</code></td>
+    </tr>
+
+    <tr>
+      <td colspan="3"> </td>
+      <td><code a="wz">pWᶻ⁰= (1/2, -1/2, 0) = pN⁻′</code></td>
+      <td><code a="vz">pVᶻ⁰= (-1/2, -1/2, 0) = pI⁻′</code></td>
+      <td><code a="uz">pUᶻ⁰= (-1/2, 1/2, 0) = pN⁺′</code></td>
+      <td><code a="tz">pTᶻ⁰= (1/2, 1/2, 0) = pI⁺′</code></td>
+    </tr>
+
+    <tr>
+      <td colspan="3"> </td>
+      <td><code a="wz">pWᶻ⁻= (-1/2, 1/2, -1)</code></td>
+      <td><code a="vz">pVᶻ⁻= (1/2, 1/2, -1)</code></td>
+      <td><code a="uz">pUᶻ⁻= (1/2, -1/2, -1)</code></td>
+      <td><code a="tz">pTᶻ⁻= (-1/2, -1/2, -1)</code></td>
+    </tr>
+    <tr>
+      <td colspan="7"> </td>
+    </tr>
+
+    <tr>
+      <td colspan="3"> </td>
+      <td><code a="wy">pWʸ⁺ = (1/2, 1, -1/2)</code></td>
+      <td><code a="vy">pVʸ⁺ = (-1/2, 1, 1/2)</code></td>
+      <td><code a="uy">pUʸ⁺ = (-1/2, 1, -1/2)</code></td>
+      <td><code a="ty">pTʸ⁺ = (1/2, 1, 1/2)</code></td>
+    </tr>
+
+    <tr>
+      <td colspan="3"> </td>
+      <td><code a="wy">pWʸ⁰ = (1/2, 0, -1/2) = pJ⁺′</code></td>
+      <td><code a="vy">pVʸ⁰ = (-1/2, 0, 1/2) = pJ⁻′</code></td>
+      <td><code a="uy">pUʸ⁰ = (-1/2, 0, -1/2) = pP⁻′</code></td>
+      <td><code a="ty">pTʸ⁰ = (1/2, 0, 1/2) = pP⁺′</code></td>
+    </tr>
+
+    <tr>
+      <td colspan="3"> </td>
+      <td><code a="wy">pWʸ⁻ = (-1/2, -1, 1/2)</code></td>
+      <td><code a="vy">pVʸ⁻ = (1/2, -1, -1/2)</code></td>
+      <td><code a="uy">pUʸ⁻ = (1/2, -1, 1/2)</code></td>
+      <td><code a="ty">pTʸ⁻ = (-1/2, -1, -1/2)</code></td>
+    </tr>
+    <tr>
+      <td colspan="7"> </td>
+    </tr>
+
+
+    <tr>
+      <td colspan="3"> </td>
+      <td><code a="wx">pWˣ⁺ = (1, -1/2, -1/2)</code></td>
+      <td><code a="vx">pVˣ⁺ = (1, -1/2, 1/2)</code></td>
+      <td><code a="ux">pUˣ⁺ = (1, 1/2, -1/2)</code></td>
+      <td><code a="tx">pTˣ⁺ = (1, 1/2, 1/2)</code></td>
+    </tr>
+
+    <tr>
+      <td colspan="3"> </td>
+      <td><code a="wx">pWˣ⁰ = (0, -1/2, -1/2) = pM⁻′</code></td>
+      <td><code a="vx">pVˣ⁰ = (0, -1/2, 1/2) = pQ⁺′</code></td>
+      <td><code a="ux">pUˣ⁰ = (0, 1/2, -1/2) = pQ⁻′</code></td>
+      <td><code a="tx">pTˣ⁰ = (0, 1/2, 1/2) = pM⁺′</code></td>
+    </tr>
+
+    <tr>
+      <td colspan="3"> </td>
+      <td><code a="wx">pWˣ⁻ = (-1, 1/2, 1/2)</code></td>
+      <td><code a="vx">pVˣ⁻ = (-1, 1/2, -1/2)</code></td>
+      <td><code a="ux">pUˣ⁻ = (-1, -1/2, 1/2)</code></td>
+      <td><code a="tx">pTˣ⁻ = (-1, -1/2, -1/2)</code></td>
+    </tr>
+    <tr>
+      <td colspan="7"> </td>
+    </tr>
+  </table>
+  <br />
+  <table class="sciany">
+    <tr>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td q="0"></td>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>osie</td>
+    </tr>
+    <tr class="bg-z">
+      <td>(⊥±n),<br />(n = ±1),<br />(-1⋅x + 1⋅y + 0⋅z = ±1).</td>
+      <td><span r="90">płaszczyzna</span>N<sup>+</sup>′</td>
+      <td><code a="uz">pUᶻ⁰</code> = <code a="n">pN⁺′</code></td>
+      <td>
+        <code a="j">pJ⁻</code>,
+        <code a="m">pM⁺</code>,<br />
+        <code a="y">pY⁺</code>,
+        <code a="q">pQ⁻</code>,<br />
+        <code a="p">pP⁻</code>,
+        <code a="x">pX⁻</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>N<sup>−</sup>′</td>
+      <td><code a="wz">pWᶻ⁰</code> = <code a="n">pN⁻′</code></td>
+      <td>
+        <code a="q">pQ⁺</code>,
+        <code a="p">pP⁺</code>,<br />
+        <code a="x">pX⁺</code>,
+        <code a="j">pJ⁺</code>,<br />
+        <code a="m">pM⁻</code>,
+        <code a="y">pY⁻</code>.
+      </td>
+      <td q="0"></td>
+      <td rowspan="2">(⊥±n),<br />(±n = 0),<br />(±(-1⋅x + 1⋅y + 0⋅z) = 0).
+      </td>
+      <td rowspan="2"><span r="90">płaszczyzna</span>N<sup>0</sup></td>
+      <td rowspan="2"><code a="0">p0</code></td>
+      <td rowspan="2">
+        <code a="z">pZ⁺</code>,
+        <code a="t">pT⁺</code>,<br />
+        <code a="i">pI⁺</code>,
+        <code a="v">pV⁻</code>,<br />
+        <code a="z">pZ⁻</code>,
+        <code a="t">pT⁻</code>,<br />
+        <code a="i">pI⁻</code>,
+        <code a="v">pV⁺</code>.
+      </td>
+      <td rowspan="2">
+        <code a="z">z</code>,
+        <code a="t">t</code>,<br />
+        <code a="i">i</code>,
+        <code a="v">v</code>.
+      </td>
+    </tr>
+    <tr class="bg-z">
+      <td>(⊥±n),<br />(n = ±2),<br />(-1⋅x + 1⋅y + 0⋅z = ±2).</td>
+      <td><span r="90">płaszczyzna</span>N<sup>+</sup>″</td>
+      <td><code a="n">pN⁺</code></td>
+      <td>
+        <code a="w">pW⁻</code>,
+        <code a="u">pU⁺</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>N<sup>−</sup>″</td>
+      <td><code a="n">pN⁻</code></td>
+      <td>
+        <code a="u">pU⁻</code>,
+        <code a="w">pW⁺</code>.
+      </td>
+      <td q="0"></td>
+    </tr>
+    <tr class="bg-z">
+      <td>(⊥±z),<br />(z = ±1),<br />(0⋅x + 0⋅y + 1⋅z = ±1).</td>
+      <td><span r="90">płaszczyzna</span>Z<sup>+</sup></td>
+      <td><code a="z">pZ⁺</code></td>
+      <td>
+        <code a="p">pP⁺</code>,
+        <code a="t">pT⁺</code>,<br />
+        <code a="m">pM⁺</code>,
+        <code a="w">pW⁻</code>,<br />
+        <code a="j">pJ⁻</code>,
+        <code a="v">pV⁺</code>,<br />
+        <code a="q">pQ⁺</code>,
+        <code a="u">pU⁻</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>Z<sup>−</sup></td>
+      <td><code a="z">pZ⁻</code></td>
+      <td>
+        <code a="j">pJ⁺</code>,
+        <code a="v">pV⁻</code>,<br />
+        <code a="q">pQ⁻</code>,
+        <code a="u">pU⁺</code>,<br />
+        <code a="p">pP⁻</code>,
+        <code a="t">pT⁻</code>,<br />
+        <code a="m">pM⁻</code>,
+        <code a="w">pW⁺</code>.
+      </td>
+      <td q="0"></td>
+      <td>(⊥±z),<br />(±z = 0),<br />(0⋅x + 0⋅y ±1⋅z = 0).</td>
+      <td><span r="90">płaszczyzna</span>Z<sup>0</sup></td>
+      <td><code a="0">p0</code></td>
+      <td>
+        <code a="x">pX⁺</code>,
+        <code a="i">pI⁺</code>,<br />
+        <code a="y">pY⁺</code>,
+        <code a="n">pN⁺</code>,<br />
+        <code a="x">pX⁻</code>,
+        <code a="i">pI⁻</code>,<br />
+        <code a="y">pY⁻</code>,
+        <code a="n">pN⁻</code>.
+      </td>
+      <td>
+        <code a="x">x</code>,
+        <code a="i">i</code>,<br />
+        <code a="y">y</code>,
+        <code a="n">n</code>.
+      </td>
+    </tr>
+    <tr class="bg-z">
+      <td>(⊥±i),<br />(i = ±1),<br />(1⋅x + 1⋅y + 0⋅z = ±1).</td>
+      <td><span r="90">płaszczyzna</span>I<sup>+</sup>′</td>
+      <td><code a="tz">pTᶻ⁰</code> = <code a="i">pI⁺′</code></td>
+      <td>
+        <code a="p">pP⁺</code>,
+        <code a="x">pX⁺</code>,<br />
+        <code a="j">pJ⁺</code>,
+        <code a="q">pQ⁻</code>,<br />
+        <code a="y">pY⁺</code>,
+        <code a="m">pM⁺</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>I<sup>−</sup>′</td>
+      <td><code a="vz">pVᶻ⁰</code> = <code a="i">pI⁻′</code></td>
+      <td>
+        <code a="q">pQ⁺</code>,
+        <code a="y">pY⁻</code>,<br />
+        <code a="m">pM⁻</code>,
+        <code a="p">pP⁻</code>,<br />
+        <code a="x">pX⁻</code>,
+        <code a="j">pJ⁻</code>.
+      </td>
+      <td q="0"></td>
+      <td rowspan="2">(⊥±i),<br />(±i = 0),<br />(±(1⋅x + 1⋅y + 0⋅z) = 0).
+      </td>
+      <td rowspan="2"><span r="90">płaszczyzna</span>I<sup>0</sup></td>
+      <td rowspan="2"><code a="0">p0</code></td>
+      <td rowspan="2">
+        <code a="z">pZ⁺</code>,
+        <code a="u">pU⁻</code>,<br />
+        <code a="n">pN⁻</code>,
+        <code a="w">pW⁺</code>,<br />
+        <code a="z">pZ⁻</code>,
+        <code a="u">pU⁺</code>,<br />
+        <code a="n">pN⁺</code>,
+        <code a="w">pW⁻</code>.
+      </td>
+      <td rowspan="2">
+        <code a="z">z</code>,
+        <code a="u">u</code>,<br />
+        <code a="n">n</code>,
+        <code a="w">w</code>.
+      </td>
+    </tr>
+    <tr class="bg-z">
+      <td>(⊥±i),<br />(i = ±2),<br />(1⋅x + 1⋅y + 0⋅z = ±2).</td>
+      <td><span r="90">płaszczyzna</span>I<sup>+</sup>″</td>
+      <td><code a="i">pI⁺</code></td>
+      <td>
+        <code a="t">pT⁺</code>,
+        <code a="v">pV⁻</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>I<sup>−</sup>″</td>
+      <td><code a="i">pI⁻</code></td>
+      <td>
+        <code a="v">pV⁺</code>,
+        <code a="t">pT⁻</code>.
+      </td>
+      <td q="0"></td>
+    </tr>
+
+    <tr q="0">
+      <td q="0" colspan="13">...</td>
+    </tr>
+    <tr>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td q="0"></td>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>osie</td>
+    </tr>
+    <tr class="bg-y">
+      <td>(⊥±j),<br />(j = ±1),<br />(1⋅x + 0⋅y - 1⋅z = ±1).</td>
+      <td><span r="90">płaszczyzna</span>J<sup>+</sup>′</td>
+      <td><code a="wy">pWʸ⁰</code> = <code a="j">pJ⁺′</code></td>
+      <td>
+        <code a="i">pI⁺</code>,
+        <code a="x">pX⁺</code>,<br />
+        <code a="n">pN⁻</code>,
+        <code a="m">pM⁻</code>,<br />
+        <code a="z">pZ⁻</code>,
+        <code a="q">pQ⁻</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>J<sup>−</sup>′</td>
+      <td><code a="vy">pVʸ⁰</code> = <code a="j">pJ⁻′</code></td>
+      <td>
+        <code a="m">pM⁺</code>,
+        <code a="z">pZ⁺</code>,<br />
+        <code a="q">pQ⁺</code>,
+        <code a="i">pI⁻</code>,<br />
+        <code a="x">pX⁻</code>,
+        <code a="n">pN⁺</code>.
+      </td>
+      <td q="0"></td>
+      <td rowspan="2">(⊥±j),<br />(±j = 0),<br />(±(1⋅x + 0⋅y - 1⋅z) = 0).
+      </td>
+      <td rowspan="2"><span r="90">płaszczyzna</span>J<sup>0</sup></td>
+      <td rowspan="2"><code a="0">p0</code></td>
+      <td rowspan="2">
+        <code a="y">pY⁺</code>,
+        <code a="t">pT⁺</code>,<br />
+        <code a="p">pP⁺</code>,
+        <code a="u">pU⁻</code>,<br />
+        <code a="y">pY⁻</code>,
+        <code a="t">pT⁻</code>,<br />
+        <code a="p">pP⁻</code>,
+        <code a="u">pU⁺</code>.
+      </td>
+      <td rowspan="2">
+        <code a="y">y</code>,
+        <code a="t">t</code>,<br />
+        <code a="p">p</code>,
+        <code a="u">u</code>.
+      </td>
+    </tr>
+    <tr class="bg-y">
+      <td>(⊥±j),<br />(j = ±2),<br />(1⋅x + 0⋅y - 1⋅z = ±2).</td>
+      <td><span r="90">płaszczyzna</span>J<sup>+</sup>″</td>
+      <td><code a="j">pJ⁺</code></td>
+      <td>
+        <code a="v">pV⁻</code>,
+        <code a="w">pW⁺</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>J<sup>−</sup>″</td>
+      <td><code a="j">pJ⁻</code></td>
+      <td>
+        <code a="w">pW⁻</code>,
+        <code a="v">pV⁺</code>.
+      </td>
+      <td q="0"></td>
+    </tr>
+    <tr class="bg-y">
+      <td>(⊥±y),<br />(y = ±1),<br />(0⋅x + 1⋅y + 0⋅z = ±1).</td>
+      <td><span r="90">płaszczyzna</span>Y<sup>+</sup></td>
+      <td><code a="y">pY⁺</code></td>
+      <td>
+        <code a="m">pM⁺</code>,
+        <code a="t">pT⁺</code>,<br />
+        <code a="i">pI⁺</code>,
+        <code a="v">pV⁻</code>,<br />
+        <code a="q">pQ⁻</code>,
+        <code a="u">pU⁺</code>,<br />
+        <code a="n">pN⁺</code>,
+        <code a="w">pW⁻</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>Y<sup>−</sup></td>
+      <td><code a="y">pY⁻</code></td>
+      <td>
+        <code a="q">pQ⁺</code>,
+        <code a="u">pU⁻</code>,<br />
+        <code a="n">pN⁻</code>,
+        <code a="w">pW⁺</code>,<br />
+        <code a="m">pM⁻</code>,
+        <code a="t">pT⁻</code>,<br />
+        <code a="i">pI⁻</code>,
+        <code a="v">pV⁺</code>.
+      </td>
+      <td q="0"></td>
+      <td>(⊥±y),<br />(±y = 0),<br />(0⋅x ±1⋅y + 0⋅z = 0).</td>
+      <td><span r="90">płaszczyzna</span>Y<sup>0</sup></td>
+      <td><code a="0">p0</code></td>
+      <td>
+        <code a="z">pZ⁺</code>,
+        <code a="p">pP⁺</code>,<br />
+        <code a="x">pX⁺</code>,
+        <code a="j">pJ⁺</code>,<br />
+        <code a="z">pZ⁻</code>,
+        <code a="p">pP⁻</code>,<br />
+        <code a="x">pX⁻</code>,
+        <code a="j">pJ⁻</code>.
+      </td>
+      <td>
+        <code a="z">z</code>,
+        <code a="p">p</code>,<br />
+        <code a="x">x</code>,
+        <code a="j">j</code>.
+      </td>
+    </tr>
+    <tr class="bg-y">
+      <td>(⊥±p),<br />(p = ±1),<br />(1⋅x + 0⋅y + 1⋅z = ±1).</td>
+      <td><span r="90">płaszczyzna</span>P<sup>+</sup>′</td>
+      <td><code a="ty">pTʸ⁰</code> = <code a="p">pP⁺′</code></td>
+      <td>
+        <code a="m">pM⁺</code>,
+        <code a="z">pZ⁺</code>,<br />
+        <code a="q">pQ⁺</code>,
+        <code a="n">pN⁻</code>,<br />
+        <code a="x">pX⁺</code>,
+        <code a="i">pI⁺</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>P<sup>−</sup>′</td>
+      <td><code a="uy">pUʸ⁰</code> = <code a="p">pP⁻′</code></td>
+      <td>
+        <code a="n">pN⁺</code>,
+        <code a="x">pX⁻</code>,<br />
+        <code a="i">pI⁻</code>,
+        <code a="m">pM⁻</code>,<br />
+        <code a="z">pZ⁻</code>,
+        <code a="q">pQ⁻</code>.
+      </td>
+      <td q="0"></td>
+      <td rowspan="2">(⊥±p),<br />(±p = 0),<br />(±(1⋅x + 0⋅y + 1⋅z) = 0).
+      </td>
+      <td rowspan="2"><span r="90">płaszczyzna</span>P<sup>0</sup></td>
+      <td rowspan="2"><code a="0">p0</code></td>
+      <td rowspan="2">
+        <code a="y">pY⁺</code>,
+        <code a="w">pW⁻</code>,<br />
+        <code a="j">pJ⁻</code>,
+        <code a="v">pV⁺</code>,<br />
+        <code a="y">pY⁻</code>,
+        <code a="w">pW⁺</code>,<br />
+        <code a="j">pJ⁺</code>,
+        <code a="v">pV⁻</code>.
+      </td>
+      <td rowspan="2">
+        <code a="y">y</code>,
+        <code a="w">w</code>,<br />
+        <code a="j">j</code>,
+        <code a="v">v</code>.
+      </td>
+    </tr>
+    <tr class="bg-y">
+      <td>(⊥±p),<br />(p = ±2),<br />(1⋅x + 0⋅y + 1⋅z = ±2).</td>
+      <td><span r="90">płaszczyzna</span>P<sup>+</sup>″</td>
+      <td><code a="p">pP⁺</code></td>
+      <td>
+        <code a="t">pT⁺</code>,
+        <code a="u">pU⁻</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>P<sup>−</sup>″</td>
+      <td><code a="p">pP⁻</code></td>
+      <td>
+        <code a="u">pU⁺</code>,
+        <code a="t">pT⁻</code>.
+      </td>
+      <td q="0"></td>
+    </tr>
+
+    <tr q="0">
+      <td q="0" colspan="13">...</td>
+    </tr>
+    <tr>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td q="0"></td>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>osie</td>
+    </tr>
+    <tr class="bg-x">
+      <td>(⊥±q),<br />(q = ±1),<br />(0⋅x - 1⋅y + 1⋅z = ±1).</td>
+      <td><span r="90">płaszczyzna</span>Q<sup>+</sup>′</td>
+      <td><code a="vx">pVˣ⁰</code> = <code a="q">pQ⁺′</code></td>
+      <td>
+        <code a="n">pN⁻</code>,
+        <code a="p">pP⁺</code>,<br />
+        <code a="z">pZ⁺</code>,
+        <code a="j">pJ⁻</code>,<br />
+        <code a="i">pI⁻</code>,
+        <code a="y">pY⁻</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>Q<sup>−</sup>′</td>
+      <td><code a="ux">pUˣ⁰</code> = <code a="q">pQ⁻′</code></td>
+      <td>
+        <code a="j">pJ⁺</code>,
+        <code a="i">pI⁺</code>,<br />
+        <code a="y">pY⁺</code>,
+        <code a="n">pN⁺</code>,<br />
+        <code a="p">pP⁻</code>,
+        <code a="z">pZ⁻</code>.
+      </td>
+      <td q="0"></td>
+      <td rowspan="2">(⊥±q),<br />(±q = 0),<br />(±(0⋅x - 1⋅y + 1⋅z) = 0).
+      </td>
+      <td rowspan="2"><span r="90">płaszczyzna</span>Q<sup>0</sup></td>
+      <td rowspan="2"><code a="0">p0</code></td>
+      <td rowspan="2">
+        <code a="x">pX⁺</code>,
+        <code a="t">pT⁺</code>,<br />
+        <code a="m">pM⁺</code>,
+        <code a="w">pW⁻</code>,<br />
+        <code a="x">pX⁻</code>,
+        <code a="t">pT⁻</code>,<br />
+        <code a="m">pM⁻</code>,
+        <code a="w">pW⁺</code>.
+      </td>
+      <td rowspan="2">
+        <code a="x">x</code>,
+        <code a="t">t</code>,<br />
+        <code a="m">m</code>,
+        <code a="w">w</code>.
+      </td>
+    </tr>
+    <tr class="bg-x">
+      <td>(⊥±q),<br />(q = ±2),<br />(0⋅x - 1⋅y + 1⋅z = ±2).</td>
+      <td><span r="90">płaszczyzna</span>Q<sup>+</sup>″</td>
+      <td><code a="q">pQ⁺</code></td>
+      <td>
+        <code a="u">pU⁻</code>,
+        <code a="v">pV⁺</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>Q<sup>−</sup>″</td>
+      <td><code a="q">pQ⁻</code></td>
+      <td>
+        <code a="v">pV⁻</code>,
+        <code a="u">pU⁺</code>.
+      </td>
+      <td q="0"></td>
+    </tr>
+    <tr class="bg-x">
+      <td>(⊥±x),<br />(x = ±1),<br />(1⋅x + 0⋅y + 0⋅z = ±1).</td>
+      <td><span r="90">płaszczyzna</span>X<sup>+</sup></td>
+      <td><code a="x">pX⁺</code></td>
+      <td>
+        <code a="i">pI⁺</code>,
+        <code a="t">pT⁺</code>,<br />
+        <code a="p">pP⁺</code>,
+        <code a="u">pU⁻</code>,<br />
+        <code a="n">pN⁻</code>,
+        <code a="w">pW⁺</code>,<br />
+        <code a="j">pJ⁺</code>,
+        <code a="v">pV⁻</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>X<sup>−</sup></td>
+      <td><code a="x">pX⁻</code></td>
+      <td>
+        <code a="n">pN⁺</code>,
+        <code a="w">pW⁻</code>,<br />
+        <code a="j">pJ⁻</code>,
+        <code a="v">pV⁺</code>,<br />
+        <code a="i">pI⁻</code>,
+        <code a="t">pT⁻</code>,<br />
+        <code a="p">pP⁻</code>,
+        <code a="u">pU⁺</code>.
+      </td>
+      <td q="0"></td>
+      <td>(⊥±x),<br />(±x = 0),<br />(±1⋅x + 0⋅y + 0⋅z = 0).</td>
+      <td><span r="90">płaszczyzna</span>X<sup>0</sup></td>
+      <td><code a="0">p0</code></td>
+      <td>
+        <code a="y">pY⁺</code>,
+        <code a="m">pM⁺</code>,<br />
+        <code a="z">pZ⁺</code>,
+        <code a="q">pQ⁺</code>,<br />
+        <code a="y">pY⁻</code>,
+        <code a="m">pM⁻</code>,<br />
+        <code a="z">pZ⁻</code>,
+        <code a="q">pQ⁻</code>.
+      </td>
+      <td>
+        <code a="y">y</code>,
+        <code a="m">m</code>,<br />
+        <code a="z">z</code>,
+        <code a="q">q</code>.
+      </td>
+    </tr>
+    <tr class="bg-x">
+      <td>(⊥±m),<br />(m = ±1),<br />(0⋅x + 1⋅y + 1⋅z = ±1).</td>
+      <td><span r="90">płaszczyzna</span>M<sup>+</sup>′</td>
+      <td><code a="tx">pTˣ⁰</code> = <code a="m">pM⁺′</code></td>
+      <td>
+        <code a="i">pI⁺</code>,
+        <code a="y">pY⁺</code>,<br />
+        <code a="n">pN⁺</code>,
+        <code a="j">pJ⁻</code>,<br />
+        <code a="z">pZ⁺</code>,
+        <code a="p">pP⁺</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>M<sup>−</sup>′</td>
+      <td><code a="wx">pWˣ⁰</code> = <code a="m">pM⁻′</code></td>
+      <td>
+        <code a="j">pJ⁺</code>,
+        <code a="z">pZ⁻</code>,<br />
+        <code a="p">pP⁻</code>,
+        <code a="i">pI⁻</code>,<br />
+        <code a="y">pY⁻</code>,
+        <code a="n">pN⁻</code>.
+      </td>
+      <td q="0"></td>
+      <td rowspan="2">(⊥±m),<br />(±m = 0),<br />(±(0⋅x + 1⋅y + 1⋅z) = 0).
+      </td>
+      <td rowspan="2"><span r="90">płaszczyzna</span>M<sup>0</sup></td>
+      <td rowspan="2"><code a="0">p0</code></td>
+      <td rowspan="2">
+        <code a="x">pX⁺</code>,
+        <code a="v">pV⁻</code>,<br />
+        <code a="q">pQ⁻</code>,
+        <code a="u">pU⁺</code>,<br />
+        <code a="x">pX⁻</code>,
+        <code a="v">pV⁺</code>,<br />
+        <code a="q">pQ⁺</code>,
+        <code a="u">pU⁻</code>.
+      </td>
+      <td rowspan="2">
+        <code a="x">x</code>,
+        <code a="v">v</code>,<br />
+        <code a="q">q</code>,
+        <code a="u">u</code>.
+      </td>
+    </tr>
+    <tr class="bg-x">
+      <td>(⊥±m),<br />(m = ±2),<br />(0⋅x + 1⋅y + 1⋅z = ±2).</td>
+      <td><span r="90">płaszczyzna</span>M<sup>+</sup>″</td>
+      <td><code a="m">pM⁺</code></td>
+      <td>
+        <code a="t">pT⁺</code>,
+        <code a="w">pW⁻</code>.
+      </td>
+      <td><span r="90">płaszczyzna</span>M<sup>−</sup>″</td>
+      <td><code a="m">pM⁻</code></td>
+      <td>
+        <code a="w">pW⁺</code>,
+        <code a="t">pT⁻</code>.
+      </td>
+      <td q="0"></td>
+    </tr>
+
+
+
+    <tr q="0">
+      <td q="0" colspan="13">...</td>
+    </tr>
+    <tr>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td q="0"></td>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>osie</td>
+    </tr>
+    <tr class="bg-t">
+      <td rowspan="2">(⊥±t),<br />(t = ±1),<br />(1⋅x + 1⋅y + 1⋅z = ±1).</td>
+      <td rowspan="2"><span r="90">płaszczyzna</span>T<sup>+</sup></td>
+      <td rowspan="2"><code a="t">pT⁺″</code></td>
+      <td>
+        <code a="x">pX⁺</code>,
+        <code a="y">pY⁺</code>,<br />
+        <code a="z">pZ⁺</code>.
+      </td>
+      <td rowspan="2"><span r="90">płaszczyzna</span>T<sup>−</sup></td>
+      <td rowspan="2"><code a="t">pT⁻″</code></td>
+      <td>
+        <code a="x">pX⁻</code>,
+        <code a="y">pY⁻</code>,<br />
+        <code a="z">pZ⁻</code>.
+      </td>
+      <td rowspan="4" q="0"></td>
+      <td rowspan="4">(⊥±t),<br />(±t = 0),<br />(±(1⋅x + 1⋅y + 1⋅z) = 0).
+      </td>
+      <td rowspan="4"><span r="90">płaszczyzna</span>T<sup>0</sup></td>
+      <td rowspan="4"><code a="0">p0</code></td>
+      <td rowspan="4">
+        <code a="n">pN⁻</code>,
+        <code a="j">pJ⁺</code>,<br />
+        <code a="q">pQ⁻</code>,
+        <code a="n">pN⁺</code>,<br />
+        <code a="j">pJ⁻</code>,
+        <code a="q">pQ⁺</code>.
+      </td>
+      <td rowspan="4">
+        <code a="n">n</code>,
+        <code a="j">j</code>,<br />
+        <code a="q">q</code>.
+      </td>
+    </tr>
+
+    <tr class="bg-t">
+      <td>
+        <code a="x">pX⁺</code>,
+        <code a="v">pV⁻</code>,<br />
+        <code a="y">pY⁺</code>,
+        <code a="w">pW⁻</code>,<br />
+        <code a="z">pZ⁺</code>,
+        <code a="u">pU⁻</code>.
+      </td>
+      <td>
+        <code a="x">pX⁻</code>,
+        <code a="v">pV⁺</code>,<br />
+        <code a="y">pY⁻</code>,
+        <code a="w">pW⁺</code>,<br />
+        <code a="z">pZ⁻</code>,
+        <code a="u">pU⁺</code>.
+      </td>
+    </tr>
+
+    <tr class="bg-t">
+      <td>(⊥±t),<br />(t = ±2),<br />(1⋅x + 1⋅y + 1⋅z = ±2).</td>
+      <td><span r="90">płaszcz.</span>T<sup>+</sup>′</td>
+      <td><code a="t">pT⁺′</code></td>
+      <td>
+        <code a="i">pI⁺</code>,
+        <code a="m">pM⁺</code>,<br />
+        <code a="p">pP⁺</code>.
+      </td>
+      <td><span r="90">płaszcz.</span>T<sup>−</sup>′</td>
+      <td><code a="t">pT⁻′</code></td>
+      <td>
+        <code a="i">pI⁻</code>,
+        <code a="m">pM⁻</code>,<br />
+        <code a="p">pP⁻</code>.
+      </td>
+    </tr>
+
+    <tr class="bg-t">
+      <td>(⊥±t),<br />(t = ±3),<br />(1⋅x + 1⋅y + 1⋅z = ±3).</td>
+      <td><span r="90">płaszcz.</span>T<sup>+</sup>″</td>
+      <td><code a="t">pT⁺</code></td>
+      <td>.</td>
+      <td><span r="90">płaszcz.</span>T<sup>−</sup>″</td>
+      <td><code a="t">pT⁻</code></td>
+      <td>.</td>
+    </tr>
+
+
+    <tr q="0">
+      <td q="0" colspan="13">...</td>
+    </tr>
+    <tr>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td q="0"></td>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>osie</td>
+    </tr>
+    <tr class="bg-u">
+      <td rowspan="2">(⊥±u),<br />(u = ±1),<br />(-1⋅x + 1⋅y - 1⋅z = ±1).</td>
+      <td rowspan="2"><span r="90">płaszczyzna</span>U<sup>+</sup></td>
+      <td rowspan="2"><code a="u">pU⁺″</code></td>
+      <td>
+        <code a="x">pX⁻</code>,
+        <code a="y">pY⁺</code>,<br />
+        <code a="z">pZ⁻</code>.
+      </td>
+
+      <td rowspan="2"><span r="90">płaszczyzna</span>U<sup>−</sup></td>
+      <td rowspan="2"><code a="u">pU⁻″</code></td>
+      <td>
+        <code a="x">pX⁺</code>,
+        <code a="y">pY⁻</code>,<br />
+        <code a="z">pZ⁺</code>.
+      </td>
+
+      <td rowspan="4" q="0"></td>
+      <td rowspan="4">(⊥±u),<br />(±u = 0),<br />(±(-1⋅x + 1⋅y - 1⋅z) = 0).
+      </td>
+      <td rowspan="4"><span r="90">płaszczyzna</span>U<sup>0</sup></td>
+      <td rowspan="4"><code a="0">p0</code></td>
+      <td rowspan="4">
+        <code a="i">pI⁺</code>,
+        <code a="j">pJ⁺</code>,<br />
+        <code a="m">pM⁻</code>,
+        <code a="i">pI⁻</code>,<br />
+        <code a="j">pJ⁻</code>,
+        <code a="m">pM⁺</code>.
+      </td>
+      <td rowspan="4">
+        <code a="i">i</code>,
+        <code a="j">j</code>,<br />
+        <code a="m">m</code>.
+      </td>
+    </tr>
+
+    <tr class="bg-u">
+      <td>
+        <code a="x">pX⁻</code>,
+        <code a="w">pW⁻</code>,<br />
+        <code a="y">pY⁺</code>,
+        <code a="v">pV⁻</code>,<br />
+        <code a="z">pZ⁻</code>,
+        <code a="t">pT⁻</code>.
+      </td>
+
+      <td>
+        <code a="x">pX⁺</code>,
+        <code a="w">pW⁺</code>,<br />
+        <code a="y">pY⁻</code>,
+        <code a="v">pV⁺</code>,<br />
+        <code a="z">pZ⁺</code>,
+        <code a="t">pT⁺</code>.
+      </td>
+    </tr>
+    <tr class="bg-u">
+      <td>(⊥±u),<br />(u = ±2),<br />(-1⋅x + 1⋅y - 1⋅z = ±2).</td>
+      <td><span r="90">płaszcz.</span>U<sup>+</sup>′</td>
+      <td><code a="u">pU⁺′</code></td>
+      <td>
+        <code a="n">pN⁺</code>,
+        <code a="q">pQ⁻</code>,<br />
+        <code a="p">pP⁻</code>.
+      </td>
+      <td><span r="90">płaszcz.</span>U<sup>−</sup>′</td>
+      <td><code a="u">pU⁻′</code></td>
+      <td>
+        <code a="n">pN⁻</code>,
+        <code a="q">pQ⁺</code>,<br />
+        <code a="p">pP⁺</code>.
+      </td>
+    </tr>
+    <tr class="bg-u">
+      <td>(⊥±u),<br />(u = ±3),<br />(-1⋅x + 1⋅y - 1⋅z = ±3).</td>
+      <td><span r="90">płaszcz.</span>U<sup>+</sup>″</td>
+      <td><code a="u">pU⁺</code></td>
+      <td>.</td>
+      <td><span r="90">płaszcz.</span>U<sup>−</sup>″</td>
+      <td><code a="u">pU⁻</code></td>
+      <td>.</td>
+    </tr>
+
+
+
+
+    <tr q="0">
+      <td q="0" colspan="13">...</td>
+    </tr>
+    <tr>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td q="0"></td>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>osie</td>
+    </tr>
+    <tr class="bg-v">
+      <td rowspan="2">(⊥±v),<br />(v = ±1),<br />(-1⋅x - 1⋅y + 1⋅z = ±1).</td>
+      <td rowspan="2"><span r="90">płaszczyzna</span>V<sup>+</sup></td>
+      <td rowspan="2"><code a="v">pV⁺″</code></td>
+      <td>
+        <code a="x">pX⁻</code>,
+        <code a="y">pY⁻</code>,<br />
+        <code a="z">pZ⁺</code>.
+      </td>
+
+      <td rowspan="2"><span r="90">płaszczyzna</span>V<sup>−</sup></td>
+      <td rowspan="2"><code a="v">pV⁻″</code></td>
+
+      <td>
+        <code a="x">pX⁺</code>,
+        <code a="y">pY⁺</code>,<br />
+        <code a="z">pZ⁻</code>.
+      </td>
+
+      <td rowspan="4" q="0"></td>
+      <td rowspan="4">(⊥±v),<br />(±v = 0),<br />(±(-1⋅x - 1⋅y + 1⋅z) = 0).
+      </td>
+      <td rowspan="4"><span r="90">płaszczyzna</span>V<sup>0</sup></td>
+      <td rowspan="4"><code a="0">p0</code></td>
+      <td rowspan="4">
+        <code a="n">pN⁻</code>,
+        <code a="p">pP⁺</code>,<br />
+        <code a="m">pM⁺</code>,
+        <code a="n">pN⁺</code>,<br />
+        <code a="p">pP⁻</code>,
+        <code a="m">pM⁻</code>.
+      </td>
+      <td rowspan="4">
+        <code a="n">n</code>,
+        <code a="p">p</code>,<br />
+        <code a="m">m</code>.
+      </td>
+    </tr>
+
+    <tr class="bg-v">
+      <td>
+        <code a="x">pX⁻</code>,
+        <code a="t">pT⁻</code>,<br />
+        <code a="y">pY⁻</code>,
+        <code a="u">pU⁻</code>,<br />
+        <code a="z">pZ⁺</code>,
+        <code a="w">pW⁻</code>.
+      </td>
+
+      <td>
+        <code a="x">pX⁺</code>,
+        <code a="t">pT⁺</code>,<br />
+        <code a="y">pY⁺</code>,
+        <code a="u">pU⁺</code>,<br />
+        <code a="z">pZ⁻</code>,
+        <code a="w">pW⁺</code>.
+      </td>
+    </tr>
+    <tr class="bg-v">
+      <td>(⊥±v),<br />(v = ±2),<br />(-1⋅x - 1⋅y + 1⋅z = ±2).</td>
+      <td><span r="90">płaszcz.</span>V<sup>+</sup>′</td>
+      <td><code a="v">pV⁺′</code></td>
+      <td>
+        <code a="i">pI⁻</code>,
+        <code a="q">pQ⁺</code>,<br />
+        <code a="j">pJ⁻</code>.
+      </td>
+      <td><span r="90">płaszcz.</span>V<sup>−</sup>′</td>
+      <td><code a="v">pV⁻′</code></td>
+      <td>
+        <code a="i">pI⁺</code>,
+        <code a="q">pQ⁻</code>,<br />
+        <code a="j">pJ⁺</code>.
+      </td>
+    </tr>
+    <tr class="bg-v">
+      <td>(⊥±v),<br />(v = ±3),<br />(-1⋅x - 1⋅y + 1⋅z = ±3).</td>
+      <td><span r="90">płaszcz.</span>V<sup>+</sup>″</td>
+      <td><code a="v">pV⁺</code></td>
+      <td>.</td>
+      <td><span r="90">płaszcz.</span>V<sup>−</sup>″</td>
+      <td><code a="v">pV⁻</code></td>
+      <td>.</td>
+    </tr>
+
+
+    <tr q="0">
+      <td q="0" colspan="13">...</td>
+    </tr>
+    <tr>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td q="0"></td>
+      <td>wzory</td>
+      <td>płasz-<br />czyzna</td>
+      <td>punkt<br />środka</td>
+      <td>punkty obwodu</td>
+      <td>osie</td>
+    </tr>
+    <tr class="bg-w">
+      <td rowspan="2">(⊥±w),<br />(w = ±1),<br />(1⋅x - 1⋅y - 1⋅z = ±1).</td>
+      <td rowspan="2"><span r="90">płaszczyzna</span>W<sup>+</sup></td>
+      <td rowspan="2"><code a="w">pW⁺″</code></td>
+      <td>
+        <code a="x">pX⁺</code>,
+        <code a="y">pY⁻</code>,<br />
+        <code a="z">pZ⁻</code>.
+      </td>
+
+      <td rowspan="2"><span r="90">płaszczyzna</span>W<sup>−</sup></td>
+      <td rowspan="2"><code a="w">pW⁻″</code></td>
+
+      <td>
+        <code a="x">pX⁻</code>,
+        <code a="y">pY⁺</code>,<br />
+        <code a="z">pZ⁺</code>.
+      </td>
+
+      <td rowspan="4" q="0"></td>
+      <td rowspan="4">(⊥±w),<br />(±w = 0),<br />(±(1⋅x - 1⋅y - 1⋅z) = 0).
+      </td>
+      <td rowspan="4"><span r="90">płaszczyzna</span>W<sup>0</sup></td>
+      <td rowspan="4"><code a="0">p0</code></td>
+      <td rowspan="4">
+        <code a="i">pI⁺</code>,
+        <code a="p">pP⁺</code>,<br />
+        <code a="q">pQ⁺</code>,
+        <code a="i">pI⁻</code>,<br />
+        <code a="p">pP⁻</code>,
+        <code a="q">pQ⁻</code>.
+      </td>
+      <td rowspan="4">
+        <code a="i">i</code>,
+        <code a="p">p</code>,<br />
+        <code a="q">q</code>.
+      </td>
+    </tr>
+
+    <tr class="bg-w">
+      <td>
+        <code a="x">pX⁺</code>,
+        <code a="u">pU⁻</code>,<br />
+        <code a="y">pY⁻</code>,
+        <code a="t">pT⁻</code>,<br />
+        <code a="z">pZ⁻</code>,
+        <code a="v">pV⁻</code>.
+      </td>
+
+      <td>
+        <code a="x">pX⁻</code>,
+        <code a="u">pU⁺</code>,<br />
+        <code a="y">pY⁺</code>,
+        <code a="t">pT⁺</code>,<br />
+        <code a="z">pZ⁺</code>,
+        <code a="v">pV⁺</code>.
+      </td>
+    </tr>
+    <tr class="bg-w">
+      <td>(⊥±w),<br />(w = ±2),<br />(1⋅x - 1⋅y - 1⋅z = ±2).</td>
+      <td><span r="90">płaszcz.</span>W<sup>+</sup>′</td>
+      <td><code a="w">pW⁺′</code></td>
+      <td>
+        <code a="n">pN⁻</code>,
+        <code a="m">pM⁻</code>,<br />
+        <code a="j">pJ⁺</code>.
+      </td>
+      <td><span r="90">płaszcz.</span>W<sup>−</sup>′</td>
+      <td><code a="w">pW⁻′</code></td>
+      <td>
+        <code a="n">pN⁺</code>,
+        <code a="m">pM⁺</code>,<br />
+        <code a="j">pJ⁻</code>.
+      </td>
+    </tr>
+    <tr class="bg-w">
+      <td>(⊥±w),<br />(w = ±3),<br />(1⋅x - 1⋅y - 1⋅z = ±3).</td>
+      <td><span r="90">płaszcz.</span>W<sup>+</sup>″</td>
+      <td><code a="w">pW⁺</code></td>
+      <td>.</td>
+      <td><span r="90">płaszcz.</span>W<sup>−</sup>″</td>
+      <td><code a="w">pW⁻</code></td>
+      <td>.</td>
+    </tr>
+    <tr q="0">
+      <td q="0" colspan="13">...</td>
+    </tr>
+  </table>
+  <br />
+
+</body>
+
+</html>

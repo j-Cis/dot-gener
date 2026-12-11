@@ -55,7 +55,10 @@ export function odwroc( obrot: number, odchylenie: number ): readonly [ obrot: n
 	return [ o > 180 ? o - 360 : o, -odchylenie ];
 }
 
-/** Widok na start: ⊥u z przodu — rzut izometryczny z tej samej strony co domyślny widok Desmos 3D. */
-const START = widokNaOs( "u", false );
+/**
+ * Widok na start: ⊥u z tyłu — kamera od strony (1, −1, 1), czyli końca „−” osi u. To rzut izometryczny z tej samej
+ * strony co domyślny widok Desmos 3D.
+ */
+const START = widokNaOs( "u", true );
 
 export const NAWIGACJA_DOMYSLNA: Nawigacja3D = { obrot: START[0], odchylenie: START[1], rotacja: 0, zoom: 0, rzut: 1 };

@@ -1,0 +1,36 @@
+// @project-metadata
+// Path: site/client/elementy-3d/punkty/dane.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import type { NazwaPunktu } from "@/site/common/geom3d/punkty-szescianu.ts";
+
+/** Grupa w menu punktów: [tytuł, punkty po kolei]. */
+export type GrupaPunktow = readonly [ tytul: string, punkty: readonly NazwaPunktu[] ];
+
+/** Grupy menu — jak kolumny i wiersze pierwszej tabeli z ściany.html. Każdy punkt jest w dokładnie jednej grupie. */
+export const GRUPY_PUNKTOW: readonly GrupaPunktow[] = [
+	[ "Środek", [ "p0" ] ],
+	[ "Wierzchołki ośmiościanu (środki ścian sześcianu)", [ "pZ⁺", "pZ⁻", "pY⁺", "pY⁻", "pX⁺", "pX⁻" ] ],
+	[ "Wierzchołki sześcianu", [ "pW⁺", "pW⁻", "pV⁺", "pV⁻", "pU⁺", "pU⁻", "pT⁺", "pT⁻" ] ],
+	[ "Środki ścian ośmiościanu (″, ±1/3)", [ "pW⁺″", "pW⁻″", "pV⁺″", "pV⁻″", "pU⁺″", "pU⁻″", "pT⁺″", "pT⁻″" ] ],
+	[ "Środki cięć (′, ±2/3)", [ "pW⁺′", "pW⁻′", "pV⁺′", "pV⁻′", "pU⁺′", "pU⁻′", "pT⁺′", "pT⁻′" ] ],
+	[ "Środki krawędzi sześcianu", [ "pP⁺", "pP⁻", "pQ⁺", "pQ⁻", "pM⁺", "pM⁻", "pN⁺", "pN⁻", "pI⁺", "pI⁻", "pJ⁺", "pJ⁻" ] ],
+	[ "Punkty ᶻ (z = 1, 0, −1)", [ "pWᶻ⁺", "pVᶻ⁺", "pUᶻ⁺", "pTᶻ⁺", "pWᶻ⁰", "pVᶻ⁰", "pUᶻ⁰", "pTᶻ⁰", "pWᶻ⁻", "pVᶻ⁻", "pUᶻ⁻", "pTᶻ⁻" ] ],
+	[ "Punkty ʸ (y = 1, 0, −1)", [ "pWʸ⁺", "pVʸ⁺", "pUʸ⁺", "pTʸ⁺", "pWʸ⁰", "pVʸ⁰", "pUʸ⁰", "pTʸ⁰", "pWʸ⁻", "pVʸ⁻", "pUʸ⁻", "pTʸ⁻" ] ],
+	[ "Punkty ˣ (x = 1, 0, −1)", [ "pWˣ⁺", "pVˣ⁺", "pUˣ⁺", "pTˣ⁺", "pWˣ⁰", "pVˣ⁰", "pUˣ⁰", "pTˣ⁰", "pWˣ⁻", "pVˣ⁻", "pUˣ⁻", "pTˣ⁻" ] ],
+];
+
+/**
+ * Promień kuli punktu w jednostkach osi: na start, najmniejszy, największy i krok suwaka. Największy jest mniejszy
+ * od połowy najmniejszej odległości między punktami (0.41 dla sześcianu ±1), więc kule się nie stykają.
+ */
+export const WIELKOSC_PUNKTU = [ 0.08, 0.03, 0.2, 0.01 ] as const satisfies readonly [ start: number, min: number, max: number, krok: number ];
+
+/** Obrys kuli: o ile większy od kuli i jaki ma kolor — żeby ciemne punkty (np. p0) były widoczne na ciemnym tle. */
+export const SKALA_OBRYSU = 1.3;
+export const KOLOR_OBRYSU = "#e6e6ee";
+
+/** O ile pikseli nad punktem stoi jego nazwa. */
+export const NAZWA_NAD_PUNKTEM = 26;

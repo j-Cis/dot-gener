@@ -9,7 +9,7 @@ import type { Object3D } from "three";
 import { island } from "@/web/island.ts";
 import { ELEMENTY_3D, type KluczElementu3D } from "@/site/client/registries/for-island-3d.ts";
 import { dziedzinaSymetryczna } from "@/site/client/scena-3d/dziedzina.ts";
-import type { PolaczenieZeScena } from "@/site/client/scena-3d/element-sceny.ts";
+import type { NapisElementu, PolaczenieZeScena } from "@/site/client/scena-3d/element-sceny.ts";
 import { type Nawigacja3D, NAWIGACJA_DOMYSLNA, odwroc, widokNaOs, ZAKRESY } from "@/site/client/scena-3d/nawigacja.ts";
 import { type Scena3D, utworzScene } from "@/site/client/scena-3d/scena.ts";
 import { USTAWIENIA_DOMYSLNE } from "@/site/client/scena-3d/ustawienia.ts";
@@ -98,10 +98,11 @@ export default island(
 		};
 
 		/**
-		 * Obiekty elementów i ich połączenia ze sceną. Elementy (dzieci w panelu) wstawiają obiekty w swoich efektach,
-		 * a te działają przed efektem wyspy, który tworzy scenę — dlatego obiekty czekają tu, aż scena powstanie.
+		 * Obiekty i napisy elementów oraz ich połączenia ze sceną. Elementy (dzieci w panelu) wstawiają je w swoich
+		 * efektach, a te działają przed efektem wyspy, który tworzy scenę — dlatego czekają tu, aż scena powstanie.
 		 */
 		const obiekty = useRef( new Map<KluczElementu3D, Object3D>() );
+		const napisyElementow = useRef( new Map<KluczElementu3D, readonly NapisElementu[]>() );
 		const polaczenia = useRef( new Map<KluczElementu3D, PolaczenieZeScena>() );
 		const polaczenie = ( k: KluczElementu3D ): PolaczenieZeScena => {
 			let p = polaczenia.current.get( k );
@@ -114,6 +115,12 @@ export default island(
 						zaplanuj();
 					},
 					odswiez: zaplanuj,
+					napisy: ( lista ) => {
+						if ( lista === null ) napisyElementow.current.delete( k );
+						else napisyElementow.current.set( k, lista );
+						scena.current?.ustawNapisy( k, lista );
+						zaplanuj();
+					},
 				};
 				polaczenia.current.set( k, p );
 			}
@@ -126,6 +133,7 @@ export default island(
 			const s = utworzScene<KluczElementu3D>( p, n );
 			scena.current = s;
 			for ( const [ k, o ] of obiekty.current ) s.ustawElement( k, o );
+			for ( const [ k, l ] of napisyElementow.current ) s.ustawNapisy( k, l );
 			const ro = new ResizeObserver( () => {
 				s.rozmiar( el.clientWidth, el.clientHeight, globalThis.devicePixelRatio || 1 );
 				rysuj(); // od razu, w tej samej klatce co zmiana rozmiaru — bez mignięcia pustego płótna
@@ -205,7 +213,7 @@ export default island(
 								return (
 									<section key={k} class="kanwa3d-sekcja">
 										<h3 class="kanwa3d-sekcja-tytul">{tytul}</h3>
-										<Element scena={polaczenie( k )} />
+										<Element scena={polaczenie( k )} dziedzina={dziedzina} />
 									</section>
 								);
 							} )}
