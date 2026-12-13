@@ -1,4 +1,16 @@
 {
-	"js/ts.experimental.useTsgo": false,
+	"deno.enable": true,
+	"deno.lint": true,
+	"deno.config": "./deno.json",
+	"js/ts.experimental.useTsgo": true,
+	"files.associations": {
+		"deno.json": "jsonc"
+	},
+	"[javascript]": {
+		"editor.defaultFormatter": "denoland.vscode-deno"
+	},
+	"[typescript]": {
+		"editor.defaultFormatter": "denoland.vscode-deno"
+	},
 	"diffEditor.renderSideBySide": false
 }

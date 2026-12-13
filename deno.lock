@@ -2,17 +2,17 @@
   "version": "5",
   "specifiers": {
     "jsr:@deno/loader@0.5": "0.5.0",
-    "jsr:@hono/hono@^4.13.19": "4.13.19",
+    "jsr:@hono/hono@^5.0.2": "5.0.2",
     "jsr:@std/assert@1": "1.0.19",
-    "jsr:@std/encoding@^1.0.10": "1.0.10",
+    "jsr:@std/encoding@^1.0.10": "1.0.11",
     "jsr:@std/internal@^1.0.12": "1.0.14"
   },
   "jsr": {
     "@deno/loader@0.5.0": {
       "integrity": "a6d94408de5e6bacac404f8f6963c8b8cc278cfd1a878aa2f06b34a083d6bfee"
     },
-    "@hono/hono@4.13.19": {
-      "integrity": "48cf710caf2fbd59e09bb9268400ed6949a4bd8e39e9afb8060111283442c9b3"
+    "@hono/hono@5.0.2": {
+      "integrity": "f1e8168d30520e6750f60ae3fe0acf8a03a3789a1b05b289da67d359f808b1b6"
     },
     "@std/assert@1.0.19": {
       "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
@@ -23,11 +23,15 @@
     "@std/encoding@1.0.10": {
       "integrity": "8783c6384a2d13abd5e9e87a7ae0520a30e9f56aeeaa3bdf910a3eaaf5c811a1"
     },
+    "@std/encoding@1.0.11": {
+      "integrity": "e7cef2f0b3153bccc17431e7c864a1de03a4b6d9647389c43e08aaa775d37385"
+    },
     "@std/internal@1.0.14": {
       "integrity": "291516b3d4c35024d6ffbc0a9df5bf4c64116e05b50012cf846710152d2ffdf7"
     }
   },
   "redirects": {
+    "https://esm.sh/@types/three@~0.187.0/index.d.ts": "https://esm.sh/@types/three@0.187.0/index.d.ts",
     "https://esm.sh/highlight.js/private": "https://esm.sh/highlight.js@11.12.0/private",
     "https://esm.sh/preact@%3E=10%20||%20%3E=%2011.0.0-0?target=denonext": "https://esm.sh/preact@11.2.0?target=denonext"
   },
@@ -66,7 +70,7 @@
   "workspace": {
     "dependencies": [
       "jsr:@deno/loader@0.5",
-      "jsr:@hono/hono@^4.13.19",
+      "jsr:@hono/hono@^5.0.2",
       "jsr:@std/assert@1",
       "jsr:@std/encoding@^1.0.10"
     ]

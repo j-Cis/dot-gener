@@ -21,11 +21,13 @@ const KOLOR_PUDLA = "#8a8b98";
 /** Krycie krawędzi pudła — to samo mają krawędzie ośmiościanu z punktów ścianowych. */
 const KRYCIE_PUDLA = 0.7;
 const KOLOR_SIATKI = "#3a3c4a";
-/** Kolor przekątnych u, v, w — delikatny szary. */
+/** Kolor kresek-cięć przez wierzchołki pudła (przekątnych ścian) — delikatny szary. */
 const KOLOR_PRZEKATNYCH = "#9a9cab";
+/** Kolory osi u, v, w — jak emoji z oznaczeń: ⬜ biały, 🟫 brązowy, 🟨 żółty (te same co punkty pU, pV, pW). */
+const KOLORY_UVW = { u: "#dedede", v: "#9b5e3b", w: "#e0b329" } as const satisfies { readonly [N in "u" | "v" | "w"]: string };
 /**
- * Kolory osi przez środki krawędzi (osie.md): odcienie koloru osi układu, przy której leżą — jaśniejszy dla sumy
- * (i = x + y, m = y + z, p = z + x), ciemniejszy dla różnicy (j = x − z, n = y − x, q = z − y).
+ * Kolory osi przez środki krawędzi (osie.md): odcienie koloru osi układu, do której są prostopadłe — i, j ⊥ x
+ * (czerwone), m, n ⊥ y (zielone), p, q ⊥ z (niebieskie); jaśniejszy dla i, m, p, ciemniejszy dla j, n, q.
  */
 const KOLORY_KRAWEDZIOWYCH = {
 	i: "#e07b77",
@@ -46,9 +48,9 @@ export type Przekatna = readonly [ nazwa: NazwaOsi, kierunek: Wektor3, kolor: st
 /** Wygląd delikatnych osi (wszystkie z puli osie.ts poza x, y, z): [kolor, krycie]. Przekątna t jest wyraźniejsza. */
 const WYGLAD_PRZEKATNYCH: { readonly [N in Exclude<NazwaOsi, "x" | "y" | "z">]: readonly [ kolor: string, krycie: number ] } = {
 	t: [ KOLOR_T, 0.8 ],
-	u: [ KOLOR_PRZEKATNYCH, 0.35 ],
-	v: [ KOLOR_PRZEKATNYCH, 0.35 ],
-	w: [ KOLOR_PRZEKATNYCH, 0.35 ],
+	u: [ KOLORY_UVW.u, 0.35 ],
+	v: [ KOLORY_UVW.v, 0.35 ],
+	w: [ KOLORY_UVW.w, 0.35 ],
 	i: [ KOLORY_KRAWEDZIOWYCH.i, 0.3 ],
 	j: [ KOLORY_KRAWEDZIOWYCH.j, 0.3 ],
 	m: [ KOLORY_KRAWEDZIOWYCH.m, 0.3 ],
@@ -59,7 +61,7 @@ const WYGLAD_PRZEKATNYCH: { readonly [N in Exclude<NazwaOsi, "x" | "y" | "z">]: 
 
 /**
  * Delikatne osie przez początek układu (pula w osie.ts): przekątne pudła t, u, v, w i — parami, w płaszczyznach
- * układu — kierunki przekątnych ścian: i, n w XY, j, p w XZ, m, q w YZ. Każda prosta biegnie w obie strony;
+ * układu — kierunki przekątnych ścian: p, q w XY, m, n w XZ, i, j w YZ. Każda prosta biegnie w obie strony;
  * nazwa stoi przy końcu „+” (v = [−1, −1, 1] to ta sama prosta co [1, 1, −1]).
  */
 export const PRZEKATNE: readonly Przekatna[] = ( Object.keys( WYGLAD_PRZEKATNYCH ) as (keyof typeof WYGLAD_PRZEKATNYCH)[] ).map( ( n ) => [
@@ -89,8 +91,8 @@ function pudlo( [ [ x0, x1 ], [ y0, y1 ], [ z0, z1 ] ]: Dziedzina ): Odcinki {
 }
 
 /**
- * Krycie cienkich kresek-cięć pudła. Kreski przez połowy krawędzi są szare (KOLOR_POLOW), kreski przez wierzchołki
- * mają kolor osi u, v, w.
+ * Krycie cienkich kresek-cięć pudła. Kreski przez połowy krawędzi (KOLOR_POLOW) i kreski przez wierzchołki
+ * (KOLOR_PRZEKATNYCH) są szare.
  */
 const KRYCIE_CIEC = 0.25;
 
@@ -98,7 +100,7 @@ const polowa = ( [ a, b ]: Przedzial ): number => ( a + b ) / 2;
 
 /**
  * 24 kreski łączące połowy krawędzi pudła. Przy każdym z 8 wierzchołków schodzą się 3 krawędzie; ich połowy łączymy
- * w trójkąt (np. przy pT⁺: pI⁺, pM⁺, pP⁺). To cięcia pudła płaszczyznami T±², U±², V±², W±² (środki pA±′).
+ * w trójkąt (np. przy pT⁺: pI⁺, pN⁺, pP⁺). To cięcia pudła płaszczyznami T±², U±², V±², W±² (środki pA±′).
  * Każda kreska leży na ścianie pudła, a 4 kreski jednej ściany tworzą kwadrat wpisany w tę ścianę.
  */
 function polowyKrawedzi( [ x, y, z ]: Dziedzina ): Odcinki {

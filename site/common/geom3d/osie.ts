@@ -13,9 +13,9 @@ import { iloczynSkalarny, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
  * - x, y, z — osie przez środki ścian sześcianu (osie układu);
  * - t, u, v, w — osie przez wierzchołki sześcianu; ich końce „+” to wierzchołki czworościanu foremnego
  *   (suma równa 0, każda para pod kątem 109.47°);
- * - i, j, m, n, p, q — osie przez środki krawędzi, po dwie przy każdej osi układu: i = x + y, j = x − z (przy x),
- *   m = y + z, n = y − x (przy y), p = z + x, q = z − y (przy z). W każdej płaszczyźnie układu leży jedna para:
- *   i, n w XY, j, p w XZ, m, q w YZ; n, j, q to i, p, m obrócone o +90° (reguła prawej dłoni) wokół z, y i x.
+ * - i, j, m, n, p, q — osie przez środki krawędzi sześcianu, parami prostopadłe do osi układu: i, j ⊥ x
+ *   (w płaszczyźnie YZ), m, n ⊥ y (w XZ), p, q ⊥ z (w XY). Ich punkt pA⁺ to środek krawędzi równoległej do tej
+ *   osi układu, np. pI⁺ = (0, 1, 1) — środek krawędzi od pW⁻ do pT⁺.
  */
 export const OSIE = {
 	v: [ -1, -1, 1 ],
@@ -25,12 +25,12 @@ export const OSIE = {
 	z: [ 0, 0, 1 ], // -90, 90
 	u: [ -1, 1, -1 ],
 	w: [ 1, -1, -1 ],
-	i: [ 1, 1, 0 ],
-	j: [ 1, 0, -1 ],
-	m: [ 0, 1, 1 ],
-	n: [ -1, 1, 0 ],
-	p: [ 1, 0, 1 ],
-	q: [ 0, -1, 1 ],
+	i: [ 0, 1, 1 ],
+	j: [ 0, 1, -1 ],
+	m: [ -1, 0, 1 ],
+	n: [ 1, 0, 1 ],
+	p: [ 1, 1, 0 ],
+	q: [ -1, 1, 0 ],
 } as const satisfies Readonly<Record<string, Wektor3>>;
 
 export type NazwaOsi = keyof typeof OSIE;
