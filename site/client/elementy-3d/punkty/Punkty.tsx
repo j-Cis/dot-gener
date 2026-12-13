@@ -18,7 +18,7 @@ import WyborPunktow from "@/site/client/elementy-3d/punkty/WyborPunktow.tsx";
  * Element sceny „punkty”: wybrane w menu (WyborPunktow) punkty z tabeli ściany.html jako duże kule w swoich kolorach,
  * z nazwami na znacznikach w tych samych kolorach. Tabela opisuje sześcian (±1, ±1, ±1); na scenie tym sześcianem
  * jest pudło kanwy — tak jak dla kresek-cięć i ośmiościanu (obiekty-dziedziny.ts) — więc np. pX⁺ leży w środku
- * ściany pudła, a pT⁺ w jego wierzchołku.
+ * ściany pudła, a pE⁺ w jego wierzchołku.
  */
 
 /** Współrzędna z tabeli (−1 … 1) na przedziale osi: −1 → początek, 0 → środek, 1 → koniec. */

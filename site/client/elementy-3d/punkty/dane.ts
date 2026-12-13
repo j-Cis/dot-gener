@@ -13,8 +13,8 @@ export type GrupaPunktow = readonly [ tytul: string, punkty: readonly NazwaPunkt
 export const GRUPY_PUNKTOW: readonly GrupaPunktow[] = [
 	[ "Środek", [ "p0" ] ],
 	[ "Wierzchołki ośmiościanu (środki ścian sześcianu)", [ "pZ⁺", "pZ⁻", "pY⁺", "pY⁻", "pX⁺", "pX⁻" ] ],
-	[ "Wierzchołki sześcianu", [ "pW⁺", "pW⁻", "pV⁺", "pV⁻", "pU⁺", "pU⁻", "pT⁺", "pT⁻" ] ],
-	[ "Środki ścian ośmiościanu (±1/3)", [ "pR⁺", "pR⁻", "pK⁺", "pK⁻", "pG⁺", "pG⁻", "pE⁺", "pE⁻" ] ],
+	[ "Wierzchołki sześcianu", [ "pR⁺", "pR⁻", "pK⁺", "pK⁻", "pG⁺", "pG⁻", "pE⁺", "pE⁻" ] ],
+	[ "Środki ścian ośmiościanu (±1/3)", [ "pW⁺", "pW⁻", "pV⁺", "pV⁻", "pU⁺", "pU⁻", "pT⁺", "pT⁻" ] ],
 	[ "Środki ścian ścięć/faz (±2/3)", [ "pS⁺", "pS⁻", "pL⁺", "pL⁻", "pH⁺", "pH⁻", "pF⁺", "pF⁻" ] ],
 	[ "Środki krawędzi sześcianu", [ "pP⁺", "pP⁻", "pQ⁺", "pQ⁻", "pM⁺", "pM⁻", "pN⁺", "pN⁻", "pI⁺", "pI⁻", "pJ⁺", "pJ⁻" ] ],
 	[ "Punkty ᶻ (z = 1, 0, −1)", [ "pWᶻ⁺", "pVᶻ⁺", "pUᶻ⁺", "pTᶻ⁺", "pWᶻ⁰", "pVᶻ⁰", "pUᶻ⁰", "pTᶻ⁰", "pWᶻ⁻", "pVᶻ⁻", "pUᶻ⁻", "pTᶻ⁻" ] ],

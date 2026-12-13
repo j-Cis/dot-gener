@@ -9,13 +9,13 @@ import { iloczynSkalarny, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
 /**
  * Pula 13 osi przez początek układu i 13 płaszczyzn do nich prostopadłych (⊥x … ⊥q). Oś to cała prosta
  * (−∞ … 0 … +∞); kierunek podany tu wskazuje jej koniec „+” (punkt pA⁺ sześcianu o wierzchołkach (±1, ±1, ±1)),
- * przy którym stoi nazwa; koniec „−” to pA⁻ = −pA⁺.
+ * przy którym stoi nazwa; koniec „−” to pA⁻ = −pA⁺. Wyjątek: końce t, u, v, w to wierzchołki pE±, pG±, pK±, pR±.
  * - x, y, z — osie przez środki ścian sześcianu (osie układu);
  * - t, u, v, w — osie przez wierzchołki sześcianu; ich końce „+” to wierzchołki czworościanu foremnego
  *   (suma równa 0, każda para pod kątem 109.47°);
  * - i, j, m, n, p, q — osie przez środki krawędzi sześcianu, parami prostopadłe do osi układu: i, j ⊥ x
  *   (w płaszczyźnie YZ), m, n ⊥ y (w XZ), p, q ⊥ z (w XY). Ich punkt pA⁺ to środek krawędzi równoległej do tej
- *   osi układu, np. pI⁺ = (0, 1, 1) — środek krawędzi od pW⁻ do pT⁺.
+ *   osi układu, np. pI⁺ = (0, 1, 1) — środek krawędzi od pR⁻ do pE⁺.
  */
 export const OSIE = {
 	v: [ -1, -1, 1 ],
