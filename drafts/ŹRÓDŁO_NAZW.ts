@@ -1,6 +1,6 @@
 // ./playground.ts
 
-import { HeapPoints, HeapSegments, HeapSymbols } from "$CoreHeap$/impl.ts";
+//import { HeapPoints, HeapSegments, HeapSymbols } from "$CoreHeap$/impl.ts";
 
 /**
  * Klucze: symbole z etykietami (etykieta = tekst w `Symbol(…)`).

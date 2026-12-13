@@ -8,8 +8,8 @@ import type { NazwaOsi } from "@/site/common/geom3d/osie.ts";
 import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
 
 /**
- * Rodzina punktu: środek („0”), oś z puli (osie.ts) albo oś wierzchołkowa przy osi układu (np. „tz” dla pTᶻ⁺, pTᶻ⁰,
- * pTᶻ⁻). Od rodziny zależy kolor punktu (ściany.html).
+ * Rodzina punktu: środek („0”), oś z puli (osie.ts) albo oś wierzchołkowa przy osi układu (odcienie „tz” … „wx” z tabeli
+ * ściany.html; teraz żaden punkt ich nie używa). Od rodziny zależy kolor punktu — jak emoji w drafts/ŹRÓDŁO_NAZW.ts.
  */
 export type RodzinaPunktu = "0" | NazwaOsi | `${"t" | "u" | "v" | "w"}${"x" | "y" | "z"}`;
 
@@ -19,9 +19,11 @@ export type RodzinaPunktu = "0" | NazwaOsi | `${"t" | "u" | "v" | "w"}${"x" | "y
  * nazwa → [współrzędne, rodzina, druga nazwa]. Druga nazwa stoi przy punktach, które w tabeli mają dwie nazwy
  * (np. pTᶻ⁰ = pP⁺′); pozostałe mają null.
  *
- * Reguła dla punktów ᶻ, ʸ, ˣ (sprawdzona na całej tabeli): pAᶻ⁺ = (A⁺ₓ/2, A⁺ᵧ/2, 1), pAᶻ⁰ = (A⁺ₓ/2, A⁺ᵧ/2, 0),
- * pAᶻ⁻ = −pAᶻ⁺, gdzie A⁺ to wierzchołek na końcu „+” osi a: pE⁺ dla pTᶻ, pG⁺ dla pUᶻ, pK⁺ dla pVᶻ, pR⁺ dla pWᶻ;
- * tak samo dla ʸ i ˣ.
+ * Punkty ᶻ, ʸ, ˣ — nazwy z drafts/ŹRÓDŁO_NAZW.ts:
+ * - pTᵃ⁰, pUᵃ⁰, pVᵃ⁰, pWᵃ⁰ — środki krawędzi ośmiościanu, na ścianie T⁺, U⁺, V⁺, W⁺; ᵃ to oś, na której punkt ma 0
+ *   (np. pTᶻ⁰ = (1/2, 1/2, 0), w połowie drogi od p0 do pP⁺); kolor ściany ośmiościanu;
+ * - pFᵃ±, pHᵃ±, pLᵃ±, pSᵃ± — środki krawędzi faz przy wierzchołkach pE±, pG±, pK±, pR±; ᵃ to oś ścianki sześcianu, na
+ *   której leży krawędź, a znak to znak fazy (np. pSᶻ⁺ = (1/2, −1/2, −1), w połowie drogi od pR⁺ do pZ⁻); kolor osi ᵃ.
  */
 export const PUNKTY_SZESCIANU = {
 	p0: [ [ 0, 0, 0 ], "0", null ],
@@ -67,42 +69,42 @@ export const PUNKTY_SZESCIANU = {
 	"pQ⁻": [ [ 1, -1, 0 ], "q", null ],
 	"pN⁻": [ [ -1, 0, -1 ], "n", null ],
 	"pJ⁻": [ [ 0, -1, 1 ], "j", null ],
-	"pWᶻ⁺": [ [ 1 / 2, -1 / 2, 1 ], "wz", null ],
-	"pVᶻ⁺": [ [ -1 / 2, -1 / 2, 1 ], "vz", null ],
-	"pUᶻ⁺": [ [ -1 / 2, 1 / 2, 1 ], "uz", null ],
-	"pTᶻ⁺": [ [ 1 / 2, 1 / 2, 1 ], "tz", null ],
-	"pWᶻ⁰": [ [ 1 / 2, -1 / 2, 0 ], "wz", "pQ⁻′" ],
-	"pVᶻ⁰": [ [ -1 / 2, -1 / 2, 0 ], "vz", "pP⁻′" ],
-	"pUᶻ⁰": [ [ -1 / 2, 1 / 2, 0 ], "uz", "pQ⁺′" ],
-	"pTᶻ⁰": [ [ 1 / 2, 1 / 2, 0 ], "tz", "pP⁺′" ],
-	"pWᶻ⁻": [ [ -1 / 2, 1 / 2, -1 ], "wz", null ],
-	"pVᶻ⁻": [ [ 1 / 2, 1 / 2, -1 ], "vz", null ],
-	"pUᶻ⁻": [ [ 1 / 2, -1 / 2, -1 ], "uz", null ],
-	"pTᶻ⁻": [ [ -1 / 2, -1 / 2, -1 ], "tz", null ],
-	"pWʸ⁺": [ [ 1 / 2, 1, -1 / 2 ], "wy", null ],
-	"pVʸ⁺": [ [ -1 / 2, 1, 1 / 2 ], "vy", null ],
-	"pUʸ⁺": [ [ -1 / 2, 1, -1 / 2 ], "uy", null ],
-	"pTʸ⁺": [ [ 1 / 2, 1, 1 / 2 ], "ty", null ],
-	"pWʸ⁰": [ [ 1 / 2, 0, -1 / 2 ], "wy", "pM⁻′" ],
-	"pVʸ⁰": [ [ -1 / 2, 0, 1 / 2 ], "vy", "pM⁺′" ],
-	"pUʸ⁰": [ [ -1 / 2, 0, -1 / 2 ], "uy", "pN⁻′" ],
-	"pTʸ⁰": [ [ 1 / 2, 0, 1 / 2 ], "ty", "pN⁺′" ],
-	"pWʸ⁻": [ [ -1 / 2, -1, 1 / 2 ], "wy", null ],
-	"pVʸ⁻": [ [ 1 / 2, -1, -1 / 2 ], "vy", null ],
-	"pUʸ⁻": [ [ 1 / 2, -1, 1 / 2 ], "uy", null ],
-	"pTʸ⁻": [ [ -1 / 2, -1, -1 / 2 ], "ty", null ],
-	"pWˣ⁺": [ [ 1, -1 / 2, -1 / 2 ], "wx", null ],
-	"pVˣ⁺": [ [ 1, -1 / 2, 1 / 2 ], "vx", null ],
-	"pUˣ⁺": [ [ 1, 1 / 2, -1 / 2 ], "ux", null ],
-	"pTˣ⁺": [ [ 1, 1 / 2, 1 / 2 ], "tx", null ],
-	"pWˣ⁰": [ [ 0, -1 / 2, -1 / 2 ], "wx", "pI⁻′" ],
-	"pVˣ⁰": [ [ 0, -1 / 2, 1 / 2 ], "vx", "pJ⁻′" ],
-	"pUˣ⁰": [ [ 0, 1 / 2, -1 / 2 ], "ux", "pJ⁺′" ],
-	"pTˣ⁰": [ [ 0, 1 / 2, 1 / 2 ], "tx", "pI⁺′" ],
-	"pWˣ⁻": [ [ -1, 1 / 2, 1 / 2 ], "wx", null ],
-	"pVˣ⁻": [ [ -1, 1 / 2, -1 / 2 ], "vx", null ],
-	"pUˣ⁻": [ [ -1, -1 / 2, 1 / 2 ], "ux", null ],
-	"pTˣ⁻": [ [ -1, -1 / 2, -1 / 2 ], "tx", null ],
+	"pWˣ⁰": [ [ 0, -1 / 2, -1 / 2 ], "w", "pI⁻′" ],
+	"pWʸ⁰": [ [ 1 / 2, 0, -1 / 2 ], "w", "pM⁻′" ],
+	"pWᶻ⁰": [ [ 1 / 2, -1 / 2, 0 ], "w", "pQ⁻′" ],
+	"pVˣ⁰": [ [ 0, -1 / 2, 1 / 2 ], "v", "pJ⁻′" ],
+	"pVʸ⁰": [ [ -1 / 2, 0, 1 / 2 ], "v", "pM⁺′" ],
+	"pVᶻ⁰": [ [ -1 / 2, -1 / 2, 0 ], "v", "pP⁻′" ],
+	"pUˣ⁰": [ [ 0, 1 / 2, -1 / 2 ], "u", "pJ⁺′" ],
+	"pUʸ⁰": [ [ -1 / 2, 0, -1 / 2 ], "u", "pN⁻′" ],
+	"pUᶻ⁰": [ [ -1 / 2, 1 / 2, 0 ], "u", "pQ⁺′" ],
+	"pTˣ⁰": [ [ 0, 1 / 2, 1 / 2 ], "t", "pI⁺′" ],
+	"pTʸ⁰": [ [ 1 / 2, 0, 1 / 2 ], "t", "pN⁺′" ],
+	"pTᶻ⁰": [ [ 1 / 2, 1 / 2, 0 ], "t", "pP⁺′" ],
+	"pSᶻ⁺": [ [ 1 / 2, -1 / 2, -1 ], "z", null ],
+	"pSʸ⁺": [ [ 1 / 2, -1, -1 / 2 ], "y", null ],
+	"pSˣ⁺": [ [ 1, -1 / 2, -1 / 2 ], "x", null ],
+	"pSᶻ⁻": [ [ -1 / 2, 1 / 2, 1 ], "z", null ],
+	"pSʸ⁻": [ [ -1 / 2, 1, 1 / 2 ], "y", null ],
+	"pSˣ⁻": [ [ -1, 1 / 2, 1 / 2 ], "x", null ],
+	"pLᶻ⁺": [ [ -1 / 2, -1 / 2, 1 ], "z", null ],
+	"pLʸ⁺": [ [ -1 / 2, -1, 1 / 2 ], "y", null ],
+	"pLˣ⁺": [ [ -1, -1 / 2, 1 / 2 ], "x", null ],
+	"pLᶻ⁻": [ [ 1 / 2, 1 / 2, -1 ], "z", null ],
+	"pLʸ⁻": [ [ 1 / 2, 1, -1 / 2 ], "y", null ],
+	"pLˣ⁻": [ [ 1, 1 / 2, -1 / 2 ], "x", null ],
+	"pHᶻ⁺": [ [ -1 / 2, 1 / 2, -1 ], "z", null ],
+	"pHʸ⁺": [ [ -1 / 2, 1, -1 / 2 ], "y", null ],
+	"pHˣ⁺": [ [ -1, 1 / 2, -1 / 2 ], "x", null ],
+	"pHᶻ⁻": [ [ 1 / 2, -1 / 2, 1 ], "z", null ],
+	"pHʸ⁻": [ [ 1 / 2, -1, 1 / 2 ], "y", null ],
+	"pHˣ⁻": [ [ 1, -1 / 2, 1 / 2 ], "x", null ],
+	"pFᶻ⁺": [ [ 1 / 2, 1 / 2, 1 ], "z", null ],
+	"pFʸ⁺": [ [ 1 / 2, 1, 1 / 2 ], "y", null ],
+	"pFˣ⁺": [ [ 1, 1 / 2, 1 / 2 ], "x", null ],
+	"pFᶻ⁻": [ [ -1 / 2, -1 / 2, -1 ], "z", null ],
+	"pFʸ⁻": [ [ -1 / 2, -1, -1 / 2 ], "y", null ],
+	"pFˣ⁻": [ [ -1, -1 / 2, -1 / 2 ], "x", null ],
 } as const satisfies Readonly<Record<string, readonly [ wspolrzedne: Wektor3, rodzina: RodzinaPunktu, drugaNazwa: string | null ]>>;
 
 export type NazwaPunktu = keyof typeof PUNKTY_SZESCIANU;
