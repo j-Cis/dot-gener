@@ -21,11 +21,11 @@ export interface Ustawienia3D {
 	readonly przekatne: boolean;
 	/**
 	 * Cienkie kreski łączące połowy krawędzi pudła, które schodzą się w jednym wierzchołku (np. pN⁺ z pP⁺ przy pT⁺) —
-	 * w każdej ścianie pudła tworzą wpisany kwadrat. To cięcia pudła płaszczyznami T±², U±², V±², W±² (środki pA±′).
+	 * w każdej ścianie pudła tworzą wpisany kwadrat. To cięcia pudła płaszczyznami T±², U±², V±², W±² (środki pF±, pH±, pL±, pS±).
 	 */
 	readonly polowyKrawedzi: boolean;
 	/**
-	 * Cienkie kreski-cięcia pudła płaszczyznami T±¹, U±¹, V±¹, W±¹ (środki pA±″): obie przekątne każdej ściany pudła.
+	 * Cienkie kreski-cięcia pudła płaszczyznami T±¹, U±¹, V±¹, W±¹ (środki pE±, pG±, pK±, pR±): obie przekątne każdej ściany pudła.
 	 */
 	readonly cieciaPrzezWierzcholki: boolean;
 	/** Ośmiościan foremny z punktów ścianowych pudła (pX±, pY±, pZ±), rysowany jak krawędzie pudła. */

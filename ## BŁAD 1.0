@@ -1,0 +1,38 @@
+## BŁAD 1.0
+strasznie dziwnie działają suwaki 
+np gdy mam ustawiony wiok na  "⊥z" widać to idealnie
+
+
+wygląda to tak jakby  suwaki w dupie miały zakotwiczony widok obserwatora i działały na osie bryły, które w zależności od ustawianienia są różne!!! to powinno działać jak spacemouse
+
+
+bryła jest nieruchoma!! 
+
+obrót to obrót kamery widoku/obserwatora, względem pionowej osi dla obserwatora przechdzącej przez środek sceny punk 0,0,0, ; a nie rzeczywistej osi modelu, która raz jest taka a raz inna. 
+
+
+odchylenie to odchylenie kamery widoku/obserwatora, względem poziomej osi dla obserwatora przechdzącej przez środek sceny punk 0,0,0, ; a nie rzeczywistej osi modelu, która raz jest taka a raz inna. 
+
+
+rotacja to rotacja kamery widoku/obserwatora, względem normalnej do ekranu obserwatora przechdzącej przez środek sceny punk 0,0,0, ; a nie rzeczywistej osi modelu, która raz jest taka a raz inna. 
+
+## BŁAD 2.0
+ponadto szybki rzut "⊥y", jest źle ustawiony!!
+obecnie jest od (+y)->(-y), w górę (+z) i w lewo (+x) to skandal!!
+
+zarówno "⊥y" jak i "⊥x", powinny być ustawione tak: (-y/x)->(+y/x) oraz na prawo (+x/y) i oczywiście w górę (+z)
+
+## BŁAD 3.0
+
+totalnie źle dział gózik "przód tył" 
+w zasadzie nie wiem co on robi!!!
+
+
+----------------------------
+## JAK TO POWINNO BYĆ!!
+NASZA SCENA (ten szary ażurowy sześcian)
+ponazywajmy punkty dla wygody
+p0 (0,0,0), pT(1,1,1),
+pX(1,0,0), pY(0,1,0), pZ(0,0,1),
+pI(1,1,0), pJ(1,-1,0) ewentyualnie (-1,1,0),
+
