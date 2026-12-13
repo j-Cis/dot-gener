@@ -3,7 +3,8 @@
 	"exclude": [
 		"types/",
 		"__to_delete/",
-		"_to_delete/"
+		"_to_delete/",
+		"drafts/"
 	],
 	"compilerOptions": {
 		"strict": true,

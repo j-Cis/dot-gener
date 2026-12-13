@@ -41,5 +41,5 @@
 		"allowImportingTsExtensions": true
 	},
 	"include": ["**/*.ts", "**/*.tsx", "types/deno.d.ts"],
-	"exclude": ["vendor", "__to_delete", "_to_delete"]
+	"exclude": ["vendor", "__to_delete", "_to_delete", "drafts"]
 }
