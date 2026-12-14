@@ -7,17 +7,18 @@
 import { iloczynSkalarny, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
 
 /**
- * Pula 13 osi przez początek układu i 13 płaszczyzn do nich prostopadłych (⊥x … ⊥q). Oś to cała prosta
- * (−∞ … 0 … +∞); kierunek podany tu wskazuje jej koniec „+” (punkt pA⁺ sześcianu o wierzchołkach (±1, ±1, ±1)),
- * przy którym stoi nazwa; koniec „−” to pA⁻ = −pA⁺. Wyjątki: końce t, u, v, w to wierzchołki pT″±, pU″±, pV″±, pW″±, a końce
- * i, j, m, n, p, q — środki krawędzi pE±, pF±, pK±, pL±, pR±, pS± (w drafts/ŹRÓDŁO_NAZW.ts.txt te osie mają nazwy e, f, k,
- * l, r, s).
- * - x, y, z — osie przez środki ścian sześcianu (osie układu);
- * - t, u, v, w — osie przez wierzchołki sześcianu; ich końce „+” to wierzchołki czworościanu foremnego
- *   (suma równa 0, każda para pod kątem 109.47°);
- * - i, j, m, n, p, q — osie przez środki krawędzi sześcianu, parami prostopadłe do osi układu: i, j ⊥ x
- *   (w płaszczyźnie YZ), m, n ⊥ y (w XZ), p, q ⊥ z (w XY). Ich koniec „+” to środek krawędzi równoległej do tej
- *   osi układu, np. dla i: pE⁺ = (0, 1, 1) — środek krawędzi od pW″⁻ do pT″⁺.
+ * Pula 13 osi przez początek układu i 13 płaszczyzn do nich prostopadłych (⊥x … ⊥s). Nazwy i kierunki osi jak
+ * w drafts/ŹRÓDŁO_NAZW.ts.txt. Oś to cała prosta (−∞ … 0 … +∞); kierunek podany tu wskazuje jej koniec „+”, przy którym
+ * stoi nazwa; koniec „−” leży naprzeciw:
+ * - x, y, z — osie przez środki ścian sześcianu (osie układu), końce pX±, pY±, pZ±;
+ * - t, u, v, w — osie przez wierzchołki sześcianu, końce pT″±, pU″±, pV″±, pW″±; końce „+” to wierzchołki
+ *   czworościanu foremnego (suma równa 0, każda para pod kątem 109.47°);
+ * - e, f, k, l, r, s — osie przez środki krawędzi sześcianu, końce pE±, pF±, pK±, pL±, pR±, pS±; parami prostopadłe
+ *   do osi układu: e, f ⊥ x (w płaszczyźnie YZ), k, l ⊥ y (w XZ), r, s ⊥ z (w XY). Koniec „+” to środek krawędzi
+ *   równoległej do tej osi układu, np. dla e: pE⁺ = (0, 1, 1) — środek krawędzi od pW″⁻ do pT″⁺.
+ *
+ * Osie a … d, g … j, m … q z drafts/ŹRÓDŁO_NAZW.ts.txt (przez środki krawędzi faz) nie są w tej puli; pokazuje je
+ * element „odcinki”.
  */
 export const OSIE = {
 	v: [ -1, -1, 1 ],
@@ -27,12 +28,12 @@ export const OSIE = {
 	z: [ 0, 0, 1 ], // -90, 90
 	u: [ -1, 1, -1 ],
 	w: [ 1, -1, -1 ],
-	i: [ 0, 1, 1 ],
-	j: [ 0, 1, -1 ],
-	m: [ -1, 0, 1 ],
-	n: [ 1, 0, 1 ],
-	p: [ 1, 1, 0 ],
-	q: [ -1, 1, 0 ],
+	e: [ 0, 1, 1 ],
+	f: [ 0, 1, -1 ],
+	k: [ -1, 0, 1 ],
+	l: [ 1, 0, 1 ],
+	r: [ 1, 1, 0 ],
+	s: [ -1, 1, 0 ],
 } as const satisfies Readonly<Record<string, Wektor3>>;
 
 export type NazwaOsi = keyof typeof OSIE;

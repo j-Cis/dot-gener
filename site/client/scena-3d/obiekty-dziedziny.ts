@@ -26,18 +26,18 @@ const KOLOR_PRZEKATNYCH = "#9a9cab";
 /** Kolory osi u, v, w — jak emoji z oznaczeń: ⬜ biały, 🟫 brązowy, 🟨 żółty (te same co punkty pU, pV, pW). */
 const KOLORY_UVW = { u: "#dedede", v: "#9b5e3b", w: "#e0b329" } as const satisfies { readonly [N in "u" | "v" | "w"]: string };
 /**
- * Kolory osi przez środki krawędzi (osie.md): odcienie koloru osi układu, do której są prostopadłe — i, j ⊥ x
- * (czerwone), m, n ⊥ y (zielone), p, q ⊥ z (niebieskie); jaśniejszy dla i, m, p, ciemniejszy dla j, n, q.
+ * Kolory osi przez środki krawędzi (osie.md): odcienie koloru osi układu, do której są prostopadłe — e, f ⊥ x
+ * (czerwone), k, l ⊥ y (zielone), r, s ⊥ z (niebieskie); jaśniejszy dla e, k, r, ciemniejszy dla f, l, s.
  */
 const KOLORY_KRAWEDZIOWYCH = {
-	i: "#e07b77",
-	j: "#962f2b",
-	m: "#6bb876",
-	n: "#25693a",
-	p: "#6aa1d8",
-	q: "#1d4f85",
-} as const satisfies { readonly [N in "i" | "j" | "m" | "n" | "p" | "q"]: string };
-/** Kolor cienkich kresek przez połowy krawędzi pudła — szary, bo każda łączy końce dwóch różnych osi i … q. */
+	e: "#e07b77",
+	f: "#962f2b",
+	k: "#6bb876",
+	l: "#25693a",
+	r: "#6aa1d8",
+	s: "#1d4f85",
+} as const satisfies { readonly [N in "e" | "f" | "k" | "l" | "r" | "s"]: string };
+/** Kolor cienkich kresek przez połowy krawędzi pudła — szary, bo każda łączy końce dwóch różnych osi e … s. */
 const KOLOR_POLOW = "#7d8597";
 /** Kolor przekątnej t — fiolet, odróżnialny od kolorów osi x, y, z. */
 const KOLOR_T = "#a24bff";
@@ -51,17 +51,17 @@ const WYGLAD_PRZEKATNYCH: { readonly [N in Exclude<NazwaOsi, "x" | "y" | "z">]: 
 	u: [ KOLORY_UVW.u, 0.35 ],
 	v: [ KOLORY_UVW.v, 0.35 ],
 	w: [ KOLORY_UVW.w, 0.35 ],
-	i: [ KOLORY_KRAWEDZIOWYCH.i, 0.3 ],
-	j: [ KOLORY_KRAWEDZIOWYCH.j, 0.3 ],
-	m: [ KOLORY_KRAWEDZIOWYCH.m, 0.3 ],
-	n: [ KOLORY_KRAWEDZIOWYCH.n, 0.3 ],
-	p: [ KOLORY_KRAWEDZIOWYCH.p, 0.3 ],
-	q: [ KOLORY_KRAWEDZIOWYCH.q, 0.3 ],
+	e: [ KOLORY_KRAWEDZIOWYCH.e, 0.3 ],
+	f: [ KOLORY_KRAWEDZIOWYCH.f, 0.3 ],
+	k: [ KOLORY_KRAWEDZIOWYCH.k, 0.3 ],
+	l: [ KOLORY_KRAWEDZIOWYCH.l, 0.3 ],
+	r: [ KOLORY_KRAWEDZIOWYCH.r, 0.3 ],
+	s: [ KOLORY_KRAWEDZIOWYCH.s, 0.3 ],
 };
 
 /**
  * Delikatne osie przez początek układu (pula w osie.ts): przekątne pudła t, u, v, w i — parami, w płaszczyznach
- * układu — kierunki przekątnych ścian: p, q w XY, m, n w XZ, i, j w YZ. Każda prosta biegnie w obie strony;
+ * układu — kierunki przekątnych ścian: r, s w XY, k, l w XZ, e, f w YZ. Każda prosta biegnie w obie strony;
  * nazwa stoi przy końcu „+” (v = [−1, −1, 1] to ta sama prosta co [1, 1, −1]).
  */
 export const PRZEKATNE: readonly Przekatna[] = ( Object.keys( WYGLAD_PRZEKATNYCH ) as (keyof typeof WYGLAD_PRZEKATNYCH)[] ).map( ( n ) => [
