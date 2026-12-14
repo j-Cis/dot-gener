@@ -52,7 +52,7 @@
 		"sprawdz-program-tsgo": "deno check --unstable-tsgo src/ examples/ tests/",
 		"sprawdz-lekture": "deno check --unstable-tsgo web/ site/",
 		"sprawdz-lekture-tsgo": "deno check --unstable-tsgo web/ site/",
-		"Q": "deno fmt --unstable-tsgo && deno lint --unstable-tsgo && deno check --unstable-tsgo"
+		"Q": "deno fmt --unstable-tsgo --check && deno lint --unstable-tsgo && deno check --unstable-tsgo"
 	},
 	"fmt": {
 		"lineWidth": 180,
