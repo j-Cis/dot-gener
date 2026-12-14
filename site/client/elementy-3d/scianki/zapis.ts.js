@@ -1,0 +1,11 @@
+// @project-metadata
+// Path: site/client/elementy-3d/scianki/zapis.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+import { SCIANKI_SZESCIANU } from "@/site/common/geom3d/scianki-szescianu.ts";
+import { ulamek } from "@/site/client/elementy-3d/punkty/zapis.ts";
+/** Opis po najechaniu: nazwa i rogi po obwodzie, np. „fo1 T⁺ oct: (0, 0, 1), (0, 1, 0), (1, 0, 0)”. */ export function opisScianki(n) {
+  return `${n}: ${SCIANKI_SZESCIANU[n][0].map((r)=>`(${r.map(ulamek).join(", ")})`).join(", ")}`;
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNpdGUvY2xpZW50L2VsZW1lbnR5LTNkL3NjaWFua2kvemFwaXMudHMiXSwic291cmNlc0NvbnRlbnQiOlsiLy8gQHByb2plY3QtbWV0YWRhdGFcbi8vIFBhdGg6IHNpdGUvY2xpZW50L2VsZW1lbnR5LTNkL3NjaWFua2kvemFwaXMudHNcbi8vIEF1dGhvcjogSmFuIFJvbWFuIENpc293c2tpXG4vLyBPUkNJRDogaHR0cHM6Ly9vcmNpZC5vcmcvMDAwOS0wMDA5LTI5MDctMzc5MlxuLy8gUmVwb3NpdG9yeTogaHR0cHM6Ly9naXRodWIuY29tL2otQ2lzL2RvdC1nZW5lclxuXG5pbXBvcnQgeyB0eXBlIE5hendhU2NpYW5raSwgU0NJQU5LSV9TWkVTQ0lBTlUgfSBmcm9tIFwiQC9zaXRlL2NvbW1vbi9nZW9tM2Qvc2NpYW5raS1zemVzY2lhbnUudHNcIjtcbmltcG9ydCB7IHVsYW1layB9IGZyb20gXCJAL3NpdGUvY2xpZW50L2VsZW1lbnR5LTNkL3B1bmt0eS96YXBpcy50c1wiO1xuXG4vKiogT3BpcyBwbyBuYWplY2hhbml1OiBuYXp3YSBpIHJvZ2kgcG8gb2J3b2R6aWUsIG5wLiDigJ5mbzEgVOKBuiBvY3Q6ICgwLCAwLCAxKSwgKDAsIDEsIDApLCAoMSwgMCwgMCnigJ0uICovXG5leHBvcnQgZnVuY3Rpb24gb3Bpc1NjaWFua2koIG46IE5hendhU2NpYW5raSApOiBzdHJpbmcge1xuXHRyZXR1cm4gYCR7bn06ICR7U0NJQU5LSV9TWkVTQ0lBTlVbbl1bMF0ubWFwKCAoIHIgKSA9PiBgKCR7ci5tYXAoIHVsYW1layApLmpvaW4oIFwiLCBcIiApfSlgICkuam9pbiggXCIsIFwiICl9YDtcbn1cbiJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQSxvQkFBb0I7QUFDcEIsaURBQWlEO0FBQ2pELDZCQUE2QjtBQUM3QiwrQ0FBK0M7QUFDL0MsaURBQWlEO0FBRWpELFNBQTRCLGlCQUFpQixRQUFRLDRDQUE0QztBQUNqRyxTQUFTLE1BQU0sUUFBUSw0Q0FBNEM7QUFFbkUscUdBQXFHLEdBQ3JHLE9BQU8sU0FBUyxZQUFhLENBQWU7RUFDM0MsT0FBTyxHQUFHLEVBQUUsRUFBRSxFQUFFLGlCQUFpQixDQUFDLEVBQUUsQ0FBQyxFQUFFLENBQUMsR0FBRyxDQUFFLENBQUUsSUFBTyxDQUFDLENBQUMsRUFBRSxFQUFFLEdBQUcsQ0FBRSxRQUFTLElBQUksQ0FBRSxNQUFPLENBQUMsQ0FBQyxFQUFHLElBQUksQ0FBRSxPQUFRO0FBQzNHIn0=

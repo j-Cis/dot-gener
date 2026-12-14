@@ -1,0 +1,18 @@
+// @project-metadata
+// Path: site/client/elementy-3d/wspolne/styl-znacznika.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+import { KOLORY_PUNKTOW } from "@/site/client/elementy-3d/punkty/kolory.ts";
+/**
+ * Styl znacznika w menu dla nazwy z jednym albo kilkoma kolorami (emoji w drafts/ŹRÓDŁO_NAZW.ts.txt, np. 🔵🟨 dla
+ * „zw hex”): tło i tekst w pierwszym kolorze, a pozostałe kolory — pasek u dołu znacznika, po równo, w tej samej
+ * kolejności co emoji.
+ */ export function stylZnacznika([pierwsza, ...pozostale]) {
+  const [tlo, tekst] = KOLORY_PUNKTOW[pierwsza];
+  if (pozostale.length === 0) return `background: ${tlo}; color: ${tekst}`;
+  const krok = 100 / pozostale.length;
+  const pasy = pozostale.map((r, i)=>`${KOLORY_PUNKTOW[r][0]} ${i * krok}% ${(i + 1) * krok}%`).join(", ");
+  return `background: linear-gradient(90deg, ${pasy}) bottom / 100% 4px no-repeat, ${tlo}; color: ${tekst}`;
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNpdGUvY2xpZW50L2VsZW1lbnR5LTNkL3dzcG9sbmUvc3R5bC16bmFjem5pa2EudHMiXSwic291cmNlc0NvbnRlbnQiOlsiLy8gQHByb2plY3QtbWV0YWRhdGFcbi8vIFBhdGg6IHNpdGUvY2xpZW50L2VsZW1lbnR5LTNkL3dzcG9sbmUvc3R5bC16bmFjem5pa2EudHNcbi8vIEF1dGhvcjogSmFuIFJvbWFuIENpc293c2tpXG4vLyBPUkNJRDogaHR0cHM6Ly9vcmNpZC5vcmcvMDAwOS0wMDA5LTI5MDctMzc5MlxuLy8gUmVwb3NpdG9yeTogaHR0cHM6Ly9naXRodWIuY29tL2otQ2lzL2RvdC1nZW5lclxuXG5pbXBvcnQgdHlwZSB7IFJvZHppbmFQdW5rdHUgfSBmcm9tIFwiQC9zaXRlL2NvbW1vbi9nZW9tM2QvcHVua3R5LXN6ZXNjaWFudS50c1wiO1xuaW1wb3J0IHsgS09MT1JZX1BVTktUT1cgfSBmcm9tIFwiQC9zaXRlL2NsaWVudC9lbGVtZW50eS0zZC9wdW5rdHkva29sb3J5LnRzXCI7XG5cbi8qKlxuICogU3R5bCB6bmFjem5pa2EgdyBtZW51IGRsYSBuYXp3eSB6IGplZG55bSBhbGJvIGtpbGtvbWEga29sb3JhbWkgKGVtb2ppIHcgZHJhZnRzL8W5UsOTRMWBT19OQVpXLnRzLnR4dCwgbnAuIPCflLXwn5+oIGRsYVxuICog4oCeencgaGV44oCdKTogdMWCbyBpIHRla3N0IHcgcGllcndzenltIGtvbG9yemUsIGEgcG96b3N0YcWCZSBrb2xvcnkg4oCUIHBhc2VrIHUgZG/FgnUgem5hY3puaWthLCBwbyByw7N3bm8sIHcgdGVqIHNhbWVqXG4gKiBrb2xlam5vxZtjaSBjbyBlbW9qaS5cbiAqL1xuZXhwb3J0IGZ1bmN0aW9uIHN0eWxabmFjem5pa2EoIFsgcGllcndzemEsIC4uLnBvem9zdGFsZSBdOiByZWFkb25seSBbIFJvZHppbmFQdW5rdHUsIC4uLlJvZHppbmFQdW5rdHVbXSBdICk6IHN0cmluZyB7XG5cdGNvbnN0IFsgdGxvLCB0ZWtzdCBdID0gS09MT1JZX1BVTktUT1dbcGllcndzemFdO1xuXHRpZiAoIHBvem9zdGFsZS5sZW5ndGggPT09IDAgKSByZXR1cm4gYGJhY2tncm91bmQ6ICR7dGxvfTsgY29sb3I6ICR7dGVrc3R9YDtcblx0Y29uc3Qga3JvayA9IDEwMCAvIHBvem9zdGFsZS5sZW5ndGg7XG5cdGNvbnN0IHBhc3kgPSBwb3pvc3RhbGUubWFwKCAoIHIsIGkgKSA9PiBgJHtLT0xPUllfUFVOS1RPV1tyXVswXX0gJHtpICoga3Jva30lICR7KCBpICsgMSApICoga3Jva30lYCApLmpvaW4oIFwiLCBcIiApO1xuXHRyZXR1cm4gYGJhY2tncm91bmQ6IGxpbmVhci1ncmFkaWVudCg5MGRlZywgJHtwYXN5fSkgYm90dG9tIC8gMTAwJSA0cHggbm8tcmVwZWF0LCAke3Rsb307IGNvbG9yOiAke3Rla3N0fWA7XG59XG4iXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEsb0JBQW9CO0FBQ3BCLDBEQUEwRDtBQUMxRCw2QkFBNkI7QUFDN0IsK0NBQStDO0FBQy9DLGlEQUFpRDtBQUdqRCxTQUFTLGNBQWMsUUFBUSw2Q0FBNkM7QUFFNUU7Ozs7Q0FJQyxHQUNELE9BQU8sU0FBUyxjQUFlLENBQUUsVUFBVSxHQUFHLFVBQTJEO0VBQ3hHLE1BQU0sQ0FBRSxLQUFLLE1BQU8sR0FBRyxjQUFjLENBQUMsU0FBUztFQUMvQyxJQUFLLFVBQVUsTUFBTSxLQUFLLEdBQUksT0FBTyxDQUFDLFlBQVksRUFBRSxJQUFJLFNBQVMsRUFBRSxPQUFPO0VBQzFFLE1BQU0sT0FBTyxNQUFNLFVBQVUsTUFBTTtFQUNuQyxNQUFNLE9BQU8sVUFBVSxHQUFHLENBQUUsQ0FBRSxHQUFHLElBQU8sR0FBRyxjQUFjLENBQUMsRUFBRSxDQUFDLEVBQUUsQ0FBQyxDQUFDLEVBQUUsSUFBSSxLQUFLLEVBQUUsRUFBRSxDQUFFLElBQUksQ0FBRSxJQUFJLEtBQUssQ0FBQyxDQUFDLEVBQUcsSUFBSSxDQUFFO0VBQzVHLE9BQU8sQ0FBQyxtQ0FBbUMsRUFBRSxLQUFLLCtCQUErQixFQUFFLElBQUksU0FBUyxFQUFFLE9BQU87QUFDMUcifQ==

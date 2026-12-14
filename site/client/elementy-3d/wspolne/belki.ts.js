@@ -1,0 +1,37 @@
+// @project-metadata
+// Path: site/client/elementy-3d/wspolne/belki.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+import { CylinderGeometry, Group, Mesh, MeshStandardMaterial, Vector3 } from "three";
+/**
+ * Wytłuszczone odcinki jako belki — walce o promieniu `promien` (jednostki osi), tak jak krawędzie brył. Walec three.js
+ * stoi wzdłuż osi Y i ma wysokość 1: skala Y to długość odcinka, a obrót prowadzi oś Y na jego kierunek. Belki dzielą
+ * geometrię; belki jednego koloru — także materiał (lekko świecący, żeby ciemne kolory nie gasły w cieniu).
+ */ export function obiektBelek(belki, promien) {
+  const grupa = new Group();
+  const walec = new CylinderGeometry(promien, promien, 1, 12, 1, true);
+  const osWalca = new Vector3(0, 1, 0);
+  const materialy = new Map();
+  for (const [a, b, kolor] of belki){
+    let material = materialy.get(kolor);
+    if (material === undefined) {
+      material = new MeshStandardMaterial({
+        color: kolor,
+        emissive: kolor,
+        emissiveIntensity: 0.35,
+        roughness: 0.45
+      });
+      materialy.set(kolor, material);
+    }
+    const pa = new Vector3(...a), pb = new Vector3(...b);
+    const wzdluz = pb.clone().sub(pa);
+    const m = new Mesh(walec, material);
+    m.position.copy(pa).add(pb).multiplyScalar(0.5);
+    m.scale.set(1, wzdluz.length(), 1);
+    m.quaternion.setFromUnitVectors(osWalca, wzdluz.normalize());
+    grupa.add(m);
+  }
+  return grupa;
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNpdGUvY2xpZW50L2VsZW1lbnR5LTNkL3dzcG9sbmUvYmVsa2kudHMiXSwic291cmNlc0NvbnRlbnQiOlsiLy8gQHByb2plY3QtbWV0YWRhdGFcbi8vIFBhdGg6IHNpdGUvY2xpZW50L2VsZW1lbnR5LTNkL3dzcG9sbmUvYmVsa2kudHNcbi8vIEF1dGhvcjogSmFuIFJvbWFuIENpc293c2tpXG4vLyBPUkNJRDogaHR0cHM6Ly9vcmNpZC5vcmcvMDAwOS0wMDA5LTI5MDctMzc5MlxuLy8gUmVwb3NpdG9yeTogaHR0cHM6Ly9naXRodWIuY29tL2otQ2lzL2RvdC1nZW5lclxuXG5pbXBvcnQgeyBDeWxpbmRlckdlb21ldHJ5LCBHcm91cCwgTWVzaCwgTWVzaFN0YW5kYXJkTWF0ZXJpYWwsIFZlY3RvcjMgfSBmcm9tIFwidGhyZWVcIjtcbmltcG9ydCB0eXBlIHsgV2VrdG9yMyB9IGZyb20gXCJAL3NpdGUvY29tbW9uL2dlb20zZC93ZWt0b3IzLnRzXCI7XG5cbi8qKiBCZWxrYSBkbyBuYXJ5c293YW5pYTogcG9jesSFdGVrIGkga29uaWVjIHcgamVkbm9zdGthY2ggb3NpIG9yYXoga29sb3IuICovXG5leHBvcnQgdHlwZSBCZWxrYU5hU2NlbmllID0gcmVhZG9ubHkgWyBwb2N6YXRlazogV2VrdG9yMywga29uaWVjOiBXZWt0b3IzLCBrb2xvcjogc3RyaW5nIF07XG5cbi8qKlxuICogV3l0xYJ1c3pjem9uZSBvZGNpbmtpIGpha28gYmVsa2kg4oCUIHdhbGNlIG8gcHJvbWllbml1IGBwcm9taWVuYCAoamVkbm9zdGtpIG9zaSksIHRhayBqYWsga3Jhd8SZZHppZSBicnnFgi4gV2FsZWMgdGhyZWUuanNcbiAqIHN0b2kgd3pkxYJ1xbwgb3NpIFkgaSBtYSB3eXNva2/Fm8SHIDE6IHNrYWxhIFkgdG8gZMWCdWdvxZvEhyBvZGNpbmthLCBhIG9icsOzdCBwcm93YWR6aSBvxZsgWSBuYSBqZWdvIGtpZXJ1bmVrLiBCZWxraSBkemllbMSFXG4gKiBnZW9tZXRyacSZOyBiZWxraSBqZWRuZWdvIGtvbG9ydSDigJQgdGFrxbxlIG1hdGVyaWHFgiAobGVra28gxZt3aWVjxIVjeSwgxbxlYnkgY2llbW5lIGtvbG9yeSBuaWUgZ2FzxYJ5IHcgY2llbml1KS5cbiAqL1xuZXhwb3J0IGZ1bmN0aW9uIG9iaWVrdEJlbGVrKCBiZWxraTogcmVhZG9ubHkgQmVsa2FOYVNjZW5pZVtdLCBwcm9taWVuOiBudW1iZXIgKTogR3JvdXAge1xuXHRjb25zdCBncnVwYSA9IG5ldyBHcm91cCgpO1xuXHRjb25zdCB3YWxlYyA9IG5ldyBDeWxpbmRlckdlb21ldHJ5KCBwcm9taWVuLCBwcm9taWVuLCAxLCAxMiwgMSwgdHJ1ZSApO1xuXHRjb25zdCBvc1dhbGNhID0gbmV3IFZlY3RvcjMoIDAsIDEsIDAgKTtcblx0Y29uc3QgbWF0ZXJpYWx5ID0gbmV3IE1hcDxzdHJpbmcsIE1lc2hTdGFuZGFyZE1hdGVyaWFsPigpO1xuXHRmb3IgKCBjb25zdCBbIGEsIGIsIGtvbG9yIF0gb2YgYmVsa2kgKSB7XG5cdFx0bGV0IG1hdGVyaWFsID0gbWF0ZXJpYWx5LmdldCgga29sb3IgKTtcblx0XHRpZiAoIG1hdGVyaWFsID09PSB1bmRlZmluZWQgKSB7XG5cdFx0XHRtYXRlcmlhbCA9IG5ldyBNZXNoU3RhbmRhcmRNYXRlcmlhbCggeyBjb2xvcjoga29sb3IsIGVtaXNzaXZlOiBrb2xvciwgZW1pc3NpdmVJbnRlbnNpdHk6IDAuMzUsIHJvdWdobmVzczogMC40NSB9ICk7XG5cdFx0XHRtYXRlcmlhbHkuc2V0KCBrb2xvciwgbWF0ZXJpYWwgKTtcblx0XHR9XG5cdFx0Y29uc3QgcGEgPSBuZXcgVmVjdG9yMyggLi4uYSApLCBwYiA9IG5ldyBWZWN0b3IzKCAuLi5iICk7XG5cdFx0Y29uc3Qgd3pkbHV6ID0gcGIuY2xvbmUoKS5zdWIoIHBhICk7XG5cdFx0Y29uc3QgbSA9IG5ldyBNZXNoKCB3YWxlYywgbWF0ZXJpYWwgKTtcblx0XHRtLnBvc2l0aW9uLmNvcHkoIHBhICkuYWRkKCBwYiApLm11bHRpcGx5U2NhbGFyKCAwLjUgKTtcblx0XHRtLnNjYWxlLnNldCggMSwgd3pkbHV6Lmxlbmd0aCgpLCAxICk7XG5cdFx0bS5xdWF0ZXJuaW9uLnNldEZyb21Vbml0VmVjdG9ycyggb3NXYWxjYSwgd3pkbHV6Lm5vcm1hbGl6ZSgpICk7XG5cdFx0Z3J1cGEuYWRkKCBtICk7XG5cdH1cblx0cmV0dXJuIGdydXBhO1xufVxuIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBLG9CQUFvQjtBQUNwQixpREFBaUQ7QUFDakQsNkJBQTZCO0FBQzdCLCtDQUErQztBQUMvQyxpREFBaUQ7QUFFakQsU0FBUyxnQkFBZ0IsRUFBRSxLQUFLLEVBQUUsSUFBSSxFQUFFLG9CQUFvQixFQUFFLE9BQU8sUUFBUSxRQUFRO0FBTXJGOzs7O0NBSUMsR0FDRCxPQUFPLFNBQVMsWUFBYSxLQUErQixFQUFFLE9BQWU7RUFDNUUsTUFBTSxRQUFRLElBQUk7RUFDbEIsTUFBTSxRQUFRLElBQUksaUJBQWtCLFNBQVMsU0FBUyxHQUFHLElBQUksR0FBRztFQUNoRSxNQUFNLFVBQVUsSUFBSSxRQUFTLEdBQUcsR0FBRztFQUNuQyxNQUFNLFlBQVksSUFBSTtFQUN0QixLQUFNLE1BQU0sQ0FBRSxHQUFHLEdBQUcsTUFBTyxJQUFJLE1BQVE7SUFDdEMsSUFBSSxXQUFXLFVBQVUsR0FBRyxDQUFFO0lBQzlCLElBQUssYUFBYSxXQUFZO01BQzdCLFdBQVcsSUFBSSxxQkFBc0I7UUFBRSxPQUFPO1FBQU8sVUFBVTtRQUFPLG1CQUFtQjtRQUFNLFdBQVc7TUFBSztNQUMvRyxVQUFVLEdBQUcsQ0FBRSxPQUFPO0lBQ3ZCO0lBQ0EsTUFBTSxLQUFLLElBQUksV0FBWSxJQUFLLEtBQUssSUFBSSxXQUFZO0lBQ3JELE1BQU0sU0FBUyxHQUFHLEtBQUssR0FBRyxHQUFHLENBQUU7SUFDL0IsTUFBTSxJQUFJLElBQUksS0FBTSxPQUFPO0lBQzNCLEVBQUUsUUFBUSxDQUFDLElBQUksQ0FBRSxJQUFLLEdBQUcsQ0FBRSxJQUFLLGNBQWMsQ0FBRTtJQUNoRCxFQUFFLEtBQUssQ0FBQyxHQUFHLENBQUUsR0FBRyxPQUFPLE1BQU0sSUFBSTtJQUNqQyxFQUFFLFVBQVUsQ0FBQyxrQkFBa0IsQ0FBRSxTQUFTLE9BQU8sU0FBUztJQUMxRCxNQUFNLEdBQUcsQ0FBRTtFQUNaO0VBQ0EsT0FBTztBQUNSIn0=
