@@ -12,10 +12,10 @@ import type { GrupaZnacznikow } from "@/site/client/elementy-3d/wspolne/MenuZnac
  * jednej grupie.
  */
 export const GRUPY_SCIANEK: readonly GrupaZnacznikow<NazwaScianki>[] = [
-	[ "Ścianki sześcianu", [ "fh1 Z⁺ hex", "fh2 Z⁻ hex", "fh3 Y⁺ hex", "fh4 Y⁻ hex", "fh5 X⁺ hex", "fh6 X⁻ hex" ] ],
-	[ "Ścianki ośmiościanu", [ "fo1 T⁺ oct", "fo2 T⁻ oct", "fo3 U⁺ oct", "fo4 U⁻ oct", "fo5 V⁺ oct", "fo6 V⁻ oct", "fo7 W⁺ oct", "fo8 W⁻ oct" ] ],
-	[ "Fazy (ścięte rogi sześcianu)", [ "ffh1 T′⁺ faz", "ffh2 T′⁻ faz", "ffh3 U′⁺ faz", "ffh4 U′⁻ faz", "ffh5 V′⁺ faz", "ffh6 V′⁻ faz", "ffh7 W′⁺ faz", "ffh8 W′⁻ faz" ] ],
-	[ "Symetralne", [ "fhZ Z⁰ hex", "fhY Y⁰ hex", "fhX X⁰ hex", "foT T⁰ oct", "foU U⁰ oct", "foV V⁰ oct", "foW W⁰ oct" ] ],
+	[ "Ścianki sześcianu", [ "Z⁺", "Z⁻", "Y⁺", "Y⁻", "X⁺", "X⁻" ] ],
+	[ "Ścianki ośmiościanu", [ "T⁺", "T⁻", "U⁺", "U⁻", "V⁺", "V⁻", "W⁺", "W⁻" ] ],
+	[ "Fazy (ścięte rogi sześcianu)", [ "T′⁺", "T′⁻", "U′⁺", "U′⁻", "V′⁺", "V′⁻", "W′⁺", "W′⁻" ] ],
+	[ "Symetralne", [ "Z⁰", "Y⁰", "X⁰", "T⁰", "U⁰", "V⁰", "W⁰" ] ],
 ];
 
 /** Krycie półprzezroczystego tła ścianki: 0 — niewidoczne, 1 — pełne. */

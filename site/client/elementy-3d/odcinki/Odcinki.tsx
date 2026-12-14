@@ -7,7 +7,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { Group } from "three";
 import type { ElementScenyProps, NapisElementu } from "@/site/client/scena-3d/element-sceny.ts";
-import { type NazwaOdcinka, NAZWY_ODCINKOW, ODCINKI_SZESCIANU } from "@/site/common/geom3d/odcinki-szescianu.ts";
+import { type NazwaOdcinka, NAZWY_ODCINKOW, nazwyOdcinka, ODCINKI_SZESCIANU } from "@/site/common/geom3d/odcinki-szescianu.ts";
 import { punktyNaOdcinku } from "@/site/common/geom3d/punkty-na.ts";
 import { NAZWY_PUNKTOW } from "@/site/common/geom3d/punkty-szescianu.ts";
 import { razy, roznica, suma } from "@/site/common/geom3d/wektor3.ts";
@@ -21,16 +21,17 @@ import { napisyPunktow, punktyNaScenie } from "@/site/client/elementy-3d/wspolne
 import { stylZnacznika } from "@/site/client/elementy-3d/wspolne/styl-znacznika.ts";
 import { useWybor } from "@/site/client/elementy-3d/wspolne/wybor.ts";
 import { GRUPY_ODCINKOW, NAZWA_NA_ODCINKU, PROMIEN_ODCINKA } from "@/site/client/elementy-3d/odcinki/dane.ts";
-import { opisOdcinka, tekstOdcinka } from "@/site/client/elementy-3d/odcinki/zapis.ts";
+import { opisOdcinka } from "@/site/client/elementy-3d/odcinki/zapis.ts";
 
 /**
- * Element sceny „odcinki”: wybrane w menu odcinki z drafts/ŹRÓDŁO_NAZW.ts.txt jako wytłuszczone belki w kolorze
- * pierwszego emoji nazwy, razem z ich punktami — wszystkimi nazwanymi punktami, które na nich leżą (końce i punkty
- * pośrodku, np. na osi t: pT″⁻, pT′⁻, pT⁻, p0, pT⁺, pT′⁺, pT″⁺). Nazwa odcinka stoi przy nim na znaczniku w tym
- * samym kolorze, a nazwy punktów — jak w elemencie „punkty”.
+ * Element sceny „odcinki”: wybrane w menu nazwy odcinków (drafts/ŹRÓDŁO_NAZW.html) jako wytłuszczone belki w kolorze
+ * pierwszego emoji tej nazwy, razem z ich punktami — wszystkimi nazwanymi punktami, które na nich leżą (końce i punkty
+ * pośrodku, np. na osi t: pT″⁻, pT′⁻, pT⁻, p0, pT⁺, pT′⁺, pT″⁺). Z nazw jednego odcinka (np. tx⁺ i wx⁺) naraz może
+ * być wybrana tylko jedna. Nazwa stoi przy odcinku na znaczniku w tym samym kolorze, a nazwy punktów — jak w
+ * elemencie „punkty”.
  */
 export default function Odcinki( { scena, dziedzina }: ElementScenyProps ) {
-	const [ wybrane, przelacz, ustaw ] = useWybor<NazwaOdcinka>();
+	const [ wybrane, przelacz, ustaw ] = useWybor<NazwaOdcinka>( nazwyOdcinka );
 	const [ nazwy, setNazwy ] = useState( true );
 	const [ wielkosc, setWielkosc ] = useState<number>( WIELKOSC_PUNKTU[0] );
 
@@ -64,7 +65,7 @@ export default function Odcinki( { scena, dziedzina }: ElementScenyProps ) {
 				...lista.map( ( n ): NapisElementu => {
 					const [ a, b, [ r ] ] = ODCINKI_SZESCIANU[n];
 					const [ tlo, tekst ] = KOLORY_PUNKTOW[r];
-					return [ tekstOdcinka( n ), tekst, naPudlo( suma( a, razy( roznica( b, a ), NAZWA_NA_ODCINKU ) ), dziedzina ), tlo, 0 ];
+					return [ n, tekst, naPudlo( suma( a, razy( roznica( b, a ), NAZWA_NA_ODCINKU ) ), dziedzina ), tlo, 0 ];
 				} ),
 				...napisyPunktow( punkty, dziedzina ),
 			],
@@ -83,7 +84,7 @@ export default function Odcinki( { scena, dziedzina }: ElementScenyProps ) {
 			wybrane={wybrane}
 			przelacz={przelacz}
 			ustaw={ustaw}
-			tekst={tekstOdcinka}
+			tekst={( n ) => n}
 			styl={( n ) => stylZnacznika( ODCINKI_SZESCIANU[n][2] )}
 			opis={opisOdcinka}
 		/>

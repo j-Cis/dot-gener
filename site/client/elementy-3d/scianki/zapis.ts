@@ -7,7 +7,7 @@
 import { type NazwaScianki, SCIANKI_SZESCIANU } from "@/site/common/geom3d/scianki-szescianu.ts";
 import { ulamek } from "@/site/client/elementy-3d/punkty/zapis.ts";
 
-/** Opis po najechaniu: nazwa i rogi po obwodzie, np. „fo1 T⁺ oct: (0, 0, 1), (0, 1, 0), (1, 0, 0)”. */
+/** Opis po najechaniu: nazwa i rogi po obwodzie, np. „T⁺: (0, 0, 1), (0, 1, 0), (1, 0, 0)”. */
 export function opisScianki( n: NazwaScianki ): string {
 	return `${n}: ${SCIANKI_SZESCIANU[n][0].map( ( r ) => `(${r.map( ulamek ).join( ", " )})` ).join( ", " )}`;
 }

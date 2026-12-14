@@ -8,8 +8,8 @@ import type { RodzinaPunktu } from "@/site/common/geom3d/punkty-szescianu.ts";
 import { KOLORY_PUNKTOW } from "@/site/client/elementy-3d/punkty/kolory.ts";
 
 /**
- * Styl znacznika w menu dla nazwy z jednym albo kilkoma kolorami (emoji w drafts/ŹRÓDŁO_NAZW.ts.txt, np. 🔵🟨 dla
- * „zw hex”): tło i tekst w pierwszym kolorze, a pozostałe kolory — pasek u dołu znacznika, po równo, w tej samej
+ * Styl znacznika w menu dla nazwy z jednym albo kilkoma kolorami (emoji w drafts/ŹRÓDŁO_NAZW.html, np. 🔵🟨 dla
+ * „zw”): tło i tekst w pierwszym kolorze, a pozostałe kolory — pasek u dołu znacznika, po równo, w tej samej
  * kolejności co emoji.
  */
 export function stylZnacznika( [ pierwsza, ...pozostale ]: readonly [ RodzinaPunktu, ...RodzinaPunktu[] ] ): string {

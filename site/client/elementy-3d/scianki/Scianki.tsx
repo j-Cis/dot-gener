@@ -28,7 +28,7 @@ import { opisScianki } from "@/site/client/elementy-3d/scianki/zapis.ts";
 const srodekRogow = ( rogi: readonly Wektor3[] ): Wektor3 => razy( rogi.reduce( suma, [ 0, 0, 0 ] ), 1 / rogi.length );
 
 /**
- * Element sceny „ścianki”: wybrane w menu ścianki z drafts/ŹRÓDŁO_NAZW.ts.txt z półprzezroczystym tłem, wytłuszczonymi
+ * Element sceny „ścianki”: wybrane w menu ścianki (nazwy jak w drafts/ŹRÓDŁO_NAZW.html) z półprzezroczystym tłem, wytłuszczonymi
  * krawędziami (belkami) i ich punktami — wszystkimi nazwanymi punktami, które leżą na ściance (rogi, środki krawędzi,
  * środek itd.). Kolor ścianki to kolor emoji jej nazwy; nazwa stoi w środku ścianki na znaczniku w tym kolorze.
  */
