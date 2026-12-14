@@ -17,8 +17,7 @@ export function ulamek( v: number ): string {
 	return String( v );
 }
 
-/** Opis punktu jak w tabeli: „pTᶻ⁰ = (1/2, 1/2, 0) = pP⁺′”. */
+/** Opis punktu: „pTᶻ⁰ = (1/2, 1/2, 0)”. */
 export function opisPunktu( n: NazwaPunktu ): string {
-	const [ wsp, , drugaNazwa ] = PUNKTY_SZESCIANU[n];
-	return `${n} = (${wsp.map( ulamek ).join( ", " )})${drugaNazwa === null ? "" : ` = ${drugaNazwa}`}`;
+	return `${n} = (${PUNKTY_SZESCIANU[n][0].map( ulamek ).join( ", " )})`;
 }

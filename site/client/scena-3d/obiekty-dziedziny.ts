@@ -100,7 +100,7 @@ const polowa = ( [ a, b ]: Przedzial ): number => ( a + b ) / 2;
 
 /**
  * 24 kreski łączące połowy krawędzi pudła. Przy każdym z 8 wierzchołków schodzą się 3 krawędzie; ich połowy łączymy
- * w trójkąt (np. przy pE⁺: pI⁺, pN⁺, pP⁺). To cięcia pudła płaszczyznami T±², U±², V±², W±² (środki pF±, pH±, pL±, pS±).
+ * w trójkąt (np. przy pT″⁺: pE⁺, pL⁺, pR⁺). To cięcia pudła płaszczyznami T±², U±², V±², W±² (środki pT′±, pU′±, pV′±, pW′±).
  * Każda kreska leży na ścianie pudła, a 4 kreski jednej ściany tworzą kwadrat wpisany w tę ścianę.
  */
 function polowyKrawedzi( [ x, y, z ]: Dziedzina ): Odcinki {
@@ -120,10 +120,10 @@ function polowyKrawedzi( [ x, y, z ]: Dziedzina ): Odcinki {
 
 /**
  * Cięcia pudła płaszczyznami T±¹, U±¹, V±¹, W±¹ (środki pT±, pU±, pV±, pW±). Każda z nich przechodzi przez 3 wierzchołki pudła:
- * sąsiadów jednego wierzchołka po krawędziach (np. T⁺¹ przez pG⁻, pK⁻, pR⁻ — sąsiadów pE⁺). Tnie więc pudło
+ * sąsiadów jednego wierzchołka po krawędziach (np. T⁺¹ przez pU″⁻, pV″⁻, pW″⁻ — sąsiadów pT″⁺). Tnie więc pudło
  * w trójkąt, którego boki to przekątne ścian. 8 trójkątów ma 24 boki, ale każda przekątna ściany należy do dwóch
  * takich płaszczyzn — rysujemy więc 12 różnych kresek: obie przekątne każdej ściany. Razem to krawędzie dwóch
- * czworościanów foremnych: pE⁺ pG⁺ pK⁺ pR⁺ i pE⁻ pG⁻ pK⁻ pR⁻.
+ * czworościanów foremnych: pT″⁺ pU″⁺ pV″⁺ pW″⁺ i pT″⁻ pU″⁻ pV″⁻ pW″⁻.
  */
 function cieciaPrzezWierzcholki( [ x, y, z ]: Dziedzina ): Odcinki {
 	const [ x0, x1 ] = x, [ y0, y1 ] = y, [ z0, z1 ] = z;
@@ -136,7 +136,7 @@ function cieciaPrzezWierzcholki( [ x, y, z ]: Dziedzina ): Odcinki {
 
 /**
  * 12 krawędzi ośmiościanu foremnego z punktów ścianowych pudła (pX±, pY±, pZ±): każdy punkt łączymy z czterema
- * pozostałymi poza przeciwległym. Połowy tych krawędzi to punkty pI±′ … pQ±′, a ściany ośmiościanu leżą
+ * pozostałymi poza przeciwległym. Połowy tych krawędzi to punkty pTˣ⁰ … pWᶻ⁰, a ściany ośmiościanu leżą
  * w płaszczyznach T±¹, U±¹, V±¹, W±¹ (środki ścian to pT±, pU±, pV±, pW±).
  */
 function osmioscian( [ x, y, z ]: Dziedzina ): Odcinki {

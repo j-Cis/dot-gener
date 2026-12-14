@@ -10,7 +10,7 @@ import { KOLORY_PUNKTOW } from "@/site/client/elementy-3d/punkty/kolory.ts";
 import { opisPunktu } from "@/site/client/elementy-3d/punkty/zapis.ts";
 
 /**
- * Menu punktów: nazwy na scenie (wł./wył.), wielkość kul i grupy punktów z tabeli ściany.html. Każdy punkt to znacznik
+ * Menu punktów: nazwy na scenie (wł./wył.), wielkość kul i grupy punktów z drafts/ŹRÓDŁO_NAZW.ts.txt. Każdy punkt to znacznik
  * w swoim kolorze — kliknięcie pokazuje go albo chowa; niewybrane są przygaszone. Przy grupie przyciski
  * „wszystkie” / „żadne”, a po najechaniu na znacznik — jego współrzędne.
  */
