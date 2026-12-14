@@ -10,7 +10,7 @@ import type { NapisElementu } from "@/site/client/scena-3d/element-sceny.ts";
 import { type Kamera, ustawKamere } from "@/site/client/scena-3d/kamera.ts";
 import type { Nawigacja3D } from "@/site/client/scena-3d/nawigacja.ts";
 import { KOLORY_OSI, obiektyDziedziny, odcinekOsi, przekatna, PRZEKATNE } from "@/site/client/scena-3d/obiekty-dziedziny.ts";
-import { orientacja } from "@/site/client/scena-3d/orientacja.ts";
+import { macierzOrientacji } from "@/site/client/scena-3d/orientacja.ts";
 import { rozsunNapisy } from "@/site/client/scena-3d/rozsun-napisy.ts";
 import type { Ustawienia3D } from "@/site/client/scena-3d/ustawienia.ts";
 import { zwolnij } from "@/site/client/scena-3d/zwolnij.ts";
@@ -177,7 +177,7 @@ export function utworzScene<K extends string>( plotno: HTMLCanvasElement, napisy
 		rysuj( { nawigacja: n, dziedzina, ustawienia } ) {
 			odswiezObiekty( dziedzina, ustawienia );
 			const [ x, y, z ] = dziedzina;
-			obrotowa.matrix.copy( orientacja( n.obrot, n.odchylenie, n.rotacja ) )
+			obrotowa.matrix.copy( macierzOrientacji( n.orientacja ) )
 				.scale( new Vector3( BOK / ( x[1] - x[0] ), BOK / ( y[1] - y[0] ), BOK / ( z[1] - z[0] ) ) );
 			obrotowa.matrixWorldNeedsUpdate = true;
 			swiat.position.set( -srodek( x ), -srodek( y ), -srodek( z ) );

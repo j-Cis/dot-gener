@@ -10,7 +10,7 @@ import { island } from "@/web/island.ts";
 import { ELEMENTY_3D, type KluczElementu3D } from "@/site/client/registries/for-island-3d.ts";
 import { dziedzinaSymetryczna } from "@/site/client/scena-3d/dziedzina.ts";
 import type { NapisElementu, PolaczenieZeScena } from "@/site/client/scena-3d/element-sceny.ts";
-import { type Nawigacja3D, NAWIGACJA_DOMYSLNA, odwroc, widokNaOs, ZAKRESY } from "@/site/client/scena-3d/nawigacja.ts";
+import { czyKat, drugaStrona, type Nawigacja3D, NAWIGACJA_DOMYSLNA, obroc, type SuwakNawigacji, widokNaOs, ZAKRESY } from "@/site/client/scena-3d/nawigacja.ts";
 import { type Scena3D, utworzScene } from "@/site/client/scena-3d/scena.ts";
 import { USTAWIENIA_DOMYSLNE } from "@/site/client/scena-3d/ustawienia.ts";
 import { type NazwaOsi, NAZWY_OSI, plaszczyzna, rownaniePlaszczyzny } from "@/site/common/geom3d/osie.ts";
@@ -18,7 +18,8 @@ import { type NazwaOsi, NAZWY_OSI, plaszczyzna, rownaniePlaszczyzny } from "@/si
 /**
  * Wyspa do eksperymentów z kanwą 3D: panel ustawień, scena i pasek suwaków nawigacji pod nią.
  * Widok zmienia się tylko suwakami (OBRÓT, ODCHYLENIE, ROTACJA, ZOOM, RZUT) i przyciskami szybkich widoków pod nimi;
- * kursor na scenie niczego nie zmienia, a kółko myszy przewija stronę.
+ * kursor na scenie niczego nie zmienia, a kółko myszy przewija stronę. OBRÓT, ODCHYLENIE i ROTACJA obracają scenę
+ * wokół osi ekranu przez p0: pionowej ⬛oʸ, poziomej ⬛oˣ i osi patrzenia ⬛oᶻ (scena-3d/nawigacja.ts).
  *
  * Kanwa nie zna elementów, które się na niej umieszcza: strona wybiera je kluczami z rejestru
  * (registries/for-island-3d.ts), a każdy element dostaje w panelu swoją sekcję i połączenie ze sceną
@@ -46,7 +47,7 @@ const MAX_PANEL = 0.6;
 const stopnie = ( v: number ): string => `${Math.round( v * 10 ) / 10}°`;
 
 /** Suwak nawigacji: [klucz, napis, wartość do wyświetlenia, opcjonalne napisy na końcach]. */
-type Suwak = readonly [ klucz: keyof Nawigacja3D, napis: string, wartosc: ( v: number ) => string, konce?: readonly [ poczatek: string, koniec: string ] ];
+type Suwak = readonly [ klucz: SuwakNawigacji, napis: string, wartosc: ( v: number ) => string, konce?: readonly [ poczatek: string, koniec: string ] ];
 
 const SUWAKI: readonly Suwak[] = [
 	[ "obrot", "OBRÓT", stopnie ],
@@ -80,6 +81,11 @@ export default island(
 		const [ pelnyEkran, setPelnyEkran ] = useState( false );
 		/** Szybkie widoki od strony końca „−” osi (z tyłu płaszczyzny) zamiast „+”. */
 		const [ zTylu, setZTylu ] = useState( false );
+		/** Siatka na płaszczyźnie XY (z = 0): wł./wył. Ustawienia zmieniają się tylko z nią, więc scena przebudowuje siatkę tylko po przełączeniu. */
+		const [ siatka, setSiatka ] = useState( USTAWIENIA_DOMYSLNE.plaszczyzna );
+		const ustawienia = useMemo( () => ( { ...USTAWIENIA_DOMYSLNE, plaszczyzna: siatka } ), [ siatka ] );
+		const ustawieniaTeraz = useRef( ustawienia );
+		ustawieniaTeraz.current = ustawienia;
 		/** Nawigacja i dziedzina z ostatniego renderu — dla klatki rysowanej poza renderem (ResizeObserver, rAF). */
 		const nawigacjaTeraz = useRef( nawigacja );
 		nawigacjaTeraz.current = nawigacja;
@@ -91,7 +97,7 @@ export default island(
 
 		const rysuj = () => {
 			raf.current = null;
-			scena.current?.rysuj( { nawigacja: nawigacjaTeraz.current, dziedzina: dziedzinaTeraz.current, ustawienia: USTAWIENIA_DOMYSLNE } );
+			scena.current?.rysuj( { nawigacja: nawigacjaTeraz.current, dziedzina: dziedzinaTeraz.current, ustawienia: ustawieniaTeraz.current } );
 		};
 		const zaplanuj = () => {
 			if ( raf.current === null ) raf.current = requestAnimationFrame( rysuj );
@@ -147,24 +153,22 @@ export default island(
 			};
 		}, [] );
 
-		// nowa klatka po każdej zmianie nawigacji albo zakresu osi
-		useEffect( zaplanuj, [ nawigacja, dziedzina ] );
+		// nowa klatka po każdej zmianie nawigacji, zakresu osi albo ustawień
+		useEffect( zaplanuj, [ nawigacja, dziedzina, ustawienia ] );
 
-		const zmien = ( k: keyof Nawigacja3D, v: number ) => {
+		const zmien = ( k: SuwakNawigacji, v: number ) => {
 			const [ min, max ] = ZAKRESY[k];
-			setNawigacja( ( n ) => ( { ...n, [k]: Math.min( max, Math.max( min, v ) ) } ) );
+			const w = Math.min( max, Math.max( min, v ) );
+			setNawigacja( ( n ) => czyKat( k ) ? obroc( n, k, w ) : { ...n, [k]: w } );
 		};
+		/** Szybki widok: ustawia orientację i zeruje suwaki kątów. */
 		const pokazWidok = ( os: NazwaOsi ) => {
-			const [ obrot, odchylenie ] = widokNaOs( os, zTylu );
-			setNawigacja( ( n ) => ( { ...n, obrot, odchylenie, rotacja: 0 } ) );
+			setNawigacja( ( n ) => ( { ...n, orientacja: widokNaOs( os, zTylu ), obrot: 0, odchylenie: 0, rotacja: 0 } ) );
 		};
-		/** Przełącza przód/tył dla kolejnych widoków i od razu przenosi kamerę na drugą stronę. */
+		/** Przełącza przód/tył dla kolejnych widoków i od razu obraca scenę na drugą stronę (pół obrotu wokół ⬛oʸ). */
 		const odwrocStrone = () => {
 			setZTylu( ( z ) => !z );
-			setNawigacja( ( n ) => {
-				const [ obrot, odchylenie ] = odwroc( n.obrot, n.odchylenie );
-				return { ...n, obrot, odchylenie };
-			} );
+			setNawigacja( ( n ) => ( { ...n, orientacja: drugaStrona( n.orientacja ) } ) );
 		};
 
 		// pełny ekran całej wyspy; stan czytamy ze zdarzenia, bo wyjść można też klawiszem Esc
@@ -298,6 +302,15 @@ export default island(
 						onClick={odwrocStrone}
 					>
 						{zTylu ? "tył" : "przód"}
+					</button>
+					<button
+						type="button"
+						class="kanwa3d-przycisk"
+						aria-pressed={siatka}
+						title={siatka ? "Ukryj siatkę na płaszczyźnie XY (z = 0)" : "Pokaż siatkę na płaszczyźnie XY (z = 0)"}
+						onClick={() => setSiatka( ( s ) => !s )}
+					>
+						siatka XY
 					</button>
 				</div>
 			</div>
