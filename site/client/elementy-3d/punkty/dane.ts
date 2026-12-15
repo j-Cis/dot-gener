@@ -9,7 +9,7 @@ import type { NazwaPunktu } from "@/site/common/geom3d/punkty-szescianu.ts";
 /** Grupa w menu punktów: [tytuł, punkty po kolei]. */
 export type GrupaPunktow = readonly [ tytul: string, punkty: readonly NazwaPunktu[] ];
 
-/** Grupy menu — rodzaje punktów z drafts/ŹRÓDŁO_NAZW.ts.txt, w kolejności z tego pliku. Każdy punkt jest w dokładnie jednej grupie. */
+/** Grupy menu — rodzaje punktów z projects/GRID3D/ŹRÓDŁO_NAZW.html, w kolejności z tego pliku. Każdy punkt jest w dokładnie jednej grupie. */
 export const GRUPY_PUNKTOW: readonly GrupaPunktow[] = [
 	[ "Środek", [ "p0" ] ],
 	[ "Wierzchołki ośmiościanu (środki ścian sześcianu)", [ "pZ⁺", "pZ⁻", "pY⁺", "pY⁻", "pX⁺", "pX⁻" ] ],

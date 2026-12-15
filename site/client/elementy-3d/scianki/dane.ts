@@ -8,7 +8,7 @@ import type { NazwaScianki } from "@/site/common/geom3d/scianki-szescianu.ts";
 import type { GrupaZnacznikow } from "@/site/client/elementy-3d/wspolne/MenuZnacznikow.tsx";
 
 /**
- * Grupy menu ścianek — części z drafts/ŹRÓDŁO_NAZW.ts.txt, w kolejności z tego pliku. Każda ścianka jest w dokładnie
+ * Grupy menu ścianek — części z projects/GRID3D/ŹRÓDŁO_NAZW.html, w kolejności z tego pliku. Każda ścianka jest w dokładnie
  * jednej grupie.
  */
 export const GRUPY_SCIANEK: readonly GrupaZnacznikow<NazwaScianki>[] = [

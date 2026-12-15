@@ -10,13 +10,13 @@ import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
 /**
  * Rodzina punktu: środek („0”), oś z puli (osie.ts) albo oś wierzchołkowa przy osi układu (odcienie „tz” … „wx” z tabeli
  * ściany.html; teraz żaden punkt ich nie używa). Od rodziny zależy kolor punktu (punkty/kolory.ts) — jak emoji przy
- * nazwie w drafts/ŹRÓDŁO_NAZW.ts.txt; środki krawędzi sześcianu mają jaśniejszy albo ciemniejszy odcień swojego koloru.
+ * nazwie w projects/GRID3D/ŹRÓDŁO_NAZW.html; środki krawędzi sześcianu mają jaśniejszy albo ciemniejszy odcień swojego koloru.
  */
 export type RodzinaPunktu = "0" | NazwaOsi | `${"t" | "u" | "v" | "w"}${"x" | "y" | "z"}`;
 
 /**
  * Nazwane punkty sześcianu o wierzchołkach (±1, ±1, ±1): nazwa → [współrzędne, rodzina]. Nazwy, współrzędne i kolejność
- * z drafts/ŹRÓDŁO_NAZW.ts.txt (λ = 1):
+ * z projects/GRID3D/ŹRÓDŁO_NAZW.html (λ = 1):
  * - p0 — środek; pX±, pY±, pZ± — wierzchołki ośmiościanu (środki ścian sześcianu);
  * - pT″±, pU″±, pV″±, pW″± — wierzchołki sześcianu (końce osi t, u, v, w);
  * - pE±, pF± (🔴), pK±, pL± (🟢), pR±, pS± (🔵) — środki krawędzi sześcianu, np. pE⁺ = (0, 1, 1);
@@ -46,14 +46,14 @@ export const PUNKTY_SZESCIANU = {
 	"pE⁻": [ [ 0, -1, -1 ], "e" ],
 	"pF⁺": [ [ 0, 1, -1 ], "f" ],
 	"pF⁻": [ [ 0, -1, 1 ], "f" ],
-	"pK⁺": [ [ -1, 0, 1 ], "k" ],
-	"pK⁻": [ [ 1, 0, -1 ], "k" ],
-	"pL⁺": [ [ 1, 0, 1 ], "l" ],
-	"pL⁻": [ [ -1, 0, -1 ], "l" ],
+	"pK⁺": [ [ 1, 0, 1 ], "k" ],
+	"pK⁻": [ [ -1, 0, -1 ], "k" ],
+	"pL⁺": [ [ -1, 0, 1 ], "l" ],
+	"pL⁻": [ [ 1, 0, -1 ], "l" ],
 	"pR⁺": [ [ 1, 1, 0 ], "r" ],
 	"pR⁻": [ [ -1, -1, 0 ], "r" ],
-	"pS⁺": [ [ -1, 1, 0 ], "s" ],
-	"pS⁻": [ [ 1, -1, 0 ], "s" ],
+	"pS⁺": [ [ 1, -1, 0 ], "s" ],
+	"pS⁻": [ [ -1, 1, 0 ], "s" ],
 	"pW⁺": [ [ 1 / 3, -1 / 3, -1 / 3 ], "w" ],
 	"pW⁻": [ [ -1 / 3, 1 / 3, 1 / 3 ], "w" ],
 	"pW′⁺": [ [ 2 / 3, -2 / 3, -2 / 3 ], "w" ],

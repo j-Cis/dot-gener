@@ -13,7 +13,8 @@ import type { NapisElementu, PolaczenieZeScena } from "@/site/client/scena-3d/el
 import { czyKat, drugaStrona, type Nawigacja3D, NAWIGACJA_DOMYSLNA, obroc, type SuwakNawigacji, widokNaOs, ZAKRESY } from "@/site/client/scena-3d/nawigacja.ts";
 import { type Scena3D, utworzScene } from "@/site/client/scena-3d/scena.ts";
 import { USTAWIENIA_DOMYSLNE } from "@/site/client/scena-3d/ustawienia.ts";
-import { type NazwaOsi, NAZWY_OSI, plaszczyzna, rownaniePlaszczyzny } from "@/site/common/geom3d/osie.ts";
+import { czyNazwaOsi, type NazwaOsiWidoku, NAZWY_OSI_WIDOKOW, RODZINY_OSI_FAZ, rownaniePlaszczyzny } from "@/site/common/geom3d/osie.ts";
+import { KOLORY_PUNKTOW } from "@/site/client/elementy-3d/punkty/kolory.ts";
 
 /**
  * Wyspa do eksperymentów z kanwą 3D: panel ustawień, scena i pasek suwaków nawigacji pod nią.
@@ -58,8 +59,14 @@ const SUWAKI: readonly Suwak[] = [
 ];
 
 /** Opis przycisku szybkiego widoku ⊥os. */
-const opisWidoku = ( os: NazwaOsi, zTylu: boolean ): string =>
-	`Rzut na płaszczyznę ${plaszczyzna( os )}: ${rownaniePlaszczyzny( os )} — ${zTylu ? "z tyłu, od strony −" : "z przodu, od strony +"}${os}`;
+const opisWidoku = ( os: NazwaOsiWidoku, zTylu: boolean ): string =>
+	`Rzut na płaszczyznę ⊥${os}: ${rownaniePlaszczyzny( os )} — ${zTylu ? "z tyłu, od strony −" : "z przodu, od strony +"}${os}`;
+
+/** Kolory przycisku szybkiego widoku — jak oś w systemie (punkty/kolory.ts); osie faz w kolorze swojej osi układu. */
+const stylWidoku = ( os: NazwaOsiWidoku ): string => {
+	const [ tlo, tekst ] = KOLORY_PUNKTOW[czyNazwaOsi( os ) ? os : RODZINY_OSI_FAZ[os]];
+	return `background: ${tlo}; color: ${tekst}`;
+};
 
 /** Ikony przycisku pełnego ekranu: narożniki na zewnątrz (wejście) i do środka (wyjście). */
 const IKONA_PELNY = "M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4";
@@ -162,7 +169,7 @@ export default island(
 			setNawigacja( ( n ) => czyKat( k ) ? obroc( n, k, w ) : { ...n, [k]: w } );
 		};
 		/** Szybki widok: ustawia orientację i zeruje suwaki kątów. */
-		const pokazWidok = ( os: NazwaOsi ) => {
+		const pokazWidok = ( os: NazwaOsiWidoku ) => {
 			setNawigacja( ( n ) => ( { ...n, orientacja: widokNaOs( os, zTylu ), obrot: 0, odchylenie: 0, rotacja: 0 } ) );
 		};
 		/** Przełącza przód/tył dla kolejnych widoków i od razu obraca scenę na drugą stronę (pół obrotu wokół ⬛oʸ). */
@@ -289,9 +296,16 @@ export default island(
 					} )}
 				</div>
 				<div class="kanwa3d-widoki" role="group" aria-label="Szybkie widoki: rzut na płaszczyznę">
-					{NAZWY_OSI.map( ( os ) => (
-						<button key={os} type="button" class="kanwa3d-przycisk" title={opisWidoku( os, zTylu )} onClick={() => pokazWidok( os )}>
-							{plaszczyzna( os )}
+					{NAZWY_OSI_WIDOKOW.map( ( os ) => (
+						<button
+							key={os}
+							type="button"
+							class="kanwa3d-przycisk"
+							style={stylWidoku( os )}
+							title={opisWidoku( os, zTylu )}
+							onClick={() => pokazWidok( os )}
+						>
+							⊥{os}
 						</button>
 					) )}
 					<button

@@ -8,7 +8,7 @@ import type { Dziedzina, Przedzial } from "@/site/client/scena-3d/dziedzina.ts";
 import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
 
 /**
- * Punkty, odcinki i ścianki z drafts/ŹRÓDŁO_NAZW.ts.txt opisują sześcian (±1, ±1, ±1); na scenie tym sześcianem jest
+ * Punkty, odcinki i ścianki z projects/GRID3D/ŹRÓDŁO_NAZW.html opisują sześcian (±1, ±1, ±1); na scenie tym sześcianem jest
  * pudło kanwy — tak jak dla kresek-cięć i ośmiościanu (obiekty-dziedziny.ts) — więc np. pX⁺ leży w środku ściany
  * pudła, a pT″⁺ w jego wierzchołku.
  */

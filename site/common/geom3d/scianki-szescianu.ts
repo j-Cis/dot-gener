@@ -9,7 +9,7 @@ import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
 
 /**
  * Nazwane ścianki sześcianu o wierzchołkach (±1, ±1, ±1): nazwa → [rogi po obwodzie, rodzina]. Nazwy jak w
- * drafts/ŹRÓDŁO_NAZW.html (np. Z⁺, T⁺, T′⁺, Z⁰), rogi i kolejność z drafts/ŹRÓDŁO_NAZW.ts.txt (λ = 1). Rodzina to kolor
+ * projects/GRID3D/ŹRÓDŁO_NAZW.html (np. Z⁺, T⁺, T′⁺, Z⁰), rogi i kolejność z projects/GRID3D/ŹRÓDŁO_NAZW.html (λ = 1). Rodzina to kolor
  * z emoji nazwy. Każda ścianka jest płaska i wypukła, a jej rogi to nazwane punkty (punkty-szescianu.ts) — sprawdzone
  * przy przenoszeniu ze źródła.
  */

@@ -8,7 +8,7 @@ import type { NazwaOdcinka } from "@/site/common/geom3d/odcinki-szescianu.ts";
 import type { GrupaZnacznikow } from "@/site/client/elementy-3d/wspolne/MenuZnacznikow.tsx";
 
 /**
- * Grupy menu odcinków — części z drafts/ŹRÓDŁO_NAZW.ts.txt, w kolejności z tego pliku. Każda nazwa jest w dokładnie
+ * Grupy menu odcinków — części z projects/GRID3D/ŹRÓDŁO_NAZW.html, w kolejności z tego pliku. Każda nazwa jest w dokładnie
  * jednej grupie; nazwy jednego odcinka stoją obok siebie.
  */
 export const GRUPY_ODCINKOW: readonly GrupaZnacznikow<NazwaOdcinka>[] = [

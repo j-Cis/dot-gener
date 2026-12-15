@@ -4,7 +4,7 @@
 // ORCID: https://orcid.org/0009-0009-2907-3792
 // Repository: https://github.com/j-Cis/dot-gener
 
-import { type NazwaOsi, OSIE } from "@/site/common/geom3d/osie.ts";
+import { KIERUNKI_WIDOKOW, type NazwaOsiWidoku } from "@/site/common/geom3d/osie.ts";
 import { type Kwaternion, obrocWokolOsiEkranu, orientacjaZKierunku, type OsEkranu } from "@/site/client/scena-3d/orientacja.ts";
 
 /**
@@ -74,8 +74,8 @@ export const drugaStrona = ( q: Kwaternion ): Kwaternion => obrocWokolOsiEkranu(
  * po stronie końca „+” osi, z tyłu — po przeciwnej; oś z świata jest do góry ekranu. Przy patrzeniu pionowo (oś z)
  * azymut nie wynika z kierunku — bierzemy −90°, żeby oś x szła w prawo, a y do góry.
  */
-export function widokNaOs( os: NazwaOsi, zTylu: boolean ): Kwaternion {
-	const [ x, y, z ] = OSIE[os];
+export function widokNaOs( os: NazwaOsiWidoku, zTylu: boolean ): Kwaternion {
+	const [ x, y, z ] = KIERUNKI_WIDOKOW[os];
 	const wysokosc = Math.asin( z / Math.hypot( x, y, z ) ) * 180 / Math.PI;
 	const azymut = x === 0 && y === 0 ? -90 : Math.atan2( y, x ) * 180 / Math.PI;
 	return zTylu ? orientacjaZKierunku( azymut + 180, -wysokosc ) : orientacjaZKierunku( azymut, wysokosc );

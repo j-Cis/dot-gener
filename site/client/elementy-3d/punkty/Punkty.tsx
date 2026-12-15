@@ -14,7 +14,7 @@ import WyborPunktow from "@/site/client/elementy-3d/punkty/WyborPunktow.tsx";
 import { naPudlo } from "@/site/client/elementy-3d/wspolne/na-pudlo.ts";
 
 /**
- * Element sceny „punkty”: wybrane w menu (WyborPunktow) punkty z drafts/ŹRÓDŁO_NAZW.ts.txt jako duże kule w swoich
+ * Element sceny „punkty”: wybrane w menu (WyborPunktow) punkty z projects/GRID3D/ŹRÓDŁO_NAZW.html jako duże kule w swoich
  * kolorach, z nazwami na znacznikach w tych samych kolorach. Punkty opisują sześcian (±1, ±1, ±1); na scenie tym
  * sześcianem jest pudło kanwy (wspolne/na-pudlo.ts), więc np. pX⁺ leży w środku ściany pudła, a pT″⁺ w jego
  * wierzchołku.

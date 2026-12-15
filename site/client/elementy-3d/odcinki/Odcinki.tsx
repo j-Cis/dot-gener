@@ -24,7 +24,7 @@ import { GRUPY_ODCINKOW, NAZWA_NA_ODCINKU, PROMIEN_ODCINKA } from "@/site/client
 import { opisOdcinka } from "@/site/client/elementy-3d/odcinki/zapis.ts";
 
 /**
- * Element sceny „odcinki”: wybrane w menu nazwy odcinków (drafts/ŹRÓDŁO_NAZW.html) jako wytłuszczone belki w kolorze
+ * Element sceny „odcinki”: wybrane w menu nazwy odcinków (projects/GRID3D/ŹRÓDŁO_NAZW.html) jako wytłuszczone belki w kolorze
  * pierwszego emoji tej nazwy, razem z ich punktami — wszystkimi nazwanymi punktami, które na nich leżą (końce i punkty
  * pośrodku, np. na osi t: pT″⁻, pT′⁻, pT⁻, p0, pT⁺, pT′⁺, pT″⁺). Z nazw jednego odcinka (np. tx⁺ i wx⁺) naraz może
  * być wybrana tylko jedna. Nazwa stoi przy odcinku na znaczniku w tym samym kolorze, a nazwy punktów — jak w

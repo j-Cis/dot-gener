@@ -4,11 +4,12 @@
 // ORCID: https://orcid.org/0009-0009-2907-3792
 // Repository: https://github.com/j-Cis/dot-gener
 
+import type { RodzinaEmoji } from "@/site/common/geom3d/rodzina-emoji.ts";
 import { iloczynSkalarny, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
 
 /**
  * Pula 13 osi przez początek układu i 13 płaszczyzn do nich prostopadłych (⊥x … ⊥s). Nazwy i kierunki osi jak
- * w drafts/ŹRÓDŁO_NAZW.ts.txt. Oś to cała prosta (−∞ … 0 … +∞); kierunek podany tu wskazuje jej koniec „+”, przy którym
+ * w projects/GRID3D/ŹRÓDŁO_NAZW.html. Oś to cała prosta (−∞ … 0 … +∞); kierunek podany tu wskazuje jej koniec „+”, przy którym
  * stoi nazwa; koniec „−” leży naprzeciw:
  * - x, y, z — osie przez środki ścian sześcianu (osie układu), końce pX±, pY±, pZ±;
  * - t, u, v, w — osie przez wierzchołki sześcianu, końce pT″±, pU″±, pV″±, pW″±; końce „+” to wierzchołki
@@ -17,7 +18,7 @@ import { iloczynSkalarny, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
  *   do osi układu: e, f ⊥ x (w płaszczyźnie YZ), k, l ⊥ y (w XZ), r, s ⊥ z (w XY). Koniec „+” to środek krawędzi
  *   równoległej do tej osi układu, np. dla e: pE⁺ = (0, 1, 1) — środek krawędzi od pW″⁻ do pT″⁺.
  *
- * Osie a … d, g … j, m … q z drafts/ŹRÓDŁO_NAZW.ts.txt (przez środki krawędzi faz) nie są w tej puli; pokazuje je
+ * Osie a … d, g … j, m … q z projects/GRID3D/ŹRÓDŁO_NAZW.html (przez środki krawędzi faz) nie są w tej puli; pokazuje je
  * element „odcinki”.
  */
 export const OSIE = {
@@ -30,10 +31,10 @@ export const OSIE = {
 	w: [ 1, -1, -1 ],
 	e: [ 0, 1, 1 ],
 	f: [ 0, 1, -1 ],
-	k: [ -1, 0, 1 ],
-	l: [ 1, 0, 1 ],
+	k: [ 1, 0, 1 ],
+	l: [ -1, 0, 1 ],
 	r: [ 1, 1, 0 ],
-	s: [ -1, 1, 0 ],
+	s: [ 1, -1, 0 ],
 } as const satisfies Readonly<Record<string, Wektor3>>;
 
 export type NazwaOsi = keyof typeof OSIE;
@@ -67,11 +68,62 @@ export function rozbierzBlokade( b: Blokada ): readonly [ rodzaj: "os" | "plaszc
 	throw new Error( `rozbierzBlokade: nieznana blokada ${b}` );
 }
 
-/** Równanie płaszczyzny ⊥os w zapisie jak „x − y + z = 0”. */
-export function rownaniePlaszczyzny( os: NazwaOsi ): string {
-	const [ x, y, z ] = OSIE[os];
+/**
+ * Osie przez środki krawędzi faz — końce „+” to punkty pA⁺ … pQ⁺ (projects/GRID3D/ŹRÓDŁO_NAZW.html), tu pomnożone
+ * przez 2, żeby współrzędne były całkowite (kierunek ten sam): a … d przy osi x (🔴), g … j przy y (🟢), m … q przy
+ * z (🔵). Służą tylko szybkim widokom; nie należą do puli blokad ani nie są rysowane jako osie sceny.
+ */
+export const OSIE_FAZ = {
+	a: [ 2, 1, 1 ],
+	b: [ -2, 1, -1 ],
+	c: [ -2, -1, 1 ],
+	d: [ 2, -1, -1 ],
+	g: [ 1, 2, 1 ],
+	h: [ -1, 2, -1 ],
+	i: [ -1, -2, 1 ],
+	j: [ 1, -2, -1 ],
+	m: [ 1, 1, 2 ],
+	n: [ -1, 1, -2 ],
+	p: [ -1, -1, 2 ],
+	q: [ 1, -1, -2 ],
+} as const satisfies Readonly<Record<string, Wektor3>>;
+
+export type NazwaOsiFazy = keyof typeof OSIE_FAZ;
+
+/** Nazwy osi faz w kolejności. */
+export const NAZWY_OSI_FAZ = Object.keys( OSIE_FAZ ) as NazwaOsiFazy[];
+
+/** Kolor (emoji) każdej osi faz: oś układu, przy której leży. */
+export const RODZINY_OSI_FAZ: { readonly [N in NazwaOsiFazy]: RodzinaEmoji } = {
+	a: "x",
+	b: "x",
+	c: "x",
+	d: "x",
+	g: "y",
+	h: "y",
+	i: "y",
+	j: "y",
+	m: "z",
+	n: "z",
+	p: "z",
+	q: "z",
+};
+
+/** Oś, na którą jest szybki widok: z puli (OSIE) albo oś faz. */
+export type NazwaOsiWidoku = NazwaOsi | NazwaOsiFazy;
+
+/** Kierunki wszystkich osi szybkich widoków. */
+export const KIERUNKI_WIDOKOW: { readonly [N in NazwaOsiWidoku]: Wektor3 } = { ...OSIE, ...OSIE_FAZ };
+
+/** Nazwy osi szybkich widoków: najpierw pula, potem osie faz. */
+export const NAZWY_OSI_WIDOKOW: readonly NazwaOsiWidoku[] = [ ...NAZWY_OSI, ...NAZWY_OSI_FAZ ];
+
+/** Równanie płaszczyzny ⊥os w zapisie jak „x − y + z = 0” albo „2x + y + z = 0”. */
+export function rownaniePlaszczyzny( os: NazwaOsiWidoku ): string {
+	const [ x, y, z ] = KIERUNKI_WIDOKOW[os];
 	const skladniki = ( [ [ x, "x" ], [ y, "y" ], [ z, "z" ] ] as const ).filter( ( [ a ] ) => a !== 0 );
-	const tekst = skladniki.map( ( [ a, zmienna ], k ) => k === 0 ? ( a < 0 ? `−${zmienna}` : zmienna ) : `${a < 0 ? "−" : "+"} ${zmienna}` ).join( " " );
+	const wyraz = ( a: number, zmienna: string ) => `${Math.abs( a ) === 1 ? "" : Math.abs( a )}${zmienna}`;
+	const tekst = skladniki.map( ( [ a, zmienna ], k ) => k === 0 ? `${a < 0 ? "−" : ""}${wyraz( a, zmienna )}` : `${a < 0 ? "−" : "+"} ${wyraz( a, zmienna )}` ).join( " " );
 	return `${tekst} = 0`;
 }
 

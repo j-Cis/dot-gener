@@ -9,7 +9,7 @@ import type { RodzinaPunktu } from "@/site/common/geom3d/punkty-szescianu.ts";
 /**
  * Kolory punktów według rodziny: [kolor punktu (tło znacznika), kolor tekstu na znaczniku]. Rodziny tz … wx to
  * odcienie koloru osi wierzchołkowej: ciemniejszy przy z, średni przy y, jaśniejszy przy x (teraz żaden punkt ich nie
- * używa — punkty ᶻ, ʸ, ˣ mają kolory z emoji w drafts/ŹRÓDŁO_NAZW.ts.txt).
+ * używa — punkty ᶻ, ʸ, ˣ mają kolory z emoji w projects/GRID3D/ŹRÓDŁO_NAZW.html).
  *
  * Kolory z tabeli ściany.html; u, v, w (i ich odcienie) dopasowane do emoji z oznaczeń: ⬜ biały, 🟫 brązowy,
  * 🟨 żółty. Ich odcienie mają te same proporcje jasności co odcienie t w tabeli (z = 0.58·L, y = 0.80·L, x = L + 0.23),

@@ -9,7 +9,7 @@ import type { Wektor3 } from "@/site/common/geom3d/wektor3.ts";
 
 /**
  * Nazwane odcinki sześcianu o wierzchołkach (±1, ±1, ±1): nazwa → [początek, koniec, rodziny]. Nazwy jak w
- * drafts/ŹRÓDŁO_NAZW.html, odcinki i kolejność z drafts/ŹRÓDŁO_NAZW.ts.txt (λ = 1). Rodziny to kolory z emoji tej
+ * projects/GRID3D/ŹRÓDŁO_NAZW.html, odcinki i kolejność z projects/GRID3D/ŹRÓDŁO_NAZW.html (λ = 1). Rodziny to kolory z emoji tej
  * nazwy, po kolei (np. zt: 🔵🟪 → z, t); odcinek rysujemy w pierwszym. Jeden odcinek może mieć kilka nazw (np.
  * krawędź ośmiościanu: wzy⁻⁺⁺, tzy⁺⁺⁺, wyz⁻⁺⁺, tyz⁺⁺⁺) — mają wtedy te same końce. Końce to nazwane punkty
  * (punkty-szescianu.ts).
@@ -32,14 +32,14 @@ export const ODCINKI_SZESCIANU = {
 	h: [ [ 1 / 2, -1, 1 / 2 ], [ -1 / 2, 1, -1 / 2 ], [ "y" ] ],
 	i: [ [ 1 / 2, 1, -1 / 2 ], [ -1 / 2, -1, 1 / 2 ], [ "y" ] ],
 	j: [ [ -1 / 2, 1, 1 / 2 ], [ 1 / 2, -1, -1 / 2 ], [ "y" ] ],
-	k: [ [ 1, 0, -1 ], [ -1, 0, 1 ], [ "y" ] ],
-	l: [ [ -1, 0, -1 ], [ 1, 0, 1 ], [ "y" ] ],
+	k: [ [ -1, 0, -1 ], [ 1, 0, 1 ], [ "y" ] ],
+	l: [ [ 1, 0, -1 ], [ -1, 0, 1 ], [ "y" ] ],
 	m: [ [ -1 / 2, -1 / 2, -1 ], [ 1 / 2, 1 / 2, 1 ], [ "z" ] ],
 	n: [ [ 1 / 2, -1 / 2, 1 ], [ -1 / 2, 1 / 2, -1 ], [ "z" ] ],
 	p: [ [ 1 / 2, 1 / 2, -1 ], [ -1 / 2, -1 / 2, 1 ], [ "z" ] ],
 	q: [ [ -1 / 2, 1 / 2, 1 ], [ 1 / 2, -1 / 2, -1 ], [ "z" ] ],
 	r: [ [ -1, -1, 0 ], [ 1, 1, 0 ], [ "z" ] ],
-	s: [ [ 1, -1, 0 ], [ -1, 1, 0 ], [ "z" ] ],
+	s: [ [ -1, 1, 0 ], [ 1, -1, 0 ], [ "z" ] ],
 	zw: [ [ 1, -1, -1 ], [ 1, -1, 1 ], [ "z", "w" ] ],
 	zv: [ [ -1, -1, -1 ], [ -1, -1, 1 ], [ "z", "v" ] ],
 	zu: [ [ -1, 1, -1 ], [ -1, 1, 1 ], [ "z", "u" ] ],
