@@ -16,19 +16,19 @@ import { iloczynSkalarny, type Wektor3 } from "@/site/common/geom3d/wektor3.ts";
  *   czworościanu foremnego (suma równa 0, każda para pod kątem 109.47°);
  * - e, f, k, l, r, s — osie przez środki krawędzi sześcianu, końce pE±, pF±, pK±, pL±, pR±, pS±; parami prostopadłe
  *   do osi układu: e, f ⊥ x (w płaszczyźnie YZ), k, l ⊥ y (w XZ), r, s ⊥ z (w XY). Koniec „+” to środek krawędzi
- *   równoległej do tej osi układu, np. dla e: pE⁺ = (0, 1, 1) — środek krawędzi od pW″⁻ do pT″⁺.
+ *   równoległej do tej osi układu, np. dla e: pE⁺ = (0, 1, 1) — środek krawędzi od pU″⁻ do pT″⁺.
  *
  * Osie a … d, g … j, m … q z projects/GRID3D/ŹRÓDŁO_NAZW.html (przez środki krawędzi faz) nie są w tej puli; pokazuje je
  * element „odcinki”.
  */
 export const OSIE = {
-	v: [ -1, -1, 1 ],
+	v: [ -1, 1, -1 ],
 	t: [ 1, 1, 1 ],
 	x: [ 1, 0, 0 ], // (-)->(+):  0,0
 	y: [ 0, 1, 0 ], // (-)->(+): -90, 0
 	z: [ 0, 0, 1 ], // -90, 90
-	u: [ -1, 1, -1 ],
-	w: [ 1, -1, -1 ],
+	u: [ 1, -1, -1 ],
+	w: [ -1, -1, 1 ],
 	e: [ 0, 1, 1 ],
 	f: [ 0, 1, -1 ],
 	k: [ 1, 0, 1 ],
@@ -75,17 +75,17 @@ export function rozbierzBlokade( b: Blokada ): readonly [ rodzaj: "os" | "plaszc
  */
 export const OSIE_FAZ = {
 	a: [ 2, 1, 1 ],
-	b: [ -2, 1, -1 ],
-	c: [ -2, -1, 1 ],
-	d: [ 2, -1, -1 ],
+	b: [ 2, -1, -1 ],
+	c: [ -2, 1, -1 ],
+	d: [ -2, -1, 1 ],
 	g: [ 1, 2, 1 ],
-	h: [ -1, 2, -1 ],
-	i: [ -1, -2, 1 ],
-	j: [ 1, -2, -1 ],
+	h: [ 1, -2, -1 ],
+	i: [ -1, 2, -1 ],
+	j: [ -1, -2, 1 ],
 	m: [ 1, 1, 2 ],
-	n: [ -1, 1, -2 ],
-	p: [ -1, -1, 2 ],
-	q: [ 1, -1, -2 ],
+	n: [ 1, -1, -2 ],
+	p: [ -1, 1, -2 ],
+	q: [ -1, -1, 2 ],
 } as const satisfies Readonly<Record<string, Wektor3>>;
 
 export type NazwaOsiFazy = keyof typeof OSIE_FAZ;

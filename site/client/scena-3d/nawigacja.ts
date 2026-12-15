@@ -82,7 +82,7 @@ export function widokNaOs( os: NazwaOsiWidoku, zTylu: boolean ): Kwaternion {
 }
 
 /**
- * Widok na start: ⊥u z tyłu — kamera od strony (1, −1, 1), czyli końca „−” osi u. To rzut izometryczny z tej samej
+ * Widok na start: ⊥v z tyłu — kamera od strony (1, −1, 1), czyli końca „−” osi v (pV″⁻). To rzut izometryczny z tej samej
  * strony co domyślny widok Desmos 3D.
  */
-export const NAWIGACJA_DOMYSLNA: Nawigacja3D = { orientacja: widokNaOs( "u", true ), obrot: 0, odchylenie: 0, rotacja: 0, zoom: 0, rzut: 1 };
+export const NAWIGACJA_DOMYSLNA: Nawigacja3D = { orientacja: widokNaOs( "v", true ), obrot: 0, odchylenie: 0, rotacja: 0, zoom: 0, rzut: 1 };

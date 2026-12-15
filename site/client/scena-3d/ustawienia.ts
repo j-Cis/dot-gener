@@ -20,7 +20,7 @@ export interface Ustawienia3D {
 	/** Delikatne osie: przekątne pudła t, u, v, w i kierunki przekątnych ścian e, f, k, l, r, s (obiekty-dziedziny.ts). */
 	readonly przekatne: boolean;
 	/**
-	 * Cienkie kreski łączące połowy krawędzi pudła, które schodzą się w jednym wierzchołku (np. pL⁺ z pR⁺ przy pT″⁺) —
+	 * Cienkie kreski łączące połowy krawędzi pudła, które schodzą się w jednym wierzchołku (np. pK⁺ z pR⁺ przy pT″⁺) —
 	 * w każdej ścianie pudła tworzą wpisany kwadrat. To cięcia pudła płaszczyznami T±², U±², V±², W±² (środki pT′±, pU′±, pV′±, pW′±).
 	 */
 	readonly polowyKrawedzi: boolean;

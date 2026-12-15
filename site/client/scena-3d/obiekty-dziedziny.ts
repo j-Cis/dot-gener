@@ -100,7 +100,7 @@ const polowa = ( [ a, b ]: Przedzial ): number => ( a + b ) / 2;
 
 /**
  * 24 kreski łączące połowy krawędzi pudła. Przy każdym z 8 wierzchołków schodzą się 3 krawędzie; ich połowy łączymy
- * w trójkąt (np. przy pT″⁺: pE⁺, pL⁺, pR⁺). To cięcia pudła płaszczyznami T±², U±², V±², W±² (środki pT′±, pU′±, pV′±, pW′±).
+ * w trójkąt (np. przy pT″⁺: pE⁺, pK⁺, pR⁺). To cięcia pudła płaszczyznami T±², U±², V±², W±² (środki pT′±, pU′±, pV′±, pW′±).
  * Każda kreska leży na ścianie pudła, a 4 kreski jednej ściany tworzą kwadrat wpisany w tę ścianę.
  */
 function polowyKrawedzi( [ x, y, z ]: Dziedzina ): Odcinki {

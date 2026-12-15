@@ -13,9 +13,9 @@ import type { GrupaZnacznikow } from "@/site/client/elementy-3d/wspolne/MenuZnac
  */
 export const GRUPY_SCIANEK: readonly GrupaZnacznikow<NazwaScianki>[] = [
 	[ "Ścianki sześcianu", [ "Z⁺", "Z⁻", "Y⁺", "Y⁻", "X⁺", "X⁻" ] ],
-	[ "Ścianki ośmiościanu", [ "T⁺", "T⁻", "U⁺", "U⁻", "V⁺", "V⁻", "W⁺", "W⁻" ] ],
-	[ "Fazy (ścięte rogi sześcianu)", [ "T′⁺", "T′⁻", "U′⁺", "U′⁻", "V′⁺", "V′⁻", "W′⁺", "W′⁻" ] ],
-	[ "Symetralne", [ "Z⁰", "Y⁰", "X⁰", "T⁰", "U⁰", "V⁰", "W⁰" ] ],
+	[ "Ścianki ośmiościanu", [ "T⁺", "T⁻", "V⁺", "V⁻", "W⁺", "W⁻", "U⁺", "U⁻" ] ],
+	[ "Fazy (ścięte rogi sześcianu)", [ "T′⁺", "T′⁻", "V′⁺", "V′⁻", "W′⁺", "W′⁻", "U′⁺", "U′⁻" ] ],
+	[ "Symetralne", [ "Z⁰", "Y⁰", "X⁰", "T⁰", "V⁰", "W⁰", "U⁰" ] ],
 ];
 
 /** Krycie półprzezroczystego tła ścianki: 0 — niewidoczne, 1 — pełne. */
