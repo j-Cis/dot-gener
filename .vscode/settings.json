@@ -12,5 +12,10 @@
 	"[typescript]": {
 		"editor.defaultFormatter": "denoland.vscode-deno"
 	},
-	"diffEditor.renderSideBySide": false
+	"diffEditor.renderSideBySide": false,
+	"[html]": {
+		"editor.defaultFormatter": "vscode.html-language-features"
+	},
+	"html.format.wrapLineLength": 500,
+	"html.format.wrapAttributes": "preserve-aligned"
 }
