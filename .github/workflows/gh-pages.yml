@@ -50,20 +50,39 @@ jobs:
           deno-version: v2.9.8
           cache: true
 
-      # Krok 3: eksport do dist/; strona projektu leży pod /<nazwa repozytorium>/
+      # Krok 3: TypeScript 7 dla "loader without node" (ConfigTSXWEB.toml). Na dysku tsx-web bierze go
+      # z rozszerzenia VS Code; tu go nie ma, więc pobieramy sam program: natywny plik wykonywalny
+      # z paczki dla linux-x64, wskazanej w "typescript" w rejestrze npm. Ani Node, ani npm nie są potrzebne:
+      # curl, jq i tar. Ścieżkę dostaje zmienna TSGO, którą tsx-web sprawdza najpierw.
+      - name: TypeScript 7 (tsgo) bez Node
+        run: |
+          meta=$(curl -fsSL https://registry.npmjs.org/typescript/latest)
+          version=$(jq -r .version <<<"$meta")
+          case "$version" in 7.*) ;; *) echo "typescript@latest to $version, a potrzebny jest 7.x"; exit 1 ;; esac
+          pkg=$(jq -r '.optionalDependencies | keys[] | select(endswith("linux-x64"))' <<<"$meta")
+          tarball=$(curl -fsSL "https://registry.npmjs.org/${pkg/\//%2f}/$version" | jq -r .dist.tarball)
+          mkdir -p "$RUNNER_TEMP/ts7"
+          curl -fsSL "$tarball" | tar -xz -C "$RUNNER_TEMP/ts7"
+          tsc=$(find "$RUNNER_TEMP/ts7" -type f \( -name tsc -o -name tsgo \) | head -n 1)
+          test -n "$tsc" || { echo "w $pkg@$version nie ma programu tsc"; exit 1; }
+          chmod +x "$tsc"
+          "$tsc" --version
+          echo "TSGO=$tsc" >> "$GITHUB_ENV"
+
+      # Krok 4: eksport do dist/; strona projektu leży pod /<nazwa repozytorium>/ (zmienna BASE w tsx-web)
       - name: Eksport strony do dist/
         run: deno task ghpages
         env:
-          BAZA: /${{ github.event.repository.name }}/
+          BASE: /${{ github.event.repository.name }}/
 
-      # Krok 4: gałąź gh-pages obok, w podkatalogu gh-pages/
+      # Krok 5: gałąź gh-pages obok, w podkatalogu gh-pages/
       - name: Pobranie gh-pages
         uses: actions/checkout@v7
         with:
           ref: gh-pages
           path: gh-pages
 
-      # Krok 5: zawartość gh-pages = dist/ (+ .nojekyll: Pages podaje pliki bez przebiegu Jekylla);
+      # Krok 6: zawartość gh-pages = dist/ (+ .nojekyll: Pages podaje pliki bez przebiegu Jekylla);
       # commit tylko wtedy, gdy wynik się zmienił
       - name: Commit i push na gh-pages
         working-directory: gh-pages
