@@ -1,14 +1,20 @@
-# Deno
-# https://deno.com/
+# Ten plik czytają też deno fmt i deno lint: co tu jest, tego nie ruszają.
 
-# Cache directory (when using project-local DENO_DIR)
-# https://docs.deno.com/runtime/fundamentals/setup/#deno_dir
+# rzeczy odłożone do usunięcia
+__to_delete/
+
+# wynik `deno task ghpages`; usuń ten wiersz, jeśli publikujesz dist/ z repozytorium
+dist/
+
+# pliki robocze Deno
 .deno/
-
-# Coverage reports
-# https://docs.deno.com/runtime/reference/cli/coverage/
 coverage/
 *.lcov
 
-# Eksport statyczny (deno task ghpages, GitHub Pages)
-dist/
+# Node nie jest tu używany; gdyby jakiś program założył ten folder, nie trafi do repozytorium
+node_modules/
+
+# pliki systemów
+Thumbs.db
+Desktop.ini
+.DS_Store

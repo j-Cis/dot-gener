@@ -1,0 +1,127 @@
+// @project-metadata
+// Path: code/elementy-3d/odcinki/dane.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+
+import type { NazwaOdcinka } from "@/code/geom3d/odcinki-szescianu.ts";
+import type { GrupaZnacznikow } from "@/code/elementy-3d/wspolne/MenuZnacznikow.tsx";
+
+/**
+ * Grupy menu odcinków — części z projects/GRID3D/ŹRÓDŁO_NAZW.html, w kolejności z tego pliku. Każda nazwa jest w dokładnie
+ * jednej grupie; nazwy jednego odcinka stoją obok siebie.
+ */
+export const GRUPY_ODCINKOW: readonly GrupaZnacznikow<NazwaOdcinka>[] = [
+	[ "Osie układu i przekątne sześcianu", [ "z", "y", "x", "u", "w", "v", "t" ] ],
+	[ "Osie przez środki krawędzi faz i sześcianu", [ "a", "c", "d", "b", "e", "f", "g", "i", "j", "h", "k", "l", "m", "p", "q", "n", "r", "s" ] ],
+	[ "Krawędzie sześcianu", [ "zu", "zw", "zv", "zt", "yu", "yw", "yv", "yt", "xu", "xw", "xv", "xt" ] ],
+	[ "Środkowe linie ścian sześcianu", [ "zy⁺", "zy⁻", "zx⁺", "zx⁻", "yz⁺", "yz⁻", "yx⁺", "yx⁻", "xz⁺", "xz⁻", "xy⁺", "xy⁻" ] ],
+	[ "Przekątne ścian sześcianu", [
+		"uz⁻",
+		"vz⁻",
+		"wz⁻",
+		"tz⁻",
+		"vz⁺",
+		"uz⁺",
+		"tz⁺",
+		"wz⁺",
+		"uy⁻",
+		"wy⁻",
+		"wy⁺",
+		"uy⁺",
+		"vy⁻",
+		"ty⁻",
+		"ty⁺",
+		"vy⁺",
+		"ux⁻",
+		"tx⁻",
+		"wx⁻",
+		"vx⁻",
+		"vx⁺",
+		"wx⁺",
+		"tx⁺",
+		"ux⁺",
+	] ],
+	[ "Krawędzie ośmiościanu", [
+		"uzy⁻⁺⁺",
+		"tzy⁺⁺⁺",
+		"uyz⁻⁺⁺",
+		"tyz⁺⁺⁺",
+		"wzy⁺⁺⁻",
+		"vzy⁻⁺⁻",
+		"wyz⁺⁻⁺",
+		"vyz⁻⁻⁺",
+		"wzy⁻⁻⁺",
+		"vzy⁺⁻⁺",
+		"wyz⁻⁺⁻",
+		"vyz⁺⁺⁻",
+		"uzy⁺⁻⁻",
+		"tzy⁻⁻⁻",
+		"uyz⁺⁻⁻",
+		"tyz⁻⁻⁻",
+		"tyx⁺⁺⁺",
+		"wyx⁻⁺⁺",
+		"txy⁺⁺⁺",
+		"wxy⁻⁺⁺",
+		"uyx⁻⁺⁻",
+		"vyx⁺⁺⁻",
+		"uxy⁻⁻⁺",
+		"vxy⁺⁻⁺",
+		"vyx⁻⁻⁺",
+		"uyx⁺⁻⁺",
+		"vxy⁻⁺⁻",
+		"uxy⁺⁺⁻",
+		"wyx⁺⁻⁻",
+		"tyx⁻⁻⁻",
+		"wxy⁺⁻⁻",
+		"txy⁻⁻⁻",
+		"vxz⁻⁺⁺",
+		"txz⁺⁺⁺",
+		"vzx⁻⁺⁺",
+		"tzx⁺⁺⁺",
+		"uxz⁻⁻⁺",
+		"wxz⁺⁻⁺",
+		"uzx⁻⁺⁻",
+		"wzx⁺⁺⁻",
+		"uxz⁺⁺⁻",
+		"wxz⁻⁺⁻",
+		"uzx⁺⁻⁺",
+		"wzx⁻⁻⁺",
+		"vxz⁺⁻⁻",
+		"txz⁻⁻⁻",
+		"vzx⁺⁻⁻",
+		"tzx⁻⁻⁻",
+	] ],
+	[ "Krawędzie faz", [
+		"tz⁺⁺",
+		"tx⁺⁺",
+		"ty⁺⁺",
+		"tz⁻⁻",
+		"tx⁻⁻",
+		"ty⁻⁻",
+		"vz⁺⁻",
+		"vx⁺⁻",
+		"vy⁺⁺",
+		"vz⁻⁺",
+		"vx⁻⁺",
+		"vy⁻⁻",
+		"wz⁺⁺",
+		"wx⁺⁻",
+		"wy⁺⁻",
+		"wz⁻⁻",
+		"wx⁻⁺",
+		"wy⁻⁺",
+		"uz⁺⁻",
+		"ux⁺⁺",
+		"uy⁺⁻",
+		"uz⁻⁺",
+		"ux⁻⁻",
+		"uy⁻⁺",
+	] ],
+];
+
+/** Promień belki wytłuszczonego odcinka w jednostkach osi (krawędzie brył mają 0.015). */
+export const PROMIEN_ODCINKA = 0.03;
+
+/** Gdzie na odcinku stoi jego nazwa: ułamek drogi od początku do końca (nie 1/2, 1/3, 2/3 — tam bywają punkty). */
+export const NAZWA_NA_ODCINKU = 0.75;

@@ -1,0 +1,17 @@
+deno run -A --min-dep-age=0 jsr:@cis/tsx-web init dot-gener  
+
+denojson::
+
+{
+	"minimumDependencyAge": {
+		"age": "PT24H",
+		"exclude": [ "jsr:@cis/tsx-web" ]
+	},
+
+---------------------------------------
+lub
+
+
+	"links": [
+		"../tsxr"
+	],

@@ -1,0 +1,333 @@
+/*
+ * @project-metadata
+ * Path: code/Kanwa3D.hydration.css
+ * Author: Jan Roman Cisowski
+ * ORCID: https://orcid.org/0009-0009-2907-3792
+ * Repository: https://github.com/j-Cis/dot-gener
+ */
+
+/* Kanwa3D.island.tsx — u góry panel ustawień, uchwyt szerokości i scena obok siebie; pod nimi pasek suwaków */
+.kanwa3d {
+	--kanwa3d-tlo: #14151c;
+	--kanwa3d-tlo-panelu: #181920;
+	--kanwa3d-ramka: #2a2b36;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	min-height: 320px;
+	border: 1px solid var(--kanwa3d-ramka);
+	border-radius: 6px;
+	overflow: hidden;
+	background: var(--kanwa3d-tlo);
+}
+/* pełny ekran: rozmiar daje przeglądarka (wysokość z atrybutu style nie działa), ramka i zaokrąglenie znikają */
+.kanwa3d:fullscreen {
+	border: 0;
+	border-radius: 0;
+}
+.kanwa3d-gora {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+}
+
+/* panel ustawień: szerokość w --kanwa3d-panel (ustawia wyspa) */
+.kanwa3d-panel {
+	display: flex;
+	flex-direction: column;
+	flex: none;
+	width: var(--kanwa3d-panel, 320px);
+	min-width: 0;
+	background: var(--kanwa3d-tlo-panelu);
+}
+.kanwa3d-panel-naglowek {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0.4rem 0.5rem 0.4rem 0.75rem;
+	border-bottom: 1px solid var(--kanwa3d-ramka);
+	font-weight: 600;
+}
+.kanwa3d-panel-tresc {
+	flex: 1;
+	overflow-y: auto; /* suwaki, gdy nie zmieszczą się w wysokości wyspy */
+	padding: 0.75rem;
+}
+.kanwa3d-pusto {
+	margin: 0;
+	opacity: 0.6;
+}
+/* ukryty panel zostaje w dokumencie (display: flex wygrałby z atrybutem hidden) */
+.kanwa3d-panel[hidden],
+.kanwa3d-uchwyt[hidden] {
+	display: none;
+}
+
+/*
+ * Sekcje elementów w panelu. Kanwa nie zna elementów — daje im tylko wspólne klasy:
+ * sekcja z tytułem, pozycja, przełącznik, próbka koloru, opis i pole (napis, kontrolka, wartość).
+ */
+.kanwa3d-sekcja + .kanwa3d-sekcja {
+	margin-top: 1rem;
+}
+.kanwa3d-sekcja-tytul {
+	margin: 0 0 0.4rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	opacity: 0.85;
+}
+.kanwa3d-pozycja {
+	padding: 0.45rem 0;
+	border-top: 1px solid var(--kanwa3d-ramka);
+}
+.kanwa3d-przelacznik {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	cursor: pointer;
+}
+.kanwa3d-probka {
+	flex: none;
+	width: 0.7rem;
+	height: 0.7rem;
+	border-radius: 50%;
+}
+.kanwa3d-opis {
+	font-size: 0.75rem;
+	opacity: 0.65;
+}
+.kanwa3d-pole {
+	display: grid;
+	grid-template-columns: 8rem minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: 0.35rem;
+	font-size: 0.8rem;
+}
+/* linia blokady: numer, potem dwa menu obok siebie (rodzaj węzła i oś albo płaszczyzna) */
+.kanwa3d-blokada {
+	display: grid;
+	grid-template-columns: 1.1rem minmax(0, 1fr) minmax(0, 1fr);
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: 0.35rem;
+	font-size: 0.8rem;
+}
+.kanwa3d-pole select,
+.kanwa3d-pole input,
+.kanwa3d-blokada select {
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+}
+.kanwa3d-pole select,
+.kanwa3d-blokada select {
+	padding: 2px 4px;
+	border: 1px solid var(--kanwa3d-ramka);
+	border-radius: 4px;
+	background: var(--kanwa3d-tlo);
+	color: inherit;
+	font: inherit;
+}
+.kanwa3d-pole output {
+	min-width: 2.8rem;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+/* wybór jednej z kilku opcji przyciskami (np. wypukła / wklęsła); wybrany ma aria-pressed="true" */
+.kanwa3d-wybor {
+	display: flex;
+	gap: 4px;
+	margin-top: 0.35rem;
+	font-size: 0.8rem;
+}
+.kanwa3d-wybor .kanwa3d-przycisk {
+	flex: 1;
+	padding: 2px 8px;
+}
+/* grupa w panelu: nagłówek (tytuł i przyciski „wszystkie” / „żadne”) i znaczniki pod nim */
+.kanwa3d-grupa {
+	margin-top: 0.55rem;
+}
+.kanwa3d-grupa-naglowek {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 0.8rem;
+}
+.kanwa3d-grupa-naglowek > span:first-child {
+	flex: 1;
+}
+.kanwa3d-grupa-naglowek .kanwa3d-przycisk {
+	padding: 1px 6px;
+	font-size: 0.75rem;
+}
+/* znaczniki punktów w kolorach z tabeli (kolor tła i tekstu w atrybucie style); niewybrane są przygaszone */
+.kanwa3d-znaczniki {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 4px;
+}
+.kanwa3d-znacznik {
+	padding: 1px 6px;
+	border: 1px solid #444;
+	border-radius: 0.3em;
+	font: italic 0.9rem "Times New Roman", serif;
+	cursor: pointer;
+	opacity: 0.35;
+}
+.kanwa3d-znacznik[aria-pressed="true"] {
+	opacity: 1;
+	outline: 2px solid #e6e6ee;
+	outline-offset: 1px;
+}
+
+/* opis, który ostrzega: wybór nie działa przy obecnych ustawieniach */
+.kanwa3d-uwaga {
+	color: #f0b04a;
+	opacity: 0.95;
+}
+.kanwa3d input[type="range"],
+.kanwa3d input[type="checkbox"] {
+	accent-color: #4a90ff;
+}
+
+/* uchwyt między panelem a sceną */
+.kanwa3d-uchwyt {
+	flex: none;
+	width: 6px;
+	cursor: col-resize;
+	touch-action: none;
+	background: var(--kanwa3d-ramka);
+}
+.kanwa3d-uchwyt:hover,
+.kanwa3d-uchwyt:active {
+	background: #3d5f94;
+}
+
+/* scena: dwa płótna jedno na drugim (WebGL i napisy) oraz przyciski */
+.kanwa3d-scena {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+}
+.kanwa3d-plotno {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.kanwa3d-napisy {
+	pointer-events: none;
+}
+
+.kanwa3d-przyciski {
+	position: absolute;
+	top: 8px;
+	z-index: 1;
+	display: flex;
+	gap: 4px;
+}
+.kanwa3d-przyciski-panel {
+	inset-inline-start: 8px;
+}
+.kanwa3d-przyciski-ekran {
+	inset-inline-end: 8px;
+}
+.kanwa3d-przycisk {
+	min-width: 2rem;
+	padding: 4px 8px;
+	border: 1px solid var(--kanwa3d-ramka);
+	border-radius: 6px;
+	background: rgb(30 31 40 / 0.9);
+	color: inherit;
+	font: inherit;
+	line-height: 1.2;
+	cursor: pointer;
+}
+.kanwa3d-przycisk:hover {
+	background: rgb(48 50 64 / 0.95);
+}
+.kanwa3d-przycisk:focus-visible {
+	outline: 2px solid #4a90ff;
+	outline-offset: -2px;
+}
+.kanwa3d-przycisk svg {
+	display: block;
+	width: 1.1rem;
+	height: 1.1rem;
+	margin: 0.05rem auto;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* pasek suwaków nawigacji pod sceną */
+.kanwa3d-suwaki {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+	gap: 0.5rem 1rem;
+	padding: 0.5rem 0.75rem 0.6rem;
+	border-top: 1px solid var(--kanwa3d-ramka);
+	background: var(--kanwa3d-tlo-panelu);
+}
+
+/* szybkie widoki ⊥x … ⊥q i przełącznik przód/tył — w poziomie pod suwakami, zawijane przy wąskiej wyspie */
+.kanwa3d-widoki {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 0 0.75rem 0.6rem;
+	background: var(--kanwa3d-tlo-panelu);
+}
+.kanwa3d-widoki .kanwa3d-przycisk {
+	min-width: 2.4rem;
+	padding: 3px 6px;
+	font-size: 0.85rem;
+}
+.kanwa3d-przelacznik-strony {
+	margin-inline-start: auto;
+	min-width: 3.6rem;
+}
+.kanwa3d-przycisk[aria-pressed="true"] {
+	border-color: #4a90ff;
+	background: rgb(74 144 255 / 0.25);
+}
+.kanwa3d-suwak {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	min-width: 0;
+}
+.kanwa3d-suwak-opis {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	font-size: 0.8rem;
+}
+.kanwa3d-suwak-napis {
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+.kanwa3d-suwak-wartosc {
+	font-variant-numeric: tabular-nums;
+	opacity: 0.8;
+}
+.kanwa3d-suwak input {
+	width: 100%;
+	margin: 0;
+	accent-color: #4a90ff;
+}
+.kanwa3d-suwak-konce {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.7rem;
+	opacity: 0.6;
+}

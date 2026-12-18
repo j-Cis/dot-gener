@@ -1,0 +1,16 @@
+
+	"tasks": {
+		"h3": "deno run --unstable-tsgo -A --watch=projects/help.ts, projects/help.ts",
+		"d3": "deno run --unstable-tsgo -A --watch=drafts/d3.ts, drafts/d3.ts",
+		"przyklad-ksiega": "deno run --unstable-tsgo --allow-write=. examples/przyklad-biblioteczka.ts",
+		"przyklad-drzewo": "deno run --unstable-tsgo --allow-write=. examples/przyklad-drzewo.ts",
+		"test": "deno test --unstable-tsgo --allow-run=dot --allow-read=. --allow-write=. tests/testy.ts",
+		"czytaj-pisz": "PRZELADUJ=1 deno serve --unstable-tsgo -A --watch=web/client.ts,site/,web/ web/main.tsx",
+		"czytaj": "deno serve --unstable-tsgo -A web/main.tsx",
+		"ghpages": "deno run --unstable-tsgo -A web/gh-pages.ts",
+		"sprawdz-program": "deno check --unstable-tsgo src/ examples/ tests/",
+		"sprawdz-program-tsgo": "deno check --unstable-tsgo src/ examples/ tests/",
+		"sprawdz-lekture": "deno check --unstable-tsgo web/ site/",
+		"sprawdz-lekture-tsgo": "deno check --unstable-tsgo web/ site/",
+		"Q": "deno fmt --unstable-tsgo --check && deno lint --unstable-tsgo && deno check --unstable-tsgo"
+	},

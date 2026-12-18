@@ -1,11 +1,47 @@
 {
+	"minimumDependencyAge": {
+		"age": "PT24H",
+		"exclude": [
+			"jsr:@cis/tsx-web"
+		]
+	},
 	"lock": "deno.lock",
 	"exclude": [
-		"types/",
 		"__to_delete/",
 		"_to_delete/",
-		"drafts/"
+		"drafts/",
 	],
+	"nodeModulesDir": "none",
+	"tasks": {
+		"start": "deno serve -A start.ts",
+		"dev": "RELOAD=1 deno serve -A --watch=. --watch-exclude=dist/,__to_delete/,.git/ start.ts",
+		"ghpages": "deno run -A start.ts ghpages"
+	},
+	"imports": {
+		"@/": "./",
+		"@cis/tsx-web": "jsr:@cis/tsx-web@^0.1.2",
+		"preact": "https://esm.sh/preact@11.3.0",
+		"preact/": "https://esm.sh/preact@11.3.0/",
+		"preact-render-to-string": "https://esm.sh/preact-render-to-string@6.8.4?external=preact",
+		"preact-render-to-string/jsx": "https://esm.sh/preact-render-to-string@6.8.4/jsx?external=preact",
+		"@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact,@preact/signals-core",
+		"@preact/signals/utils": "https://esm.sh/@preact/signals@2.12.0/utils?external=preact,@preact/signals-core,@preact/signals",
+		"@preact/signals-core": "https://esm.sh/@preact/signals-core@1.15.0",
+		"katex": "https://esm.sh/katex@0.19.1",
+		"katex/": "https://esm.sh/katex@0.19.1/",
+		"three": "https://esm.sh/three@0.187.0",
+		"highlight.js/": "https://esm.sh/highlight.js@11.13.0/",
+		"@cis/tsx-web/remap/preact": "https://esm.sh/preact@11.3.0",
+		"@cis/tsx-web/remap/preact/": "https://esm.sh/preact@11.3.0/",
+		"@cis/tsx-web/remap/preact-render-to-string": "https://esm.sh/preact-render-to-string@6.8.4?external=preact",
+		"@cis/tsx-web/remap/preact-render-to-string/jsx": "https://esm.sh/preact-render-to-string@6.8.4/jsx?external=preact",
+		"@cis/tsx-web/remap/@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact,@preact/signals-core",
+		"@cis/tsx-web/remap/@preact/signals/utils": "https://esm.sh/@preact/signals@2.12.0/utils?external=preact,@preact/signals-core,@preact/signals",
+		"@cis/tsx-web/remap/@preact/signals-core": "https://esm.sh/@preact/signals-core@1.15.0",
+		"@cis/tsx-web/remap/katex": "https://esm.sh/katex@0.19.1",
+		"@cis/tsx-web/remap/katex/": "https://esm.sh/katex@0.19.1/",
+		"@cis/tsx-web/remap/highlight.js/": "https://esm.sh/highlight.js@11.13.0/"
+	},
 	"compilerOptions": {
 		"strict": true,
 		"noUncheckedIndexedAccess": true,
@@ -19,40 +55,6 @@
 		],
 		"jsx": "react-jsx",
 		"jsxImportSource": "preact"
-	},
-	"imports": {
-		"@/": "./",
-		"@std/assert": "jsr:@std/assert@^1",
-		"@hono/hono": "jsr:@hono/hono@^5.0.2",
-		"@deno/loader": "jsr:@deno/loader@^0.5.0",
-		"@std/encoding": "jsr:@std/encoding@^1.0.10",
-		"preact": "https://esm.sh/preact@11.2.0",
-		"preact/": "https://esm.sh/preact@11.2.0/",
-		"preact-render-to-string": "https://esm.sh/preact-render-to-string@6.8.3",
-		"preact-render-to-string/": "https://esm.sh/preact-render-to-string@6.8.3/",
-		"@preact/signals": "https://esm.sh/@preact/signals@2.11.4",
-		"@preact/signals/": "https://esm.sh/@preact/signals@2.11.4/",
-		"@preact/signals-core": "https://esm.sh/@preact/signals-core@1.14.5",
-		"@preact/signals-core/": "https://esm.sh/@preact/signals-core@1.14.5/",
-		"katex": "https://esm.sh/katex@0.19.1",
-		"katex/": "https://esm.sh/katex@0.19.1/",
-		"highlight.js/": "https://esm.sh/highlight.js@11.12.0/",
-		"three": "https://esm.sh/three@0.187.0",
-		"@transpilacja": "./web/transpile.ts"
-	},
-	"tasks": {
-		"d3": "deno run --unstable-tsgo -A --watch=drafts/d3.ts, drafts/d3.ts",
-		"przyklad-ksiega": "deno run --unstable-tsgo --allow-write=. examples/przyklad-biblioteczka.ts",
-		"przyklad-drzewo": "deno run --unstable-tsgo --allow-write=. examples/przyklad-drzewo.ts",
-		"test": "deno test --unstable-tsgo --allow-run=dot --allow-read=. --allow-write=. tests/testy.ts",
-		"czytaj-pisz": "PRZELADUJ=1 deno serve --unstable-tsgo -A --watch=web/client.ts,site/,web/ web/main.tsx",
-		"czytaj": "deno serve --unstable-tsgo -A web/main.tsx",
-		"ghpages": "deno run --unstable-tsgo -A web/gh-pages.ts",
-		"sprawdz-program": "deno check --unstable-tsgo src/ examples/ tests/",
-		"sprawdz-program-tsgo": "deno check --unstable-tsgo src/ examples/ tests/",
-		"sprawdz-lekture": "deno check --unstable-tsgo web/ site/",
-		"sprawdz-lekture-tsgo": "deno check --unstable-tsgo web/ site/",
-		"Q": "deno fmt --unstable-tsgo --check && deno lint --unstable-tsgo && deno check --unstable-tsgo"
 	},
 	"fmt": {
 		"lineWidth": 180,
