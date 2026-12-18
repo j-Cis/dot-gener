@@ -1,0 +1,96 @@
+// @project-metadata
+// Path: core/page/error-boundary.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/mod-by-cis/tsx-web
+/**
+ * Osłona błędów: `ErrorBoundary` zamyka błąd wybranego miejsca strony, a reszta strony się rysuje.
+ *
+ * Działa na serwerze i w przeglądarce. W `deno task dev` pokazuje w tym miejscu czerwoną ramkę z komunikatem.
+ *
+ * ```tsx
+ * import { ErrorBoundary } from "@cis/tsx-web/page/error-boundary";
+ *
+ * <ErrorBoundary name="wykres 3D"><Wykres3D /></ErrorBoundary>
+ * ```
+ *
+ * Wiki: {@link https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration#osłona-errorboundary | Ożywianie Hydration#osłona errorboundary} (PL), {@link https://github.com/mod-by-cis/tsx-web/wiki/Hydration#guard-errorboundary | Hydration#guard errorboundary} (EN)
+ *
+ * @module
+ */
+import { h, preact } from "../preact/bridge.ts";
+import { isDevMode } from "../server/mode.ts";
+import { DEV_ATTR, showBrowserError } from "./dev-notices.ts";
+/**
+ * Granica błędów wokół każdego ożywianego komponentu (core/page/partial-hydration-runtime.ts).
+ * Błąd jednego komponentu w przeglądarce nie psuje reszty strony: w jego miejscu zostaje HTML z serwera,
+ * jak bez JavaScriptu, element dostaje atrybut data-hydration-error, a błąd trafia do konsoli
+ * (w trybie dev także do panelu w rogu strony, core/page/dev-notices.ts).
+ *
+ * Preact łapie błędy tylko w komponentach-klasach (getDerivedStateFromError), więc klasa powstaje
+ * z `Component` podanego Preacta — paczka nie ma własnego egzemplarza.
+ */
+export function hydrationBoundary(preact) {
+    class HydrationBoundary extends preact.Component {
+        static getDerivedStateFromError(error) {
+            return { error };
+        }
+        componentDidCatch(error) {
+            console.error(`tsx-web: błąd w ${this.props.src}`, error);
+            showBrowserError(this.props.src, error);
+        }
+        render() {
+            if (this.state.error === undefined)
+                return this.props.children;
+            return h("div", {
+                "data-hydration-error": String(this.state.error),
+                style: "display:contents",
+                dangerouslySetInnerHTML: { __html: this.props.serverHtml },
+            });
+        }
+    }
+    return HydrationBoundary;
+}
+/** Czy to strona w trybie dev: na serwerze z core/server/mode.ts, w przeglądarce z atrybutu <html>. */
+const devPage = () => typeof document === "undefined" ? isDevMode() : document.documentElement.hasAttribute(DEV_ATTR);
+/** Klasa granicy z podanego Preacta; powstaje przy pierwszym użyciu, bo Preact przychodzi dopiero ze startu. */
+let boundaryClass;
+function boundary() {
+    if (boundaryClass !== undefined)
+        return boundaryClass;
+    class Boundary extends preact().Component {
+        static getDerivedStateFromError(error) {
+            return { error };
+        }
+        componentDidCatch(error) {
+            console.error(`tsx-web: ErrorBoundary „${this.props.name}”:`, error);
+        }
+        render() {
+            const { error } = this.state;
+            if (error === undefined)
+                return this.props.children;
+            if (!devPage())
+                return null;
+            return h("div", {
+                "data-error-boundary": this.props.name,
+                style: "border:2px solid #c81e1e;background:#fde8e8;color:#5c0a0a;border-radius:.4rem;padding:.5rem 1rem;font:14px/1.4 system-ui,sans-serif",
+            }, h("strong", null, this.props.name), `: ${error instanceof Error ? error.message : String(error)}`);
+        }
+    }
+    return boundaryClass = Boundary;
+}
+/**
+ * Osłona wybranego miejsca strony: gdy coś w środku rzuci błąd, wysypuje się tylko to miejsce,
+ * a reszta strony się rysuje — na serwerze i w przeglądarce (także wewnątrz ożywianego komponentu).
+ *
+ *   import { ErrorBoundary } from "@cis/tsx-web/page/error-boundary";
+ *   <ErrorBoundary name="wykres 3D"><Wykres3D /></ErrorBoundary>
+ *
+ * W trybie dev w miejscu dzieci jest czerwona ramka z nazwą i komunikatem; poza nim — puste miejsce.
+ * Błąd zawsze trafia do terminala (serwer) albo konsoli (przeglądarka).
+ * Na serwerze działa dzięki `options.errorBoundaries = true`, które ustawia silnik (preact-render-to-string 6.8.4).
+ */
+export function ErrorBoundary(props) {
+    return h(boundary(), props);
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiZXJyb3ItYm91bmRhcnkuanMiLCJzb3VyY2VSb290IjoiLyIsInNvdXJjZXMiOlsiQHRzeC13ZWIvY29yZS9wYWdlL2Vycm9yLWJvdW5kYXJ5LnRzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBLG9CQUFvQjtBQUNwQixvQ0FBb0M7QUFDcEMsNkJBQTZCO0FBQzdCLCtDQUErQztBQUMvQyxvREFBb0Q7QUFFcEQ7Ozs7Ozs7Ozs7Ozs7O0dBY0c7QUFDSCxPQUFPLEVBQUUsQ0FBQyxFQUFFLE1BQU0sRUFBdUIsTUFBTSxxQkFBcUIsQ0FBQztBQUVyRSxPQUFPLEVBQUUsU0FBUyxFQUFFLE1BQU0sbUJBQW1CLENBQUM7QUFDOUMsT0FBTyxFQUFFLFFBQVEsRUFBRSxnQkFBZ0IsRUFBRSxNQUFNLGtCQUFrQixDQUFDO0FBWTlEOzs7Ozs7OztHQVFHO0FBQ0gsTUFBTSxVQUFVLGlCQUFpQixDQUFFLE1BQXNCO0lBQ3hELE1BQU0saUJBQWtCLFNBQVEsTUFBTSxDQUFDLFNBQVM7UUFHL0MsTUFBTSxDQUFDLHdCQUF3QixDQUFFLEtBQWM7WUFDOUMsT0FBTyxFQUFFLEtBQUssRUFBRSxDQUFDO1FBQ2xCLENBQUM7UUFDRCxpQkFBaUIsQ0FBRSxLQUFjO1lBQ2hDLE9BQU8sQ0FBQyxLQUFLLENBQUUsbUJBQW1CLElBQUksQ0FBQyxLQUFLLENBQUMsR0FBRyxFQUFFLEVBQUUsS0FBSyxDQUFFLENBQUM7WUFDNUQsZ0JBQWdCLENBQUUsSUFBSSxDQUFDLEtBQUssQ0FBQyxHQUFHLEVBQUUsS0FBSyxDQUFFLENBQUM7UUFDM0MsQ0FBQztRQUNELE1BQU07WUFDTCxJQUFLLElBQUksQ0FBQyxLQUFLLENBQUMsS0FBSyxLQUFLLFNBQVM7Z0JBQUcsT0FBTyxJQUFJLENBQUMsS0FBSyxDQUFDLFFBQVEsQ0FBQztZQUNqRSxPQUFPLENBQUMsQ0FBRSxLQUFLLEVBQUU7Z0JBQ2hCLHNCQUFzQixFQUFFLE1BQU0sQ0FBRSxJQUFJLENBQUMsS0FBSyxDQUFDLEtBQUssQ0FBRTtnQkFDbEQsS0FBSyxFQUFFLGtCQUFrQjtnQkFDekIsdUJBQXVCLEVBQUUsRUFBRSxNQUFNLEVBQUUsSUFBSSxDQUFDLEtBQUssQ0FBQyxVQUFVLEVBQUU7YUFDMUQsQ0FBRSxDQUFDO1FBQ0wsQ0FBQztLQUNEO0lBQ0QsT0FBTyxpQkFBeUUsQ0FBQztBQUNsRixDQUFDO0FBVUQsdUdBQXVHO0FBQ3ZHLE1BQU0sT0FBTyxHQUFHLEdBQVksRUFBRSxDQUFDLE9BQU8sUUFBUSxLQUFLLFdBQVcsQ0FBQyxDQUFDLENBQUMsU0FBUyxFQUFFLENBQUMsQ0FBQyxDQUFDLFFBQVEsQ0FBQyxlQUFlLENBQUMsWUFBWSxDQUFFLFFBQVEsQ0FBRSxDQUFDO0FBRWpJLGdIQUFnSDtBQUNoSCxJQUFJLGFBQWdFLENBQUM7QUFFckUsU0FBUyxRQUFRO0lBQ2hCLElBQUssYUFBYSxLQUFLLFNBQVM7UUFBRyxPQUFPLGFBQWEsQ0FBQztJQUN4RCxNQUFNLFFBQVMsU0FBUSxNQUFNLEVBQUUsQ0FBQyxTQUFTO1FBR3hDLE1BQU0sQ0FBQyx3QkFBd0IsQ0FBRSxLQUFjO1lBQzlDLE9BQU8sRUFBRSxLQUFLLEVBQUUsQ0FBQztRQUNsQixDQUFDO1FBQ0QsaUJBQWlCLENBQUUsS0FBYztZQUNoQyxPQUFPLENBQUMsS0FBSyxDQUFFLDJCQUEyQixJQUFJLENBQUMsS0FBSyxDQUFDLElBQUksSUFBSSxFQUFFLEtBQUssQ0FBRSxDQUFDO1FBQ3hFLENBQUM7UUFDRCxNQUFNO1lBQ0wsTUFBTSxFQUFFLEtBQUssRUFBRSxHQUFHLElBQUksQ0FBQyxLQUFLLENBQUM7WUFDN0IsSUFBSyxLQUFLLEtBQUssU0FBUztnQkFBRyxPQUFPLElBQUksQ0FBQyxLQUFLLENBQUMsUUFBUSxDQUFDO1lBQ3RELElBQUssQ0FBQyxPQUFPLEVBQUU7Z0JBQUcsT0FBTyxJQUFJLENBQUM7WUFDOUIsT0FBTyxDQUFDLENBQ1AsS0FBSyxFQUNMO2dCQUNDLHFCQUFxQixFQUFFLElBQUksQ0FBQyxLQUFLLENBQUMsSUFBSTtnQkFDdEMsS0FBSyxFQUFFLHFJQUFxSTthQUM1SSxFQUNELENBQUMsQ0FBRSxRQUFRLEVBQUUsSUFBSSxFQUFFLElBQUksQ0FBQyxLQUFLLENBQUMsSUFBSSxDQUFFLEVBQ3BDLEtBQUssS0FBSyxZQUFZLEtBQUssQ0FBQyxDQUFDLENBQUMsS0FBSyxDQUFDLE9BQU8sQ0FBQyxDQUFDLENBQUMsTUFBTSxDQUFFLEtBQUssQ0FBRSxFQUFFLENBQy9ELENBQUM7UUFDSCxDQUFDO0tBQ0Q7SUFDRCxPQUFPLGFBQWEsR0FBRyxRQUE0RCxDQUFDO0FBQ3JGLENBQUM7QUFFRDs7Ozs7Ozs7OztHQVVHO0FBQ0gsTUFBTSxVQUFVLGFBQWEsQ0FBRSxLQUF5QjtJQUN2RCxPQUFPLENBQUMsQ0FBRSxRQUFRLEVBQUUsRUFBRSxLQUFLLENBQUUsQ0FBQztBQUMvQixDQUFDIiwic291cmNlc0NvbnRlbnQiOlsiLy8gQHByb2plY3QtbWV0YWRhdGFcbi8vIFBhdGg6IGNvcmUvcGFnZS9lcnJvci1ib3VuZGFyeS50c1xuLy8gQXV0aG9yOiBKYW4gUm9tYW4gQ2lzb3dza2lcbi8vIE9SQ0lEOiBodHRwczovL29yY2lkLm9yZy8wMDA5LTAwMDktMjkwNy0zNzkyXG4vLyBSZXBvc2l0b3J5OiBodHRwczovL2dpdGh1Yi5jb20vbW9kLWJ5LWNpcy90c3gtd2ViXG5cbi8qKlxuICogT3PFgm9uYSBixYLEmWTDs3c6IGBFcnJvckJvdW5kYXJ5YCB6YW15a2EgYsWCxIVkIHd5YnJhbmVnbyBtaWVqc2NhIHN0cm9ueSwgYSByZXN6dGEgc3Ryb255IHNpxJkgcnlzdWplLlxuICpcbiAqIER6aWHFgmEgbmEgc2Vyd2VyemUgaSB3IHByemVnbMSFZGFyY2UuIFcgYGRlbm8gdGFzayBkZXZgIHBva2F6dWplIHcgdHltIG1pZWpzY3UgY3plcndvbsSFIHJhbWvEmSB6IGtvbXVuaWthdGVtLlxuICpcbiAqIGBgYHRzeFxuICogaW1wb3J0IHsgRXJyb3JCb3VuZGFyeSB9IGZyb20gXCJAY2lzL3RzeC13ZWIvcGFnZS9lcnJvci1ib3VuZGFyeVwiO1xuICpcbiAqIDxFcnJvckJvdW5kYXJ5IG5hbWU9XCJ3eWtyZXMgM0RcIj48V3lrcmVzM0QgLz48L0Vycm9yQm91bmRhcnk+XG4gKiBgYGBcbiAqXG4gKiBXaWtpOiB7QGxpbmsgaHR0cHM6Ly9naXRodWIuY29tL21vZC1ieS1jaXMvdHN4LXdlYi93aWtpL0/FvHl3aWFuaWUtSHlkcmF0aW9uI29zxYJvbmEtZXJyb3Jib3VuZGFyeSB8IE/FvHl3aWFuaWUgSHlkcmF0aW9uI29zxYJvbmEgZXJyb3Jib3VuZGFyeX0gKFBMKSwge0BsaW5rIGh0dHBzOi8vZ2l0aHViLmNvbS9tb2QtYnktY2lzL3RzeC13ZWIvd2lraS9IeWRyYXRpb24jZ3VhcmQtZXJyb3Jib3VuZGFyeSB8IEh5ZHJhdGlvbiNndWFyZCBlcnJvcmJvdW5kYXJ5fSAoRU4pXG4gKlxuICogQG1vZHVsZVxuICovXG5pbXBvcnQgeyBoLCBwcmVhY3QsIHR5cGUgUHJvdmlkZWRQcmVhY3QgfSBmcm9tIFwiLi4vcHJlYWN0L2JyaWRnZS50c1wiO1xuaW1wb3J0IHR5cGUgeyBDb21wb25lbnRDaGlsZHJlbiwgRnVuY3Rpb25Db21wb25lbnQsIFZOb2RlIH0gZnJvbSBcIi4uL3ByZWFjdC90eXBlcy50c1wiO1xuaW1wb3J0IHsgaXNEZXZNb2RlIH0gZnJvbSBcIi4uL3NlcnZlci9tb2RlLnRzXCI7XG5pbXBvcnQgeyBERVZfQVRUUiwgc2hvd0Jyb3dzZXJFcnJvciB9IGZyb20gXCIuL2Rldi1ub3RpY2VzLnRzXCI7XG5cbi8qKiBHcmFuaWNhIGLFgsSZZMOzdzogZHppZWNrbyBpIHRvLCBjbyBwb2themHEhywgZ2R5IGR6aWVja28gcnp1Y2kgYsWCxIVkLiAqL1xuZXhwb3J0IGludGVyZmFjZSBIeWRyYXRpb25Cb3VuZGFyeVByb3BzIHtcblx0LyoqIGFkcmVzIHBsaWt1IGtvbXBvbmVudHUg4oCUIGRvIGtvbXVuaWthdHUgdyBrb25zb2xpICovXG5cdHJlYWRvbmx5IHNyYzogc3RyaW5nO1xuXHQvKiogSFRNTCBuYXJ5c293YW55IHByemV6IHNlcndlcjogem9zdGFqZSBuYSBzdHJvbmllLCBnZHkga29tcG9uZW50IHcgcHJ6ZWdsxIVkYXJjZSB6YXdpZWR6aWUgKi9cblx0cmVhZG9ubHkgc2VydmVySHRtbDogc3RyaW5nO1xuXHQvKiogb8W8eXdpYW55IGtvbXBvbmVudCAqL1xuXHRyZWFkb25seSBjaGlsZHJlbj86IENvbXBvbmVudENoaWxkcmVuO1xufVxuXG4vKipcbiAqIEdyYW5pY2EgYsWCxJlkw7N3IHdva8OzxYIga2HFvGRlZ28gb8W8eXdpYW5lZ28ga29tcG9uZW50dSAoY29yZS9wYWdlL3BhcnRpYWwtaHlkcmF0aW9uLXJ1bnRpbWUudHMpLlxuICogQsWCxIVkIGplZG5lZ28ga29tcG9uZW50dSB3IHByemVnbMSFZGFyY2UgbmllIHBzdWplIHJlc3p0eSBzdHJvbnk6IHcgamVnbyBtaWVqc2N1IHpvc3RhamUgSFRNTCB6IHNlcndlcmEsXG4gKiBqYWsgYmV6IEphdmFTY3JpcHR1LCBlbGVtZW50IGRvc3RhamUgYXRyeWJ1dCBkYXRhLWh5ZHJhdGlvbi1lcnJvciwgYSBixYLEhWQgdHJhZmlhIGRvIGtvbnNvbGlcbiAqICh3IHRyeWJpZSBkZXYgdGFrxbxlIGRvIHBhbmVsdSB3IHJvZ3Ugc3Ryb255LCBjb3JlL3BhZ2UvZGV2LW5vdGljZXMudHMpLlxuICpcbiAqIFByZWFjdCDFgmFwaWUgYsWCxJlkeSB0eWxrbyB3IGtvbXBvbmVudGFjaC1rbGFzYWNoIChnZXREZXJpdmVkU3RhdGVGcm9tRXJyb3IpLCB3acSZYyBrbGFzYSBwb3dzdGFqZVxuICogeiBgQ29tcG9uZW50YCBwb2RhbmVnbyBQcmVhY3RhIOKAlCBwYWN6a2EgbmllIG1hIHfFgmFzbmVnbyBlZ3plbXBsYXJ6YS5cbiAqL1xuZXhwb3J0IGZ1bmN0aW9uIGh5ZHJhdGlvbkJvdW5kYXJ5KCBwcmVhY3Q6IFByb3ZpZGVkUHJlYWN0ICk6IEZ1bmN0aW9uQ29tcG9uZW50PEh5ZHJhdGlvbkJvdW5kYXJ5UHJvcHM+IHtcblx0Y2xhc3MgSHlkcmF0aW9uQm91bmRhcnkgZXh0ZW5kcyBwcmVhY3QuQ29tcG9uZW50IHtcblx0XHRkZWNsYXJlIHByb3BzOiBIeWRyYXRpb25Cb3VuZGFyeVByb3BzO1xuXHRcdGRlY2xhcmUgc3RhdGU6IHsgZXJyb3I/OiB1bmtub3duIH07XG5cdFx0c3RhdGljIGdldERlcml2ZWRTdGF0ZUZyb21FcnJvciggZXJyb3I6IHVua25vd24gKTogeyBlcnJvcjogdW5rbm93biB9IHtcblx0XHRcdHJldHVybiB7IGVycm9yIH07XG5cdFx0fVxuXHRcdGNvbXBvbmVudERpZENhdGNoKCBlcnJvcjogdW5rbm93biApOiB2b2lkIHtcblx0XHRcdGNvbnNvbGUuZXJyb3IoIGB0c3gtd2ViOiBixYLEhWQgdyAke3RoaXMucHJvcHMuc3JjfWAsIGVycm9yICk7XG5cdFx0XHRzaG93QnJvd3NlckVycm9yKCB0aGlzLnByb3BzLnNyYywgZXJyb3IgKTtcblx0XHR9XG5cdFx0cmVuZGVyKCk6IENvbXBvbmVudENoaWxkcmVuIHtcblx0XHRcdGlmICggdGhpcy5zdGF0ZS5lcnJvciA9PT0gdW5kZWZpbmVkICkgcmV0dXJuIHRoaXMucHJvcHMuY2hpbGRyZW47XG5cdFx0XHRyZXR1cm4gaCggXCJkaXZcIiwge1xuXHRcdFx0XHRcImRhdGEtaHlkcmF0aW9uLWVycm9yXCI6IFN0cmluZyggdGhpcy5zdGF0ZS5lcnJvciApLFxuXHRcdFx0XHRzdHlsZTogXCJkaXNwbGF5OmNvbnRlbnRzXCIsXG5cdFx0XHRcdGRhbmdlcm91c2x5U2V0SW5uZXJIVE1MOiB7IF9faHRtbDogdGhpcy5wcm9wcy5zZXJ2ZXJIdG1sIH0sXG5cdFx0XHR9ICk7XG5cdFx0fVxuXHR9XG5cdHJldHVybiBIeWRyYXRpb25Cb3VuZGFyeSBhcyB1bmtub3duIGFzIEZ1bmN0aW9uQ29tcG9uZW50PEh5ZHJhdGlvbkJvdW5kYXJ5UHJvcHM+O1xufVxuXG4vKiogV8WCYcWbY2l3b8WbY2kgRXJyb3JCb3VuZGFyeTogbmF6d2EgZG8ga29tdW5pa2F0dSBpIG9zxYJhbmlhbmUgZHppZWNpLiAqL1xuZXhwb3J0IGludGVyZmFjZSBFcnJvckJvdW5kYXJ5UHJvcHMge1xuXHQvKiogbmF6d2EgbWllanNjYSB3IGtvbXVuaWthY2llLCBucC4gXCJ3eWtyZXMgM0RcIiAqL1xuXHRyZWFkb25seSBuYW1lOiBzdHJpbmc7XG5cdC8qKiBvc8WCYW5pYW5lIG1pZWpzY2Ugc3Ryb255ICovXG5cdHJlYWRvbmx5IGNoaWxkcmVuPzogQ29tcG9uZW50Q2hpbGRyZW47XG59XG5cbi8qKiBDenkgdG8gc3Ryb25hIHcgdHJ5YmllIGRldjogbmEgc2Vyd2VyemUgeiBjb3JlL3NlcnZlci9tb2RlLnRzLCB3IHByemVnbMSFZGFyY2UgeiBhdHJ5YnV0dSA8aHRtbD4uICovXG5jb25zdCBkZXZQYWdlID0gKCk6IGJvb2xlYW4gPT4gdHlwZW9mIGRvY3VtZW50ID09PSBcInVuZGVmaW5lZFwiID8gaXNEZXZNb2RlKCkgOiBkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuaGFzQXR0cmlidXRlKCBERVZfQVRUUiApO1xuXG4vKiogS2xhc2EgZ3JhbmljeSB6IHBvZGFuZWdvIFByZWFjdGE7IHBvd3N0YWplIHByenkgcGllcndzenltIHXFvHljaXUsIGJvIFByZWFjdCBwcnp5Y2hvZHppIGRvcGllcm8gemUgc3RhcnR1LiAqL1xubGV0IGJvdW5kYXJ5Q2xhc3M6IEZ1bmN0aW9uQ29tcG9uZW50PEVycm9yQm91bmRhcnlQcm9wcz4gfCB1bmRlZmluZWQ7XG5cbmZ1bmN0aW9uIGJvdW5kYXJ5KCk6IEZ1bmN0aW9uQ29tcG9uZW50PEVycm9yQm91bmRhcnlQcm9wcz4ge1xuXHRpZiAoIGJvdW5kYXJ5Q2xhc3MgIT09IHVuZGVmaW5lZCApIHJldHVybiBib3VuZGFyeUNsYXNzO1xuXHRjbGFzcyBCb3VuZGFyeSBleHRlbmRzIHByZWFjdCgpLkNvbXBvbmVudCB7XG5cdFx0ZGVjbGFyZSBwcm9wczogRXJyb3JCb3VuZGFyeVByb3BzO1xuXHRcdGRlY2xhcmUgc3RhdGU6IHsgZXJyb3I/OiB1bmtub3duIH07XG5cdFx0c3RhdGljIGdldERlcml2ZWRTdGF0ZUZyb21FcnJvciggZXJyb3I6IHVua25vd24gKTogeyBlcnJvcjogdW5rbm93biB9IHtcblx0XHRcdHJldHVybiB7IGVycm9yIH07XG5cdFx0fVxuXHRcdGNvbXBvbmVudERpZENhdGNoKCBlcnJvcjogdW5rbm93biApOiB2b2lkIHtcblx0XHRcdGNvbnNvbGUuZXJyb3IoIGB0c3gtd2ViOiBFcnJvckJvdW5kYXJ5IOKAniR7dGhpcy5wcm9wcy5uYW1lfeKAnTpgLCBlcnJvciApO1xuXHRcdH1cblx0XHRyZW5kZXIoKTogQ29tcG9uZW50Q2hpbGRyZW4ge1xuXHRcdFx0Y29uc3QgeyBlcnJvciB9ID0gdGhpcy5zdGF0ZTtcblx0XHRcdGlmICggZXJyb3IgPT09IHVuZGVmaW5lZCApIHJldHVybiB0aGlzLnByb3BzLmNoaWxkcmVuO1xuXHRcdFx0aWYgKCAhZGV2UGFnZSgpICkgcmV0dXJuIG51bGw7XG5cdFx0XHRyZXR1cm4gaChcblx0XHRcdFx0XCJkaXZcIixcblx0XHRcdFx0e1xuXHRcdFx0XHRcdFwiZGF0YS1lcnJvci1ib3VuZGFyeVwiOiB0aGlzLnByb3BzLm5hbWUsXG5cdFx0XHRcdFx0c3R5bGU6IFwiYm9yZGVyOjJweCBzb2xpZCAjYzgxZTFlO2JhY2tncm91bmQ6I2ZkZThlODtjb2xvcjojNWMwYTBhO2JvcmRlci1yYWRpdXM6LjRyZW07cGFkZGluZzouNXJlbSAxcmVtO2ZvbnQ6MTRweC8xLjQgc3lzdGVtLXVpLHNhbnMtc2VyaWZcIixcblx0XHRcdFx0fSxcblx0XHRcdFx0aCggXCJzdHJvbmdcIiwgbnVsbCwgdGhpcy5wcm9wcy5uYW1lICksXG5cdFx0XHRcdGA6ICR7ZXJyb3IgaW5zdGFuY2VvZiBFcnJvciA/IGVycm9yLm1lc3NhZ2UgOiBTdHJpbmcoIGVycm9yICl9YCxcblx0XHRcdCk7XG5cdFx0fVxuXHR9XG5cdHJldHVybiBib3VuZGFyeUNsYXNzID0gQm91bmRhcnkgYXMgdW5rbm93biBhcyBGdW5jdGlvbkNvbXBvbmVudDxFcnJvckJvdW5kYXJ5UHJvcHM+O1xufVxuXG4vKipcbiAqIE9zxYJvbmEgd3licmFuZWdvIG1pZWpzY2Egc3Ryb255OiBnZHkgY2/FmyB3IMWbcm9ka3Ugcnp1Y2kgYsWCxIVkLCB3eXN5cHVqZSBzacSZIHR5bGtvIHRvIG1pZWpzY2UsXG4gKiBhIHJlc3p0YSBzdHJvbnkgc2nEmSByeXN1amUg4oCUIG5hIHNlcndlcnplIGkgdyBwcnplZ2zEhWRhcmNlICh0YWvFvGUgd2V3bsSFdHJ6IG/FvHl3aWFuZWdvIGtvbXBvbmVudHUpLlxuICpcbiAqICAgaW1wb3J0IHsgRXJyb3JCb3VuZGFyeSB9IGZyb20gXCJAY2lzL3RzeC13ZWIvcGFnZS9lcnJvci1ib3VuZGFyeVwiO1xuICogICA8RXJyb3JCb3VuZGFyeSBuYW1lPVwid3lrcmVzIDNEXCI+PFd5a3JlczNEIC8+PC9FcnJvckJvdW5kYXJ5PlxuICpcbiAqIFcgdHJ5YmllIGRldiB3IG1pZWpzY3UgZHppZWNpIGplc3QgY3plcndvbmEgcmFta2EgeiBuYXp3xIUgaSBrb211bmlrYXRlbTsgcG96YSBuaW0g4oCUIHB1c3RlIG1pZWpzY2UuXG4gKiBCxYLEhWQgemF3c3plIHRyYWZpYSBkbyB0ZXJtaW5hbGEgKHNlcndlcikgYWxibyBrb25zb2xpIChwcnplZ2zEhWRhcmthKS5cbiAqIE5hIHNlcndlcnplIGR6aWHFgmEgZHppxJlraSBgb3B0aW9ucy5lcnJvckJvdW5kYXJpZXMgPSB0cnVlYCwga3TDs3JlIHVzdGF3aWEgc2lsbmlrIChwcmVhY3QtcmVuZGVyLXRvLXN0cmluZyA2LjguNCkuXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiBFcnJvckJvdW5kYXJ5KCBwcm9wczogRXJyb3JCb3VuZGFyeVByb3BzICk6IFZOb2RlIHtcblx0cmV0dXJuIGgoIGJvdW5kYXJ5KCksIHByb3BzICk7XG59XG4iXX0=

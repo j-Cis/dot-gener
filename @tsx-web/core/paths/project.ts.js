@@ -1,0 +1,23 @@
+// @project-metadata
+// Path: core/paths/project.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/mod-by-cis/tsx-web
+/**
+ * Katalog projektu (adres file:///…/ z ukośnikiem na końcu). Silnik leży w paczce, a nie obok strony,
+ * więc nie może liczyć go od własnego położenia. Dostaje go z pliku startowego.
+ */
+let directory;
+/** Ustawia katalog projektu: ten, w którym leży plik startowy. */
+export function setProject(startUrl) {
+    directory = new URL("./", startUrl).href;
+}
+/** Katalog projektu; błąd, gdy silnik jeszcze nie wystartował. */
+export function projectRoot() {
+    if (directory === undefined)
+        throw new Error("tsx-web: nieznany katalog projektu — najpierw start( import.meta.url, … )");
+    return directory;
+}
+/** Adres pliku albo folderu projektu, np. `inProject( "web/routes/" )`. */
+export const inProject = (path) => new URL(path, projectRoot());
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoicHJvamVjdC5qcyIsInNvdXJjZVJvb3QiOiIvIiwic291cmNlcyI6WyJAdHN4LXdlYi9jb3JlL3BhdGhzL3Byb2plY3QudHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEsb0JBQW9CO0FBQ3BCLDhCQUE4QjtBQUM5Qiw2QkFBNkI7QUFDN0IsK0NBQStDO0FBQy9DLG9EQUFvRDtBQUVwRDs7O0dBR0c7QUFDSCxJQUFJLFNBQTZCLENBQUM7QUFFbEMsa0VBQWtFO0FBQ2xFLE1BQU0sVUFBVSxVQUFVLENBQUUsUUFBZ0I7SUFDM0MsU0FBUyxHQUFHLElBQUksR0FBRyxDQUFFLElBQUksRUFBRSxRQUFRLENBQUUsQ0FBQyxJQUFJLENBQUM7QUFDNUMsQ0FBQztBQUVELGtFQUFrRTtBQUNsRSxNQUFNLFVBQVUsV0FBVztJQUMxQixJQUFLLFNBQVMsS0FBSyxTQUFTO1FBQUcsTUFBTSxJQUFJLEtBQUssQ0FBRSwyRUFBMkUsQ0FBRSxDQUFDO0lBQzlILE9BQU8sU0FBUyxDQUFDO0FBQ2xCLENBQUM7QUFFRCwyRUFBMkU7QUFDM0UsTUFBTSxDQUFDLE1BQU0sU0FBUyxHQUFHLENBQUUsSUFBWSxFQUFRLEVBQUUsQ0FBQyxJQUFJLEdBQUcsQ0FBRSxJQUFJLEVBQUUsV0FBVyxFQUFFLENBQUUsQ0FBQyIsInNvdXJjZXNDb250ZW50IjpbIi8vIEBwcm9qZWN0LW1ldGFkYXRhXG4vLyBQYXRoOiBjb3JlL3BhdGhzL3Byb2plY3QudHNcbi8vIEF1dGhvcjogSmFuIFJvbWFuIENpc293c2tpXG4vLyBPUkNJRDogaHR0cHM6Ly9vcmNpZC5vcmcvMDAwOS0wMDA5LTI5MDctMzc5MlxuLy8gUmVwb3NpdG9yeTogaHR0cHM6Ly9naXRodWIuY29tL21vZC1ieS1jaXMvdHN4LXdlYlxuXG4vKipcbiAqIEthdGFsb2cgcHJvamVrdHUgKGFkcmVzIGZpbGU6Ly8v4oCmLyB6IHVrb8WbbmlraWVtIG5hIGtvxYRjdSkuIFNpbG5payBsZcW8eSB3IHBhY3pjZSwgYSBuaWUgb2JvayBzdHJvbnksXG4gKiB3acSZYyBuaWUgbW/FvGUgbGljennEhyBnbyBvZCB3xYJhc25lZ28gcG/Fgm/FvGVuaWEuIERvc3RhamUgZ28geiBwbGlrdSBzdGFydG93ZWdvLlxuICovXG5sZXQgZGlyZWN0b3J5OiBzdHJpbmcgfCB1bmRlZmluZWQ7XG5cbi8qKiBVc3Rhd2lhIGthdGFsb2cgcHJvamVrdHU6IHRlbiwgdyBrdMOzcnltIGxlxbx5IHBsaWsgc3RhcnRvd3kuICovXG5leHBvcnQgZnVuY3Rpb24gc2V0UHJvamVjdCggc3RhcnRVcmw6IHN0cmluZyApOiB2b2lkIHtcblx0ZGlyZWN0b3J5ID0gbmV3IFVSTCggXCIuL1wiLCBzdGFydFVybCApLmhyZWY7XG59XG5cbi8qKiBLYXRhbG9nIHByb2pla3R1OyBixYLEhWQsIGdkeSBzaWxuaWsgamVzemN6ZSBuaWUgd3lzdGFydG93YcWCLiAqL1xuZXhwb3J0IGZ1bmN0aW9uIHByb2plY3RSb290KCk6IHN0cmluZyB7XG5cdGlmICggZGlyZWN0b3J5ID09PSB1bmRlZmluZWQgKSB0aHJvdyBuZXcgRXJyb3IoIFwidHN4LXdlYjogbmllem5hbnkga2F0YWxvZyBwcm9qZWt0dSDigJQgbmFqcGllcncgc3RhcnQoIGltcG9ydC5tZXRhLnVybCwg4oCmIClcIiApO1xuXHRyZXR1cm4gZGlyZWN0b3J5O1xufVxuXG4vKiogQWRyZXMgcGxpa3UgYWxibyBmb2xkZXJ1IHByb2pla3R1LCBucC4gYGluUHJvamVjdCggXCJ3ZWIvcm91dGVzL1wiIClgLiAqL1xuZXhwb3J0IGNvbnN0IGluUHJvamVjdCA9ICggcGF0aDogc3RyaW5nICk6IFVSTCA9PiBuZXcgVVJMKCBwYXRoLCBwcm9qZWN0Um9vdCgpICk7XG4iXX0=

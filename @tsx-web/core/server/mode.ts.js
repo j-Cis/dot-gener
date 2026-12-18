@@ -1,0 +1,20 @@
+// @project-metadata
+// Path: core/server/mode.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/mod-by-cis/tsx-web
+/**
+ * Tryb pisania strony (`deno task dev`). Ustawia go mod.ts ze zmiennej RELOAD; silnik nie czyta zmiennych sam.
+ * W tym trybie:
+ *   - błąd przy starcie i przy rysowaniu strony pokazuje strona błędu (core/page/error-page.ts), a nie terminal i goły 500;
+ *   - sprawdzenia z [dev] warn-only (core/config/project.ts) dają ostrzeżenie na pasku zamiast zatrzymać start;
+ *   - ErrorBoundary pokazuje w miejscu komponentu czerwoną ramkę z błędem (core/page/error-boundary.ts);
+ *   - błąd ożywiania pokazuje się w rogu strony (core/page/dev-notices.ts).
+ * `start`, `ghpages`, `routes` i `doctor` działają zawsze ściśle.
+ */
+let dev = false;
+export function setDevMode(on) {
+    dev = on;
+}
+export const isDevMode = () => dev;
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoibW9kZS5qcyIsInNvdXJjZVJvb3QiOiIvIiwic291cmNlcyI6WyJAdHN4LXdlYi9jb3JlL3NlcnZlci9tb2RlLnRzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBLG9CQUFvQjtBQUNwQiw0QkFBNEI7QUFDNUIsNkJBQTZCO0FBQzdCLCtDQUErQztBQUMvQyxvREFBb0Q7QUFFcEQ7Ozs7Ozs7O0dBUUc7QUFDSCxJQUFJLEdBQUcsR0FBRyxLQUFLLENBQUM7QUFFaEIsTUFBTSxVQUFVLFVBQVUsQ0FBRSxFQUFXO0lBQ3RDLEdBQUcsR0FBRyxFQUFFLENBQUM7QUFDVixDQUFDO0FBRUQsTUFBTSxDQUFDLE1BQU0sU0FBUyxHQUFHLEdBQVksRUFBRSxDQUFDLEdBQUcsQ0FBQyIsInNvdXJjZXNDb250ZW50IjpbIi8vIEBwcm9qZWN0LW1ldGFkYXRhXG4vLyBQYXRoOiBjb3JlL3NlcnZlci9tb2RlLnRzXG4vLyBBdXRob3I6IEphbiBSb21hbiBDaXNvd3NraVxuLy8gT1JDSUQ6IGh0dHBzOi8vb3JjaWQub3JnLzAwMDktMDAwOS0yOTA3LTM3OTJcbi8vIFJlcG9zaXRvcnk6IGh0dHBzOi8vZ2l0aHViLmNvbS9tb2QtYnktY2lzL3RzeC13ZWJcblxuLyoqXG4gKiBUcnliIHBpc2FuaWEgc3Ryb255IChgZGVubyB0YXNrIGRldmApLiBVc3Rhd2lhIGdvIG1vZC50cyB6ZSB6bWllbm5laiBSRUxPQUQ7IHNpbG5payBuaWUgY3p5dGEgem1pZW5ueWNoIHNhbS5cbiAqIFcgdHltIHRyeWJpZTpcbiAqICAgLSBixYLEhWQgcHJ6eSBzdGFyY2llIGkgcHJ6eSByeXNvd2FuaXUgc3Ryb255IHBva2F6dWplIHN0cm9uYSBixYLEmWR1IChjb3JlL3BhZ2UvZXJyb3ItcGFnZS50cyksIGEgbmllIHRlcm1pbmFsIGkgZ2/FgnkgNTAwO1xuICogICAtIHNwcmF3ZHplbmlhIHogW2Rldl0gd2Fybi1vbmx5IChjb3JlL2NvbmZpZy9wcm9qZWN0LnRzKSBkYWrEhSBvc3RyemXFvGVuaWUgbmEgcGFza3UgemFtaWFzdCB6YXRyenltYcSHIHN0YXJ0O1xuICogICAtIEVycm9yQm91bmRhcnkgcG9rYXp1amUgdyBtaWVqc2N1IGtvbXBvbmVudHUgY3plcndvbsSFIHJhbWvEmSB6IGLFgsSZZGVtIChjb3JlL3BhZ2UvZXJyb3ItYm91bmRhcnkudHMpO1xuICogICAtIGLFgsSFZCBvxbx5d2lhbmlhIHBva2F6dWplIHNpxJkgdyByb2d1IHN0cm9ueSAoY29yZS9wYWdlL2Rldi1ub3RpY2VzLnRzKS5cbiAqIGBzdGFydGAsIGBnaHBhZ2VzYCwgYHJvdXRlc2AgaSBgZG9jdG9yYCBkemlhxYJhasSFIHphd3N6ZSDFm2NpxZtsZS5cbiAqL1xubGV0IGRldiA9IGZhbHNlO1xuXG5leHBvcnQgZnVuY3Rpb24gc2V0RGV2TW9kZSggb246IGJvb2xlYW4gKTogdm9pZCB7XG5cdGRldiA9IG9uO1xufVxuXG5leHBvcnQgY29uc3QgaXNEZXZNb2RlID0gKCk6IGJvb2xlYW4gPT4gZGV2O1xuIl19
