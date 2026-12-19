@@ -6,7 +6,7 @@
 
 import { Title } from "@cis/tsx-web/routes/bindtitle";
 
-import VectorViewport from "@/projects/site/main/VectorViewport.hydration.tsx";
+import VectorViewport from "@/projects/site/main/Kanwa2D.hydration.tsx";
 import { B, Dotx, E, F, G, N, TE, TN } from "@/projects/site/addon/dotx/pipe/Dotx.pipe.tsx";
 import type { PortDef } from "@/projects/site/addon/dotx/lang/model.ts";
 

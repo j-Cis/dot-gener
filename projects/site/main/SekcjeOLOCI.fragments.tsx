@@ -11,7 +11,7 @@ import { Box, Col, repeat, Row, RowSize, Table } from "@cis/tsx-web/elements/tab
 import { tec } from "@cis/tsx-web/pipes/tec";
 import { tex } from "@cis/tsx-web/pipes/tex";
 //import { B, Dotx, E, G, N } from "@/site/screen/Dotx.render.tsx";
-import VectorViewport from "@/projects/site/main/VectorViewport.hydration.tsx";
+import VectorViewport from "@/projects/site/main/Kanwa2D.hydration.tsx";
 //import { B, Dotx, E, G, N } from "@/site/screen/Dotx.render.tsx";
 export interface SekcjaOLOCIProps {
 	numer: string;

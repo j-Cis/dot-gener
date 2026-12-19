@@ -9,7 +9,7 @@ import { P } from "@cis/tsx-web/elements/p";
 import { repeat, Row, Table } from "@cis/tsx-web/elements/table";
 import { tex } from "@cis/tsx-web/pipes/tex";
 import { tec } from "@cis/tsx-web/pipes/tec";
-import VectorViewport from "@/projects/site/main/VectorViewport.hydration.tsx";
+import VectorViewport from "@/projects/site/main/Kanwa2D.hydration.tsx";
 import { RYSUNKI } from "@/projects/site/main/context/hydration-registries-2d-canvas.ts";
 import * as xDot from "@/projects/site/main/DotxPrzyklady.fragments.tsx";
 //import { B, Dotx, E, G, N } from "@/site/screen/Dotx.render.tsx";

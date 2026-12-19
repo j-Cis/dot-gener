@@ -6,7 +6,7 @@
 //🆗
 
 import { repeat, Row, Table } from "@cis/tsx-web/elements/table";
-import VectorViewport from "@/projects/site/main/VectorViewport.hydration.tsx";
+import VectorViewport from "@/projects/site/main/Kanwa2D.hydration.tsx";
 import { Loci } from "@/projects/site/addon/loci/lang/tags.ts";
 import { lociId } from "@/projects/site/addon/loci/lang/logic/id.ts";
 import { RoutesGuide } from "@cis/tsx-web/routes/guidebar";

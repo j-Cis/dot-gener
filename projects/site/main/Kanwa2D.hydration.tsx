@@ -1,5 +1,5 @@
 // @project-metadata
-// Path: code/VectorViewport.hydration.tsx
+// Path: code/Kanwa2D.hydration.tsx
 // Author: Jan Roman Cisowski
 // ORCID: https://orcid.org/0009-0009-2907-3792
 // Repository: https://github.com/j-Cis/dot-gener
@@ -8,6 +8,7 @@ import type { ComponentChildren } from "preact";
 import { useEffect, useRef } from "preact/hooks";
 import { hydrate } from "@cis/tsx-web/page/hydration";
 import { cx } from "@cis/tsx-web/page/class-names";
+import { Cockpit } from "@cis/tsx-web/elements/cockpit";
 import { DOPASOWANIA, type SvgRegistryKey } from "@/projects/site/main/context/hydration-registries-2d-svg.ts";
 import { RYSUNKI } from "@/projects/site/main/context/hydration-registries-2d-canvas.ts";
 import { usePanZoom } from "@/projects/site/hooks/pan-zoom.ts";
@@ -311,43 +312,49 @@ export default hydrate(
 		}, [ renderer, paint, scene ] );
 
 		return (
-			<div class={cx( "viewport", height === undefined && "viewport-wypelnij" )}>
-				<div
-					ref={pz.box}
-					class={cx( "viewport-stol", pz.locked && "is-locked" )}
-					style={{
-						background,
-						width,
-						height: height ?? "100%",
-						minHeight: height ? undefined : "200px",
-					}}
-					onWheel={pz.handlers.onWheel}
-					onPointerDown={pz.handlers.onPointerDown}
-					onPointerMove={pz.handlers.onPointerMove}
-					onPointerUp={pz.handlers.onPointerEnd}
-					onPointerCancel={pz.handlers.onPointerEnd}
-					onDblClick={pz.locked ? undefined : dopasuj}
-				>
-					<button
-						type="button"
-						class="viewport-zamek"
-						aria-label={pz.locked ? "Odblokuj stół" : "Zablokuj stół"}
-						title={pz.locked ? "Odblokuj przesuwanie i zoom" : "Zablokuj (przewijanie strony)"}
-						onPointerDown={( e ) => e.stopPropagation()}
-						onDblClick={( e ) => e.stopPropagation()}
-						onClick={pz.toggleLock}
+			<Cockpit
+				class={cx( "viewport", height === undefined && "viewport-wypelnij" )}
+				axisMode="ColRow"
+				fill={false}
+				defaultKeepMounted
+				body={
+					<div
+						ref={pz.box}
+						class={cx( "viewport-stol", pz.locked && "is-locked" )}
+						style={{
+							background,
+							width,
+							height: height ?? "100%",
+							minHeight: height ? undefined : "200px",
+						}}
+						onWheel={pz.handlers.onWheel}
+						onPointerDown={pz.handlers.onPointerDown}
+						onPointerMove={pz.handlers.onPointerMove}
+						onPointerUp={pz.handlers.onPointerEnd}
+						onPointerCancel={pz.handlers.onPointerEnd}
+						onDblClick={pz.locked ? undefined : dopasuj}
 					>
-						{pz.locked ? "🔒" : "🔓"}
-					</button>
+						<button
+							type="button"
+							class="viewport-zamek"
+							aria-label={pz.locked ? "Odblokuj stół" : "Zablokuj stół"}
+							title={pz.locked ? "Odblokuj przesuwanie i zoom" : "Zablokuj (przewijanie strony)"}
+							onPointerDown={( e ) => e.stopPropagation()}
+							onDblClick={( e ) => e.stopPropagation()}
+							onClick={pz.toggleLock}
+						>
+							{pz.locked ? "🔒" : "🔓"}
+						</button>
 
-					{renderer === "SVG" ? <div ref={tresc} class="viewport-tresc">{children}</div> : (
-						<>
-							<canvas ref={plotno} class="viewport-plotno" />
-							{children !== undefined && <div ref={tresc} hidden>{children}</div>}
-						</>
-					)}
-				</div>
-			</div>
+						{renderer === "SVG" ? <div ref={tresc} class="viewport-tresc">{children}</div> : (
+							<>
+								<canvas ref={plotno} class="viewport-plotno" />
+								{children !== undefined && <div ref={tresc} hidden>{children}</div>}
+							</>
+						)}
+					</div>
+				}
+			/>
 		);
 	},
 	przygotuj,

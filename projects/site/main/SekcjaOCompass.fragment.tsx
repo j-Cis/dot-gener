@@ -7,7 +7,7 @@
 import { Title } from "@cis/tsx-web/routes/bindtitle";
 import { Col, RowSize, Table } from "@cis/tsx-web/elements/table";
 import { tex } from "@cis/tsx-web/pipes/tex";
-import VectorViewport from "@/projects/site/main/VectorViewport.hydration.tsx";
+import VectorViewport from "@/projects/site/main/Kanwa2D.hydration.tsx";
 //import { B, Dotx, E, G, N } from "@/site/screen/Dotx.render.tsx";
 
 export interface SekcjaOWzorachProps {
