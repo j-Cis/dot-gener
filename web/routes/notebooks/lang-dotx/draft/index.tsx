@@ -4,10 +4,12 @@
 // ORCID: https://orcid.org/0009-0009-2907-3792
 // Repository: https://github.com/j-Cis/dot-gener
 
-import { ChudaStopka } from "@/code/Drogowskaz.fragment.tsx";
+import { ChudaStopka } from "@/projects/site/main/Drogowskaz.fragment.tsx";
 import { RoutesGuide } from "@cis/tsx-web/routes/guidebar";
 
-import { P, Title, TitleSection } from "@/code/widget/_ANY.ts";
+import { Title } from "@cis/tsx-web/routes/bindtitle";
+import { TitleSection } from "@cis/tsx-web/elements/title";
+import { P } from "@/projects/site/main/ui/_ANY.ts";
 import { tec, tecs } from "@cis/tsx-web/pipes/tec";
 
 /** Miejsce strony w menu (web/guidebar-shell.tsx). */

@@ -4,8 +4,8 @@
 // ORCID: https://orcid.org/0009-0009-2907-3792
 // Repository: https://github.com/j-Cis/dot-gener
 
-import SekcjaOWzorach from "@/code/SekcjaOWzorach.fragment.tsx";
-import { ChudaStopka } from "@/code/Drogowskaz.fragment.tsx";
+import SekcjaOWzorach from "@/projects/site/main/SekcjaOWzorach.fragment.tsx";
+import { ChudaStopka } from "@/projects/site/main/Drogowskaz.fragment.tsx";
 
 import { RoutesGuide } from "@cis/tsx-web/routes/guidebar";
 /** Miejsce strony w menu (web/guidebar-shell.tsx). */

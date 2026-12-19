@@ -43,6 +43,6 @@
 		//  ]
 		//},
 	},
-	"include": ["**/*.ts", "**/*.tsx", "types/deno.d.ts"],
+	"include": ["**/*.ts", "**/*.tsx", "types/deno.d.ts", "types/preact.d.ts", "types/preact-signals.d.ts", "types/remap.d.ts", "types/tsx-web.d.ts"],
 	"exclude": ["vendor", "__to_delete", "_to_delete", "drafts"]
 }

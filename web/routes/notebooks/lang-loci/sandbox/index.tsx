@@ -5,10 +5,10 @@
 // Repository: https://github.com/j-Cis/dot-gener
 //🆗
 
-import { repeat, Row, Table } from "@/code/widget/_ANY.ts";
-import VectorViewport from "@/code/VectorViewport.hydration.tsx";
-import { Loci } from "@/code/lang/loci/tags.ts";
-import { lociId } from "@/code/lang/loci/logic/id.ts";
+import { repeat, Row, Table } from "@cis/tsx-web/elements/table";
+import VectorViewport from "@/projects/site/main/VectorViewport.hydration.tsx";
+import { Loci } from "@/projects/site/addon/loci/lang/tags.ts";
+import { lociId } from "@/projects/site/addon/loci/lang/logic/id.ts";
 import { RoutesGuide } from "@cis/tsx-web/routes/guidebar";
 
 /** Miejsce strony w menu (web/guidebar-shell.tsx). */

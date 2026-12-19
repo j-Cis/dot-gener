@@ -1,7 +1,7 @@
 
 
-import Kanwa3D from "@/code/Kanwa3D.hydration.tsx";
-import { ChudaStopka } from "@/code/Drogowskaz.fragment.tsx";
+import Kanwa3D from "@/projects/site/main/Kanwa3D.hydration.tsx";
+import { ChudaStopka } from "@/projects/site/main/Drogowskaz.fragment.tsx";
 import { RoutesGuide } from "@cis/tsx-web/routes/guidebar";
 
 /** Miejsce strony w nawigacji (guidebar). */
