@@ -1,4 +1,5 @@
 {
+	"links": ["../tsxr"],
 	"minimumDependencyAge": {
 		"age": "PT24H",
 		"exclude": [
@@ -9,7 +10,7 @@
 	"exclude": [
 		"__to_delete/",
 		"_to_delete/",
-		"drafts/",
+		"drafts/"
 	],
 	"nodeModulesDir": "none",
 	"tasks": {

@@ -5,7 +5,7 @@
 // Repository: https://github.com/j-Cis/dot-gener
 
 import { Title } from "@cis/tsx-web/routes/bindtitle";
-import { P } from "@/projects/site/main/ui/Paragraph.element.tsx";
+import { P } from "@cis/tsx-web/elements/p";
 import { tec, tecs } from "@cis/tsx-web/pipes/tec";
 export interface SekcjaOProgramieProps {
 	numer: string;

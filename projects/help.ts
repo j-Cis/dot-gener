@@ -109,7 +109,7 @@ function body_res( λ: number ): string {
 	const result: string[] = [];
 
 	for ( let axis = 0; axis < 3; axis++ ) {
-		const other = [ 0, 1, 2 ].filter( (i) => i !== axis );
+		const other = [ 0, 1, 2 ].filter( ( i ) => i !== axis );
 
 		for ( const s of [ -1, 1 ] ) {
 			for ( const t of [ -1, 1 ] ) {
@@ -125,9 +125,9 @@ function body_res( λ: number ): string {
 
 				const key = ( p: readonly number[] ) => p.join( "," );
 
-				const corner = ( p: number[] ) => corners.find( (v) => key( v.slice( 1 ) ) === key( p ) )!;
+				const corner = ( p: number[] ) => corners.find( ( v ) => key( v.slice( 1 ) ) === key( p ) )!;
 
-				const face = ( axis: number, sign: number ) => faces.find( (v) => v[axis + 1] === sign )!;
+				const face = ( axis: number, sign: number ) => faces.find( ( v ) => v[axis + 1] === sign )!;
 
 				const points = [
 					corner( b ),
@@ -139,7 +139,7 @@ function body_res( λ: number ): string {
 				const coords = points.map(
 					( [ label, x, y, z ] ) => {
 						const xyz = [ x, y, z ]
-							.map( (n) => String( n * λ / 2 ).padStart( 5, " " ) )
+							.map( ( n ) => String( n * λ / 2 ).padStart( 5, " " ) )
 							.join( ", " );
 
 						return `${label} (${xyz})`;

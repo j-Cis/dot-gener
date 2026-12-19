@@ -6,7 +6,18 @@
 
 import { type ComponentChildren, Fragment, toChildArray, type VNode } from "preact";
 import { type AnchorDir, isAnchorDir } from "@/projects/site/mock/compass.ts";
-import type { ClusterModel, DotxMode, EdgeAttrs, FlowDir, FlowMode, GraphAttrs, GraphModel, NodeAttrs, PositionedGraph, ScopeAttrs } from "@/projects/site/addon/dotx/lang/model.ts";
+import type {
+	ClusterModel,
+	DotxMode,
+	EdgeAttrs,
+	FlowDir,
+	FlowMode,
+	GraphAttrs,
+	GraphModel,
+	NodeAttrs,
+	PositionedGraph,
+	ScopeAttrs,
+} from "@/projects/site/addon/dotx/lang/model.ts";
 import { layoutGraph } from "@/projects/site/addon/dotx/lang/layout.ts";
 import type { CanvasDrawContext } from "@/projects/site/main/context/draw-context-canvas.ts";
 import { renderDotxSvg } from "@/projects/site/addon/dotx/pipe/render-svg.tsx";

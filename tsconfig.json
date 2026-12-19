@@ -1,5 +1,4 @@
 {
-	
 	// Config for the editor's TypeScript (tsgo) only. Deno itself uses deno.json.
 	// Deno types: types/deno.d.ts = output of `deno types` with the "/// <reference" lines removed.
 	// JSR packages: resolved from ./vendor (deno.json "vendor": true + `deno install`).
@@ -19,7 +18,6 @@
 		"exactOptionalPropertyTypes": true,
 		"noUncheckedIndexedAccess": true,
 		"allowImportingTsExtensions": true
-		
 		//"paths": {
 		//  "$TypeScriptExtend$": ["./plugin/_.ts"],
 		//  "$CoreHeap$": ["./core/controller/heap.ts"],

@@ -5,8 +5,8 @@
 // Repository: https://github.com/j-Cis/dot-gener
 
 import { Title } from "@cis/tsx-web/routes/bindtitle";
-import { TitleSection } from "@cis/tsx-web/elements/title";
-import { P } from "@/projects/site/main/ui/Paragraph.element.tsx";
+import { Section } from "@cis/tsx-web/elements/section";
+import { P } from "@cis/tsx-web/elements/p";
 import { Box, Col, repeat, Row, RowSize, Table } from "@cis/tsx-web/elements/table";
 import { tec } from "@cis/tsx-web/pipes/tec";
 import { tex } from "@cis/tsx-web/pipes/tex";
@@ -32,7 +32,7 @@ export default function SekcjaOLOCI( _paragraf: SekcjaOLOCIProps ) {
 	return (
 		<>
 			{sekcja_o_svg2( "A:.", "SVG2" )}
-			<TitleSection prefix="B:." title="LOCI - koncepcja" titleLevel="h2" titleSize="2.125rem" collapsible>
+			<Section prefix="B:." title="LOCI - koncepcja" titleLevel="h2" titleSize="2.125rem" collapsible>
 				<Table cols={repeat( 12, "max" )} rows={repeat( 14, "auto" )} gapX="0.5rem" gapY="0.5rem">
 					<Row row={1} headerShow="S" headerLabel="UKŁAD WSPÓŁRZĘDNYCH" headerDisplay="center" />
 					<Box start={[ 1, 2 ]} end={[ 6, 2 ]} headerShow="W" headerLabel="SVG2" headerDisplay={[ "center", -90 ]}>
@@ -78,14 +78,14 @@ export default function SekcjaOLOCI( _paragraf: SekcjaOLOCIProps ) {
 						</P>
 					</Row>
 				</Table>
-			</TitleSection>
+			</Section>
 		</>
 	);
 }
 
 function sekcja_o_svg2( titleprefix: string, title: string ) {
 	return (
-		<TitleSection prefix={titleprefix} title={title} titleLevel="h2" titleSize="2.125rem" collapsible collapsed>
+		<Section prefix={titleprefix} title={title} titleLevel="h2" titleSize="2.125rem" collapsible collapsed>
 			<Table cols={repeat( 3, "auto" )} rows={repeat( 14, "auto" )} gapX="0.5rem" gapY="1.5rem">
 				<Row row={1}>Według specyfikacji SVG 2 (W3C) - składa się z 63 elementów rozumianych jako tagi.</Row>
 				<Box start={[ 1, 2 ]}>
@@ -171,7 +171,7 @@ function sekcja_o_svg2( titleprefix: string, title: string ) {
 					{tec`hatch`}, ale w finalnej specyfikacji ich nie ma.
 				</Row>
 			</Table>
-		</TitleSection>
+		</Section>
 	);
 }
 

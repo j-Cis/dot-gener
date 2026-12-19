@@ -6,11 +6,11 @@
 
 // Menu u góry strony robi teraz framework: web/guidebar-shell.tsx (z eksportów `menu` w index.tsx stron).
 
-import { FootBar } from "@/projects/site/main/ui/FootBar.element.tsx";
+import { HrefList } from "@cis/tsx-web/elements/href-list";
 
 export function ChudaStopka() {
 	return (
-		<FootBar
+		<HrefList
 			items={[
 				{ name: "GitHub", href: "https://github.com/j-Cis/dot-gener" },
 				{ name: "Facebook", href: "https://www.facebook.com/Cisowski/" },

@@ -6,8 +6,8 @@
 
 import type { ComponentChildren } from "preact";
 import { Title } from "@cis/tsx-web/routes/bindtitle";
-import { P } from "@/projects/site/main/ui/Paragraph.element.tsx";
-import { Box,  repeat, Row, Table } from "@cis/tsx-web/elements/table";
+import { P } from "@cis/tsx-web/elements/p";
+import { Box, repeat, Row, Table } from "@cis/tsx-web/elements/table";
 import { tec, tecs } from "@cis/tsx-web/pipes/tec";
 
 export interface SekcjaOLekturzeProps {
@@ -499,7 +499,7 @@ function Dodatki() {
 			<ul>
 				<li>
 					<strong>Listwy.</strong> Element z {tec`data-listwa="gora"`} albo {tec`data-listwa="dol"`} (np. menu z {tec`web/guidebar-shell.tsx`},{" "}
-					{tec`FootBar`}) jest mierzony w przeglądarce. Jego wysokość trafia do zmiennych CSS {tec`--listwa-gora`} i {tec`--listwa-dol`}. Z nich {tec`Table`} liczy wiersze{" "}
+					{tec`HrefList`}) jest mierzony w przeglądarce. Jego wysokość trafia do zmiennych CSS {tec`--listwa-gora`} i {tec`--listwa-dol`}. Z nich {tec`Table`} liczy wiersze{" "}
 					{tec`fill1`}, {tec`fill2`} …: wysokość ekranu między listwami.
 				</li>
 				<li>

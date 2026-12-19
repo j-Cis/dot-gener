@@ -5,7 +5,7 @@
 // Repository: https://github.com/j-Cis/dot-gener
 
 export * from "@cis/tsx-web/routes/bindtitle";
-export * from "@cis/tsx-web/elements/title";
+export * from "@cis/tsx-web/elements/section";
 export * from "@cis/tsx-web/elements/table";
-export * from "./FootBar.element.tsx";
-export * from "./Paragraph.element.tsx";
+// export * from "./HrefList.element.tsx";
+// export * from "./Paragraph.element.tsx";

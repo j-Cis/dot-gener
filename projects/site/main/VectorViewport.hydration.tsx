@@ -7,7 +7,7 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useRef } from "preact/hooks";
 import { hydrate } from "@cis/tsx-web/page/hydration";
-import { cx } from "@/projects/site/mock/css/cx.ts";
+import { cx } from "@cis/tsx-web/page/class-names";
 import { DOPASOWANIA, type SvgRegistryKey } from "@/projects/site/main/context/hydration-registries-2d-svg.ts";
 import { RYSUNKI } from "@/projects/site/main/context/hydration-registries-2d-canvas.ts";
 import { usePanZoom } from "@/projects/site/hooks/pan-zoom.ts";

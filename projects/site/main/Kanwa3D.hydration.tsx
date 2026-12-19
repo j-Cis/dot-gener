@@ -7,6 +7,9 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { Object3D } from "three";
 import { hydrate } from "@cis/tsx-web/page/hydration";
+import { Cockpit } from "@cis/tsx-web/elements/cockpit";
+import { Section } from "@cis/tsx-web/elements/section";
+
 import { ELEMENTY_3D, type KluczElementu3D } from "@/projects/site/main/context/hydration-registries-3d.ts";
 import { dziedzinaSymetryczna } from "@/projects/site/mods/d3/camera/dziedzina.ts";
 import type { NapisElementu, PolaczenieZeScena } from "@/projects/site/mods/d3/camera/element-sceny.ts";
@@ -81,9 +84,15 @@ export default hydrate(
 		const napisy = useRef<HTMLCanvasElement>( null );
 		const scena = useRef<Scena3D<KluczElementu3D> | null>( null );
 		const raf = useRef<number | null>( null );
-		const uchwyt = useRef<{ id: number; x: number; szerokosc: number } | null>( null );
+		const zmienPanel = ( _strona: unknown, _szuflada: unknown, px: number ) => {
+			const max = ( wyspa.current?.clientWidth ?? 0 ) * MAX_PANEL;
+			setPanel( Math.round( Math.max( MIN_PANEL, Math.min( max, px ) ) ) );
+		};
+		// const uchwyt = useRef<{ id: number; x: number; szerokosc: number } | null>( null );
 		const [ nawigacja, setNawigacja ] = useState<Nawigacja3D>( NAWIGACJA_DOMYSLNA );
 		const [ panel, setPanel ] = useState( panelWidth );
+		const [ suwakiOtwarte, setSuwakiOtwarte ] = useState( true );
+		const [ widokiOtwarte, setWidokiOtwarte ] = useState( true );
 		const [ panelOtwarty, setPanelOtwarty ] = useState( true );
 		const [ pelnyEkran, setPelnyEkran ] = useState( false );
 		/** Szybkie widoki od strony końca „−” osi (z tyłu płaszczyzny) zamiast „+”. */
@@ -192,142 +201,156 @@ export default hydrate(
 		};
 
 		// uchwyt między panelem a sceną: zmiana szerokości panelu
-		const uchwytDown = ( e: PointerEvent ) => {
-			if ( e.currentTarget instanceof HTMLElement ) e.currentTarget.setPointerCapture( e.pointerId );
-			uchwyt.current = { id: e.pointerId, x: e.clientX, szerokosc: panel };
-		};
-		const uchwytMove = ( e: PointerEvent ) => {
-			const u = uchwyt.current;
-			if ( u === null || u.id !== e.pointerId ) return;
-			const max = ( wyspa.current?.clientWidth ?? 0 ) * MAX_PANEL;
-			setPanel( Math.round( Math.max( MIN_PANEL, Math.min( max, u.szerokosc + e.clientX - u.x ) ) ) );
-		};
-		const uchwytUp = () => {
-			uchwyt.current = null;
-		};
+		// const uchwytDown = ( e: PointerEvent ) => {
+		// 	if ( e.currentTarget instanceof HTMLElement ) e.currentTarget.setPointerCapture( e.pointerId );
+		// 	uchwyt.current = { id: e.pointerId, x: e.clientX, szerokosc: panel };
+		// };
+		// const uchwytMove = ( e: PointerEvent ) => {
+		// 	const u = uchwyt.current;
+		// 	if ( u === null || u.id !== e.pointerId ) return;
+		// 	const max = ( wyspa.current?.clientWidth ?? 0 ) * MAX_PANEL;
+		// 	setPanel( Math.round( Math.max( MIN_PANEL, Math.min( max, u.szerokosc + e.clientX - u.x ) ) ) );
+		// };
+		// const uchwytUp = () => {
+		// 	uchwyt.current = null;
+		// };
 
 		return (
-			<div ref={wyspa} class="kanwa3d" style={`height: ${height}; --kanwa3d-panel: ${panel}px`}>
-				<div class="kanwa3d-gora">
-					{/* ukryty panel zostaje w dokumencie: elementy w nim trzymają swój stan i obiekty w scenie */}
-					<aside class="kanwa3d-panel" aria-label="Ustawienia sceny 3D" hidden={!panelOtwarty}>
-						<header class="kanwa3d-panel-naglowek">
-							<span>Ustawienia</span>
-							<button type="button" class="kanwa3d-przycisk" title="Ukryj panel" aria-label="Ukryj panel" onClick={() => setPanelOtwarty( false )}>
-								«
-							</button>
-						</header>
-						<div class="kanwa3d-panel-tresc">
-							{klucze.length === 0 && <p class="kanwa3d-pusto">Brak elementów na kanwie.</p>}
-							{klucze.map( ( k ) => {
-								const [ tytul, Element ] = ELEMENTY_3D[k];
+			<Cockpit
+					rootRef={wyspa}
+					class="kanwa3d"
+					style={`height: ${height}`}
+					axisMode="ColRow"
+					fill={false}
+					defaultKeepMounted
+					left={[ {
+						id: "kanwa3d-panel",
+						open: panelOtwarty,
+						size: `${panel}px`,
+						class: "kanwa3d-panel",
+						resize: { enabled: true, class: "kanwa3d-uchwyt" },
+						content: (
+							<>
+								<header class="kanwa3d-panel-naglowek">
+									<span>Ustawienia</span>
+									<button type="button" class="kanwa3d-przycisk" title="Ukryj panel" aria-label="Ukryj panel" onClick={() => setPanelOtwarty( false )}>
+										«
+									</button>
+								</header>
+								<div class="kanwa3d-panel-tresc">
+									{klucze.length === 0 && <p class="kanwa3d-pusto">Brak elementów na kanwie.</p>}
+									{klucze.map( ( k, i ) => {
+										const [ tytul, Element ] = ELEMENTY_3D[k];
+										return (
+											<Section prefix={`${i}.`} title={tytul} titleLevel="h3" titleClass="kanwa3d-sekcja-tytul" titleSize="1.125rem" key={k} class="kanwa3d-sekcja" collapsible collapsed hrefDisable>
+												<Element scena={polaczenie( k )} dziedzina={dziedzina} />
+											</Section>
+										);
+									} )}
+								</div>
+							</>
+						),
+					} ]}
+					bottom={[
+						{
+							id: "kanwa3d-suwaki",
+							open: suwakiOtwarte,
+							class: "kanwa3d-suwaki",
+							content: SUWAKI.map( ( [ k, napis, wartosc, konce ] ) => {
+								const [ min, max, krok ] = ZAKRESY[k];
 								return (
-									<section key={k} class="kanwa3d-sekcja">
-										<h3 class="kanwa3d-sekcja-tytul">{tytul}</h3>
-										<Element scena={polaczenie( k )} dziedzina={dziedzina} />
-									</section>
+									<label key={k} class="kanwa3d-suwak">
+										<span class="kanwa3d-suwak-opis">
+											<span class="kanwa3d-suwak-napis">{napis}</span>
+											<output class="kanwa3d-suwak-wartosc">{wartosc( nawigacja[k] )}</output>
+										</span>
+										<input
+											type="range"
+											min={min}
+											max={max}
+											step={krok}
+											value={nawigacja[k]}
+											onInput={( e ) => zmien( k, Number( e.currentTarget.value ) )}
+										/>
+										{konce && (
+											<span class="kanwa3d-suwak-konce">
+												<span>{konce[0]}</span>
+												<span>{konce[1]}</span>
+											</span>
+										)}
+									</label>
 								);
-							} )}
-						</div>
-					</aside>
-					<div
-						class="kanwa3d-uchwyt"
-						role="separator"
-						aria-orientation="vertical"
-						aria-label="Szerokość panelu"
-						hidden={!panelOtwarty}
-						onPointerDown={uchwytDown}
-						onPointerMove={uchwytMove}
-						onPointerUp={uchwytUp}
-						onPointerCancel={uchwytUp}
-					/>
-					<div ref={scenaEl} class="kanwa3d-scena">
-						<canvas ref={plotno} class="kanwa3d-plotno" />
-						<canvas ref={napisy} class="kanwa3d-plotno kanwa3d-napisy" />
+							} ),
+						},
+						{
+							id: "kanwa3d-widoki",
+							open: widokiOtwarte,
+							class: "kanwa3d-widoki",
+							content: (
+								<>
+									{NAZWY_OSI_WIDOKOW.map( ( os ) => (
+										<button
+											key={os}
+											type="button"
+											class="kanwa3d-przycisk"
+											style={stylWidoku( os )}
+											title={opisWidoku( os, zTylu )}
+											onClick={() => pokazWidok( os )}
+										>
+											⊥{os}
+										</button>
+									) )}
+									<button
+										type="button"
+										class="kanwa3d-przycisk kanwa3d-przelacznik-strony"
+										aria-pressed={zTylu}
+										title="Patrz na płaszczyzny z drugiej strony (przód ⇄ tył)"
+										onClick={odwrocStrone}
+									>
+										{zTylu ? "tył" : "przód"}
+									</button>
+									<button
+										type="button"
+										class="kanwa3d-przycisk"
+										aria-pressed={siatka}
+										title={siatka ? "Ukryj siatkę na płaszczyźnie XY (z = 0)" : "Pokaż siatkę na płaszczyźnie XY (z = 0)"}
+										onClick={() => setSiatka( ( s ) => !s )}
+									>
+										siatka XY
+									</button>
+								</>
+							),
+						},
+					]}
+					onResize={zmienPanel}
+					body={
+						<div ref={scenaEl} class="kanwa3d-scena">
+							<canvas ref={plotno} class="kanwa3d-plotno" />
+							<canvas ref={napisy} class="kanwa3d-plotno kanwa3d-napisy" />
 
-						{!panelOtwarty && (
-							<div class="kanwa3d-przyciski kanwa3d-przyciski-panel">
-								<button type="button" class="kanwa3d-przycisk" title="Pokaż panel" aria-label="Pokaż panel" onClick={() => setPanelOtwarty( true )}>
-									»
+							{!panelOtwarty && (
+								<div class="kanwa3d-przyciski kanwa3d-przyciski-panel">
+									<button type="button" class="kanwa3d-przycisk" title="Pokaż panel" aria-label="Pokaż panel" onClick={() => setPanelOtwarty( true )}>
+										»
+									</button>
+								</div>
+							)}
+							<div class="kanwa3d-przyciski kanwa3d-przyciski-ekran">
+								<button
+									type="button"
+									class="kanwa3d-przycisk"
+									title={pelnyEkran ? "Wyjdź z pełnego ekranu" : "Pełny ekran"}
+									aria-label={pelnyEkran ? "Wyjdź z pełnego ekranu" : "Pełny ekran"}
+									onClick={przelaczPelnyEkran}
+								>
+									<svg viewBox="0 0 20 20" aria-hidden="true">
+										<path d={pelnyEkran ? IKONA_WYJDZ : IKONA_PELNY} />
+									</svg>
 								</button>
 							</div>
-						)}
-						<div class="kanwa3d-przyciski kanwa3d-przyciski-ekran">
-							<button
-								type="button"
-								class="kanwa3d-przycisk"
-								title={pelnyEkran ? "Wyjdź z pełnego ekranu" : "Pełny ekran"}
-								aria-label={pelnyEkran ? "Wyjdź z pełnego ekranu" : "Pełny ekran"}
-								onClick={przelaczPelnyEkran}
-							>
-								<svg viewBox="0 0 20 20" aria-hidden="true">
-									<path d={pelnyEkran ? IKONA_WYJDZ : IKONA_PELNY} />
-								</svg>
-							</button>
 						</div>
-					</div>
-				</div>
-
-				<div class="kanwa3d-suwaki" role="group" aria-label="Nawigacja sceny 3D">
-					{SUWAKI.map( ( [ k, napis, wartosc, konce ] ) => {
-						const [ min, max, krok ] = ZAKRESY[k];
-						return (
-							<label key={k} class="kanwa3d-suwak">
-								<span class="kanwa3d-suwak-opis">
-									<span class="kanwa3d-suwak-napis">{napis}</span>
-									<output class="kanwa3d-suwak-wartosc">{wartosc( nawigacja[k] )}</output>
-								</span>
-								<input
-									type="range"
-									min={min}
-									max={max}
-									step={krok}
-									value={nawigacja[k]}
-									onInput={( e ) => zmien( k, Number( e.currentTarget.value ) )}
-								/>
-								{konce && (
-									<span class="kanwa3d-suwak-konce">
-										<span>{konce[0]}</span>
-										<span>{konce[1]}</span>
-									</span>
-								)}
-							</label>
-						);
-					} )}
-				</div>
-				<div class="kanwa3d-widoki" role="group" aria-label="Szybkie widoki: rzut na płaszczyznę">
-					{NAZWY_OSI_WIDOKOW.map( ( os ) => (
-						<button
-							key={os}
-							type="button"
-							class="kanwa3d-przycisk"
-							style={stylWidoku( os )}
-							title={opisWidoku( os, zTylu )}
-							onClick={() => pokazWidok( os )}
-						>
-							⊥{os}
-						</button>
-					) )}
-					<button
-						type="button"
-						class="kanwa3d-przycisk kanwa3d-przelacznik-strony"
-						aria-pressed={zTylu}
-						title="Patrz na płaszczyzny z drugiej strony (przód ⇄ tył)"
-						onClick={odwrocStrone}
-					>
-						{zTylu ? "tył" : "przód"}
-					</button>
-					<button
-						type="button"
-						class="kanwa3d-przycisk"
-						aria-pressed={siatka}
-						title={siatka ? "Ukryj siatkę na płaszczyźnie XY (z = 0)" : "Pokaż siatkę na płaszczyźnie XY (z = 0)"}
-						onClick={() => setSiatka( ( s ) => !s )}
-					>
-						siatka XY
-					</button>
-				</div>
-			</div>
+					}
+				/>
 		);
 	},
 );

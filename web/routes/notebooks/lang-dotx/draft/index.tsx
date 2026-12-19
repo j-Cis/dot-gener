@@ -8,8 +8,8 @@ import { ChudaStopka } from "@/projects/site/main/Drogowskaz.fragment.tsx";
 import { RoutesGuide } from "@cis/tsx-web/routes/guidebar";
 
 import { Title } from "@cis/tsx-web/routes/bindtitle";
-import { TitleSection } from "@cis/tsx-web/elements/title";
-import { P } from "@/projects/site/main/ui/_ANY.ts";
+import { Section } from "@cis/tsx-web/elements/section";
+import { P } from "@cis/tsx-web/elements/p";
 import { tec, tecs } from "@cis/tsx-web/pipes/tec";
 
 /** Miejsce strony w menu (web/guidebar-shell.tsx). */
@@ -28,16 +28,16 @@ export default function WebPage() {
 				🔹 Stan: koncepcja w trakcie projektowania. Opisany jest sam język, bez interpretera.
 			</P>
 
-			<TitleSection prefix="A:." title="Zasady" titleLevel="h2" titleSize="1.5rem" collapsible>
+			<Section prefix="A:." title="Zasady" titleLevel="h2" titleSize="1.5rem" collapsible>
 				<P noindent>
 					🔹 Gdzie istnieje dobry wzór, bierzemy go. Wzory: XPath 3.x (wyrażenia) i XSLT 3.0. Wymyślamy tylko tam, gdzie nie ma nic dobrego.<br />
 					🔹 Redundancja (aliasy) jest dozwolona, jeśli poprawia czytelność dla człowieka.<br />
 					🔹 Atrybut bez wartości jest dozwolony, np. {tec`mut`}, {tec`rut`}, {tec`put`}.<br />
 					🔹 Wszystko jest jawne: co skąd wyciągamy i co gdzie wkładamy. Dzięki temu łatwo zdiagnozować, co mamy gdzie.
 				</P>
-			</TitleSection>
+			</Section>
 
-			<TitleSection prefix="B:." title="Słownik atrybutów" titleLevel="h2" titleSize="1.5rem" collapsible>
+			<Section prefix="B:." title="Słownik atrybutów" titleLevel="h2" titleSize="1.5rem" collapsible>
 				<P noindent>
 					🔹 {tec`anchor`} — nadaje nową nazwę (w {tec`<let>`}).<br />
 					🔹 {tec`at`} — wskazuje istniejące miejsce: nazwę, także z indeksem.<br />
@@ -50,9 +50,9 @@ export default function WebPage() {
 					🔹 {tec`mut`}, {tec`rut`} — rodzaj tego, co deklarujemy albo wyciągamy.<br />
 					🔹 Wartości i wyrażenia w atrybutach stoją w klamrach {tec`{…}`}. Miejsce w {tec`at`} i równanie w {tec`formula`} stoją bez klamer.
 				</P>
-			</TitleSection>
+			</Section>
 
-			<TitleSection prefix="C:." title="Deklaracja: <let>" titleLevel="h2" titleSize="1.5rem" collapsible>
+			<Section prefix="C:." title="Deklaracja: <let>" titleLevel="h2" titleSize="1.5rem" collapsible>
 				{tecs( "xml" )`
 					<!-- Wartość niemutowalna (stała): samo let -->
 					<let anchor="pi" put="{3.14159}" />
@@ -72,9 +72,9 @@ export default function WebPage() {
 					🔹 Zmienna może nie mieć wartości początkowej.<br />
 					🔹 Stała nie ma slotów. Próba włożenia czegoś do stałej to błąd widoczny od razu.
 				</P>
-			</TitleSection>
+			</Section>
 
-			<TitleSection prefix="D:." title="Dane" titleLevel="h2" titleSize="1.5rem" collapsible>
+			<Section prefix="D:." title="Dane" titleLevel="h2" titleSize="1.5rem" collapsible>
 				<P noindent>
 					🔹 Napis stoi w apostrofach: {tec`'abc'`}. Wartości stałe: {tec`True`}, {tec`None`}.<br />
 					🔹 Krotka {tec`( )`}, lista {tec`[ ]`}, słownik {tec`{k: v}`}.<br />
@@ -97,9 +97,9 @@ export default function WebPage() {
 					<get at="drzewoTablic [0][1][0]" out="{r}" /> <!-- drzewo: 4 -->
 					<get at="aa.1" out="{x}" />                   <!-- krotka: 3.1 -->
 				`}
-			</TitleSection>
+			</Section>
 
-			<TitleSection prefix="E:." title="Zmiana: <set>" titleLevel="h2" titleSize="1.5rem" collapsible>
+			<Section prefix="E:." title="Zmiana: <set>" titleLevel="h2" titleSize="1.5rem" collapsible>
 				{tecs( "xml" )`
 					<set at="pi2" put="{10}" />
 					<set at="macierz3D [1, 0, 2]" put="{log2(99)}" />
@@ -110,9 +110,9 @@ export default function WebPage() {
 					🔹 Zmienić można zmienną {tec`mut`}, wyjście z {tec`ret`}, a wewnątrz rutyny także jej wejście (slot).<br />
 					🔹 Z {tec`when`} zmiana zachodzi tylko wtedy, gdy warunek jest spełniony.
 				</P>
-			</TitleSection>
+			</Section>
 
-			<TitleSection prefix="F:." title="Odczyt i wywołanie: <get>" titleLevel="h2" titleSize="1.5rem" collapsible>
+			<Section prefix="F:." title="Odczyt i wywołanie: <get>" titleLevel="h2" titleSize="1.5rem" collapsible>
 				<P noindent>
 					🔹 {tec`<get>`} jawnie wyciąga coś, co zadeklarowano przez {tec`<let>`}: stałą, zmienną albo rutynę.<br />
 					🔹 {tec`<get at="…" out="{…}" />`} odczytuje wartość.<br />
@@ -127,9 +127,9 @@ export default function WebPage() {
 					<let mut anchor="poprzedni" />
 					<get rut at="potegaSzybka" put="{podstawa, wykladnik - 1}" out="{poprzedni}" />
 				`}
-			</TitleSection>
+			</Section>
 
-			<TitleSection prefix="G:." title="Rutyna: <let rut>" titleLevel="h2" titleSize="1.5rem" collapsible>
+			<Section prefix="G:." title="Rutyna: <let rut>" titleLevel="h2" titleSize="1.5rem" collapsible>
 				<P noindent>
 					🔹 Rutyna to blok wykonawczy. Działa jak funkcja, procedura albo przebieg iteracyjny lub rekurencyjny.<br />
 					🔹 {tec`set`} deklaruje wejścia (sloty), {tec`ret`} deklaruje wyjścia.<br />
@@ -151,9 +151,9 @@ export default function WebPage() {
 					    <set at="wynik" put="{nx: nx, ny: ny}" />
 					</let>
 				`}
-			</TitleSection>
+			</Section>
 
-			<TitleSection prefix="H:." title="Rekurencja" titleLevel="h2" titleSize="1.5rem" collapsible>
+			<Section prefix="H:." title="Rekurencja" titleLevel="h2" titleSize="1.5rem" collapsible>
 				{tecs( "xml" )`
 					<!-- (2a) Rekurencja samoistna -->
 					<let rut anchor="potegaSzybka" set="{podstawa, wykladnik}" ret="{wynik}">
@@ -206,9 +206,9 @@ export default function WebPage() {
 					<let mut anchor="res3b" />
 					<get rut at="sumujDoN_cb" put="{5, 0, dodaj}" out="{res3b}" />
 				`}
-			</TitleSection>
+			</Section>
 
-			<TitleSection prefix="I:." title="Pętle: <break> i <continue>" titleLevel="h2" titleSize="1.5rem" collapsible>
+			<Section prefix="I:." title="Pętle: <break> i <continue>" titleLevel="h2" titleSize="1.5rem" collapsible>
 				<P noindent>
 					🔹 Nie ma osobnego znacznika pętli. Nie ma {tec`for`}, {tec`while`} ani {tec`do-while`}. Wszystko to robi rutyna.<br />
 					🔹 Czy rutyna jest pętlą, wynika tylko z kontekstu, tak jak w słownym opisie algorytmu.<br />
@@ -302,9 +302,9 @@ export default function WebPage() {
 					<let mut anchor="res8b" />
 					<get rut at="petlaWhile_cb" put="{0, 10, zwiekszO2}" out="{res8b}" />
 				`}
-			</TitleSection>
+			</Section>
 
-			<TitleSection prefix="J:." title="Dopasowanie: <match>" titleLevel="h2" titleSize="1.5rem" collapsible>
+			<Section prefix="J:." title="Dopasowanie: <match>" titleLevel="h2" titleSize="1.5rem" collapsible>
 				{tecs( "xml" )`
 					<!-- (9a) Rutyna z match -->
 					<let rut anchor="rozpoznajWejscie" set="{wejscie}" ret="{opis}">
@@ -334,15 +334,15 @@ export default function WebPage() {
 					🔹 struktura: {tec`{x: v, y: 0}`}.<br />
 					{tec`<else>`} obejmuje pozostałe przypadki i jest opcjonalny.
 				</P>
-			</TitleSection>
+			</Section>
 
-			<TitleSection prefix="K:." title="Otwarte pytania" titleLevel="h2" titleSize="1.5rem" collapsible>
+			<Section prefix="K:." title="Otwarte pytania" titleLevel="h2" titleSize="1.5rem" collapsible>
 				<P noindent>
 					🔹 Co, jeśli rutyna się skończy, a wyjście z {tec`ret`} nie ma wartości? Błąd czy wartość pusta ({tec`None`})?<br />
 					🔹 Postać {tec`formula`}: raz {tec`f(x, y) = …`}, raz {tec`w = …`}. Czy powtarza nazwy z {tec`anchor`}, {tec`set`} i {tec`ret`}?<br />
 					🔹 Operatory w {tec`{…}`}: symbole, słowa czy oba (jako aliasy)?
 				</P>
-			</TitleSection>
+			</Section>
 
 			<hr />
 			🫟
