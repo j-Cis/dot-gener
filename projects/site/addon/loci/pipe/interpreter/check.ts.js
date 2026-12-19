@@ -1,0 +1,39 @@
+// @project-metadata
+// Path: code/screen/loci/interpreter/check.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+/** Sprawdzanie wartości atrybutów przy wczytywaniu. */
+/** Liczba ≥ 0 albo błąd z nazwą atrybutu. */
+export function dodatnia(wartosc, atrybut) {
+    if (!(wartosc >= 0) || !Number.isFinite(wartosc))
+        throw new RangeError(`LOCI: ${atrybut} musi być liczbą ≥ 0, jest ${wartosc}`);
+    return wartosc;
+}
+/** Tekst atrybutu → liczba skończona albo błąd z nazwą atrybutu. */
+export function liczba(tekst, atrybut) {
+    const wartosc = tekst.trim() === "" ? NaN : Number(tekst);
+    if (!Number.isFinite(wartosc))
+        throw new RangeError(`LOCI: ${atrybut}="${tekst}" — oczekiwana liczba, np. "3" albo "-0.5"`);
+    return wartosc;
+}
+/** Postać „znacznik + numer” dla każdego znacznika z id (numer: liczba całkowita ≥ 0, bez zer wiodących). */
+const POSTAC_ID = /^(p|csax|csbi|fn|var|v)(0|[1-9][0-9]*)$/;
+/** id musi mieć postać „znacznik + numer” dla swojego znacznika. */
+export function sprawdzId(znacznik, id) {
+    if (POSTAC_ID.exec(id)?.[1] !== znacznik)
+        throw new Error(`LOCI: ${znacznik} id="${id}" — id ma postać „${znacznik}” + numer, np. "${znacznik}0"`);
+}
+/** Alias nie może być pusty ani mieć postaci „znacznik + numer” (byłby dwuznaczny z id). */
+export function sprawdzAlias(znacznik, id, alias) {
+    if (alias.trim() === "" || POSTAC_ID.test(alias))
+        throw new Error(`LOCI: ${znacznik} id="${id}" as="${alias}" — alias nie może być pusty ani wyglądać jak id`);
+}
+/** Kąt z jednostką przy liczbie, np. "30deg", "0.5rad", "-0.25turn" → [wartość, jednostka]. */
+export function katZJednostka(tekst, atrybut) {
+    const m = /^\s*(.*?)\s*(deg|rad|turn)\s*$/.exec(tekst);
+    if (m === null)
+        throw new RangeError(`LOCI: ${atrybut}="${tekst}" — kąt z jednostką, np. "30deg", "0.5rad", "0.25turn"`);
+    return [liczba(m[1] ?? "", atrybut), m[2]];
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiY2hlY2suanMiLCJzb3VyY2VSb290IjoiLyIsInNvdXJjZXMiOlsicHJvamVjdHMvc2l0ZS9hZGRvbi9sb2NpL3BpcGUvaW50ZXJwcmV0ZXIvY2hlY2sudHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEsb0JBQW9CO0FBQ3BCLDhDQUE4QztBQUM5Qyw2QkFBNkI7QUFDN0IsK0NBQStDO0FBQy9DLGlEQUFpRDtBQUlqRCx1REFBdUQ7QUFFdkQsNkNBQTZDO0FBQzdDLE1BQU0sVUFBVSxRQUFRLENBQUUsT0FBZSxFQUFFLE9BQWU7SUFDekQsSUFBSyxDQUFDLENBQUUsT0FBTyxJQUFJLENBQUMsQ0FBRSxJQUFJLENBQUMsTUFBTSxDQUFDLFFBQVEsQ0FBRSxPQUFPLENBQUU7UUFBRyxNQUFNLElBQUksVUFBVSxDQUFFLFNBQVMsT0FBTyw4QkFBOEIsT0FBTyxFQUFFLENBQUUsQ0FBQztJQUN4SSxPQUFPLE9BQU8sQ0FBQztBQUNoQixDQUFDO0FBRUQsb0VBQW9FO0FBQ3BFLE1BQU0sVUFBVSxNQUFNLENBQUUsS0FBYSxFQUFFLE9BQWU7SUFDckQsTUFBTSxPQUFPLEdBQUcsS0FBSyxDQUFDLElBQUksRUFBRSxLQUFLLEVBQUUsQ0FBQyxDQUFDLENBQUMsR0FBRyxDQUFDLENBQUMsQ0FBQyxNQUFNLENBQUUsS0FBSyxDQUFFLENBQUM7SUFDNUQsSUFBSyxDQUFDLE1BQU0sQ0FBQyxRQUFRLENBQUUsT0FBTyxDQUFFO1FBQUcsTUFBTSxJQUFJLFVBQVUsQ0FBRSxTQUFTLE9BQU8sS0FBSyxLQUFLLDRDQUE0QyxDQUFFLENBQUM7SUFDbEksT0FBTyxPQUFPLENBQUM7QUFDaEIsQ0FBQztBQUVELDZHQUE2RztBQUM3RyxNQUFNLFNBQVMsR0FBRyx5Q0FBeUMsQ0FBQztBQUU1RCxvRUFBb0U7QUFDcEUsTUFBTSxVQUFVLFNBQVMsQ0FBRSxRQUFvQixFQUFFLEVBQVU7SUFDMUQsSUFBSyxTQUFTLENBQUMsSUFBSSxDQUFFLEVBQUUsQ0FBRSxFQUFFLENBQUMsQ0FBQyxDQUFDLEtBQUssUUFBUTtRQUFHLE1BQU0sSUFBSSxLQUFLLENBQUUsU0FBUyxRQUFRLFFBQVEsRUFBRSxxQkFBcUIsUUFBUSxtQkFBbUIsUUFBUSxJQUFJLENBQUUsQ0FBQztBQUMxSixDQUFDO0FBRUQsNEZBQTRGO0FBQzVGLE1BQU0sVUFBVSxZQUFZLENBQUUsUUFBb0IsRUFBRSxFQUFVLEVBQUUsS0FBYTtJQUM1RSxJQUFLLEtBQUssQ0FBQyxJQUFJLEVBQUUsS0FBSyxFQUFFLElBQUksU0FBUyxDQUFDLElBQUksQ0FBRSxLQUFLLENBQUU7UUFBRyxNQUFNLElBQUksS0FBSyxDQUFFLFNBQVMsUUFBUSxRQUFRLEVBQUUsU0FBUyxLQUFLLGtEQUFrRCxDQUFFLENBQUM7QUFDdEssQ0FBQztBQUVELCtGQUErRjtBQUMvRixNQUFNLFVBQVUsYUFBYSxDQUFFLEtBQWEsRUFBRSxPQUFlO0lBQzVELE1BQU0sQ0FBQyxHQUFHLGdDQUFnQyxDQUFDLElBQUksQ0FBRSxLQUFLLENBQUUsQ0FBQztJQUN6RCxJQUFLLENBQUMsS0FBSyxJQUFJO1FBQUcsTUFBTSxJQUFJLFVBQVUsQ0FBRSxTQUFTLE9BQU8sS0FBSyxLQUFLLHdEQUF3RCxDQUFFLENBQUM7SUFDN0gsT0FBTyxDQUFFLE1BQU0sQ0FBRSxDQUFDLENBQUMsQ0FBQyxDQUFDLElBQUksRUFBRSxFQUFFLE9BQU8sQ0FBRSxFQUFFLENBQUMsQ0FBQyxDQUFDLENBQWtCLENBQUUsQ0FBQztBQUNqRSxDQUFDIiwic291cmNlc0NvbnRlbnQiOlsiLy8gQHByb2plY3QtbWV0YWRhdGFcbi8vIFBhdGg6IGNvZGUvc2NyZWVuL2xvY2kvaW50ZXJwcmV0ZXIvY2hlY2sudHNcbi8vIEF1dGhvcjogSmFuIFJvbWFuIENpc293c2tpXG4vLyBPUkNJRDogaHR0cHM6Ly9vcmNpZC5vcmcvMDAwOS0wMDA5LTI5MDctMzc5MlxuLy8gUmVwb3NpdG9yeTogaHR0cHM6Ly9naXRodWIuY29tL2otQ2lzL2RvdC1nZW5lclxuXG5pbXBvcnQgdHlwZSB7IEplZG5vc3RrYUthdGEsIFpuYWN6bmlrSWQgfSBmcm9tIFwiQC9wcm9qZWN0cy9zaXRlL2FkZG9uL2xvY2kvbGFuZy9zaGFyZWQvdHlwZXMudHNcIjtcblxuLyoqIFNwcmF3ZHphbmllIHdhcnRvxZtjaSBhdHJ5YnV0w7N3IHByenkgd2N6eXR5d2FuaXUuICovXG5cbi8qKiBMaWN6YmEg4omlIDAgYWxibyBixYLEhWQgeiBuYXp3xIUgYXRyeWJ1dHUuICovXG5leHBvcnQgZnVuY3Rpb24gZG9kYXRuaWEoIHdhcnRvc2M6IG51bWJlciwgYXRyeWJ1dDogc3RyaW5nICk6IG51bWJlciB7XG5cdGlmICggISggd2FydG9zYyA+PSAwICkgfHwgIU51bWJlci5pc0Zpbml0ZSggd2FydG9zYyApICkgdGhyb3cgbmV3IFJhbmdlRXJyb3IoIGBMT0NJOiAke2F0cnlidXR9IG11c2kgYnnEhyBsaWN6YsSFIOKJpSAwLCBqZXN0ICR7d2FydG9zY31gICk7XG5cdHJldHVybiB3YXJ0b3NjO1xufVxuXG4vKiogVGVrc3QgYXRyeWJ1dHUg4oaSIGxpY3piYSBza2/FhGN6b25hIGFsYm8gYsWCxIVkIHogbmF6d8SFIGF0cnlidXR1LiAqL1xuZXhwb3J0IGZ1bmN0aW9uIGxpY3piYSggdGVrc3Q6IHN0cmluZywgYXRyeWJ1dDogc3RyaW5nICk6IG51bWJlciB7XG5cdGNvbnN0IHdhcnRvc2MgPSB0ZWtzdC50cmltKCkgPT09IFwiXCIgPyBOYU4gOiBOdW1iZXIoIHRla3N0ICk7XG5cdGlmICggIU51bWJlci5pc0Zpbml0ZSggd2FydG9zYyApICkgdGhyb3cgbmV3IFJhbmdlRXJyb3IoIGBMT0NJOiAke2F0cnlidXR9PVwiJHt0ZWtzdH1cIiDigJQgb2N6ZWtpd2FuYSBsaWN6YmEsIG5wLiBcIjNcIiBhbGJvIFwiLTAuNVwiYCApO1xuXHRyZXR1cm4gd2FydG9zYztcbn1cblxuLyoqIFBvc3RhxIcg4oCeem5hY3puaWsgKyBudW1lcuKAnSBkbGEga2HFvGRlZ28gem5hY3puaWthIHogaWQgKG51bWVyOiBsaWN6YmEgY2HFgmtvd2l0YSDiiaUgMCwgYmV6IHplciB3aW9kxIVjeWNoKS4gKi9cbmNvbnN0IFBPU1RBQ19JRCA9IC9eKHB8Y3NheHxjc2JpfGZufHZhcnx2KSgwfFsxLTldWzAtOV0qKSQvO1xuXG4vKiogaWQgbXVzaSBtaWXEhyBwb3N0YcSHIOKAnnpuYWN6bmlrICsgbnVtZXLigJ0gZGxhIHN3b2plZ28gem5hY3puaWthLiAqL1xuZXhwb3J0IGZ1bmN0aW9uIHNwcmF3ZHpJZCggem5hY3puaWs6IFpuYWN6bmlrSWQsIGlkOiBzdHJpbmcgKTogdm9pZCB7XG5cdGlmICggUE9TVEFDX0lELmV4ZWMoIGlkICk/LlsxXSAhPT0gem5hY3puaWsgKSB0aHJvdyBuZXcgRXJyb3IoIGBMT0NJOiAke3puYWN6bmlrfSBpZD1cIiR7aWR9XCIg4oCUIGlkIG1hIHBvc3RhxIcg4oCeJHt6bmFjem5pa33igJ0gKyBudW1lciwgbnAuIFwiJHt6bmFjem5pa30wXCJgICk7XG59XG5cbi8qKiBBbGlhcyBuaWUgbW/FvGUgYnnEhyBwdXN0eSBhbmkgbWllxIcgcG9zdGFjaSDigJ56bmFjem5payArIG51bWVy4oCdIChiecWCYnkgZHd1em5hY3pueSB6IGlkKS4gKi9cbmV4cG9ydCBmdW5jdGlvbiBzcHJhd2R6QWxpYXMoIHpuYWN6bmlrOiBabmFjem5pa0lkLCBpZDogc3RyaW5nLCBhbGlhczogc3RyaW5nICk6IHZvaWQge1xuXHRpZiAoIGFsaWFzLnRyaW0oKSA9PT0gXCJcIiB8fCBQT1NUQUNfSUQudGVzdCggYWxpYXMgKSApIHRocm93IG5ldyBFcnJvciggYExPQ0k6ICR7em5hY3puaWt9IGlkPVwiJHtpZH1cIiBhcz1cIiR7YWxpYXN9XCIg4oCUIGFsaWFzIG5pZSBtb8W8ZSBiecSHIHB1c3R5IGFuaSB3eWdsxIVkYcSHIGphayBpZGAgKTtcbn1cblxuLyoqIEvEhXQgeiBqZWRub3N0a8SFIHByenkgbGljemJpZSwgbnAuIFwiMzBkZWdcIiwgXCIwLjVyYWRcIiwgXCItMC4yNXR1cm5cIiDihpIgW3dhcnRvxZvEhywgamVkbm9zdGthXS4gKi9cbmV4cG9ydCBmdW5jdGlvbiBrYXRaSmVkbm9zdGthKCB0ZWtzdDogc3RyaW5nLCBhdHJ5YnV0OiBzdHJpbmcgKTogcmVhZG9ubHkgWyB3YXJ0b3NjOiBudW1iZXIsIGplZG5vc3RrYTogSmVkbm9zdGthS2F0YSBdIHtcblx0Y29uc3QgbSA9IC9eXFxzKiguKj8pXFxzKihkZWd8cmFkfHR1cm4pXFxzKiQvLmV4ZWMoIHRla3N0ICk7XG5cdGlmICggbSA9PT0gbnVsbCApIHRocm93IG5ldyBSYW5nZUVycm9yKCBgTE9DSTogJHthdHJ5YnV0fT1cIiR7dGVrc3R9XCIg4oCUIGvEhXQgeiBqZWRub3N0a8SFLCBucC4gXCIzMGRlZ1wiLCBcIjAuNXJhZFwiLCBcIjAuMjV0dXJuXCJgICk7XG5cdHJldHVybiBbIGxpY3piYSggbVsxXSA/PyBcIlwiLCBhdHJ5YnV0ICksIG1bMl0gYXMgSmVkbm9zdGthS2F0YSBdO1xufVxuIl19

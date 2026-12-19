@@ -1,0 +1,12 @@
+// @project-metadata
+// Path: code/elementy-3d/scianki/zapis.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+import { SCIANKI_SZESCIANU } from "@/projects/site/mods/d3/geom/scianki-szescianu.ts";
+import { ulamek } from "@/projects/site/mods/d3/items/punkty/zapis.ts";
+/** Opis po najechaniu: nazwa i rogi po obwodzie, np. „T⁺: (0, 0, 1), (0, 1, 0), (1, 0, 0)”. */
+export function opisScianki(n) {
+    return `${n}: ${SCIANKI_SZESCIANU[n][0].map((r) => `(${r.map(ulamek).join(", ")})`).join(", ")}`;
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiemFwaXMuanMiLCJzb3VyY2VSb290IjoiLyIsInNvdXJjZXMiOlsicHJvamVjdHMvc2l0ZS9tb2RzL2QzL2l0ZW1zL3NjaWFua2kvemFwaXMudHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEsb0JBQW9CO0FBQ3BCLDBDQUEwQztBQUMxQyw2QkFBNkI7QUFDN0IsK0NBQStDO0FBQy9DLGlEQUFpRDtBQUVqRCxPQUFPLEVBQXFCLGlCQUFpQixFQUFFLE1BQU0sbURBQW1ELENBQUM7QUFDekcsT0FBTyxFQUFFLE1BQU0sRUFBRSxNQUFNLCtDQUErQyxDQUFDO0FBRXZFLCtGQUErRjtBQUMvRixNQUFNLFVBQVUsV0FBVyxDQUFFLENBQWU7SUFDM0MsT0FBTyxHQUFHLENBQUMsS0FBSyxpQkFBaUIsQ0FBQyxDQUFDLENBQUMsQ0FBQyxDQUFDLENBQUMsQ0FBQyxHQUFHLENBQUUsQ0FBRSxDQUFDLEVBQUcsRUFBRSxDQUFDLElBQUksQ0FBQyxDQUFDLEdBQUcsQ0FBRSxNQUFNLENBQUUsQ0FBQyxJQUFJLENBQUUsSUFBSSxDQUFFLEdBQUcsQ0FBRSxDQUFDLElBQUksQ0FBRSxJQUFJLENBQUUsRUFBRSxDQUFDO0FBQzVHLENBQUMiLCJzb3VyY2VzQ29udGVudCI6WyIvLyBAcHJvamVjdC1tZXRhZGF0YVxuLy8gUGF0aDogY29kZS9lbGVtZW50eS0zZC9zY2lhbmtpL3phcGlzLnRzXG4vLyBBdXRob3I6IEphbiBSb21hbiBDaXNvd3NraVxuLy8gT1JDSUQ6IGh0dHBzOi8vb3JjaWQub3JnLzAwMDktMDAwOS0yOTA3LTM3OTJcbi8vIFJlcG9zaXRvcnk6IGh0dHBzOi8vZ2l0aHViLmNvbS9qLUNpcy9kb3QtZ2VuZXJcblxuaW1wb3J0IHsgdHlwZSBOYXp3YVNjaWFua2ksIFNDSUFOS0lfU1pFU0NJQU5VIH0gZnJvbSBcIkAvcHJvamVjdHMvc2l0ZS9tb2RzL2QzL2dlb20vc2NpYW5raS1zemVzY2lhbnUudHNcIjtcbmltcG9ydCB7IHVsYW1layB9IGZyb20gXCJAL3Byb2plY3RzL3NpdGUvbW9kcy9kMy9pdGVtcy9wdW5rdHkvemFwaXMudHNcIjtcblxuLyoqIE9waXMgcG8gbmFqZWNoYW5pdTogbmF6d2EgaSByb2dpIHBvIG9id29kemllLCBucC4g4oCeVOKBujogKDAsIDAsIDEpLCAoMCwgMSwgMCksICgxLCAwLCAwKeKAnS4gKi9cbmV4cG9ydCBmdW5jdGlvbiBvcGlzU2NpYW5raSggbjogTmF6d2FTY2lhbmtpICk6IHN0cmluZyB7XG5cdHJldHVybiBgJHtufTogJHtTQ0lBTktJX1NaRVNDSUFOVVtuXVswXS5tYXAoICggciApID0+IGAoJHtyLm1hcCggdWxhbWVrICkuam9pbiggXCIsIFwiICl9KWAgKS5qb2luKCBcIiwgXCIgKX1gO1xufVxuIl19

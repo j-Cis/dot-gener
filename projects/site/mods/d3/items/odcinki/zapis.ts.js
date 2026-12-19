@@ -1,0 +1,13 @@
+// @project-metadata
+// Path: code/elementy-3d/odcinki/zapis.ts
+// Author: Jan Roman Cisowski
+// ORCID: https://orcid.org/0009-0009-2907-3792
+// Repository: https://github.com/j-Cis/dot-gener
+import { nazwyOdcinka, ODCINKI_SZESCIANU } from "@/projects/site/mods/d3/geom/odcinki-szescianu.ts";
+import { ulamek } from "@/projects/site/mods/d3/items/punkty/zapis.ts";
+/** Opis po najechaniu: wszystkie nazwy tego odcinka i jego końce, np. „tx⁺ = ux⁺: (1, 1, 1) → (1, −1, −1)”. */
+export function opisOdcinka(n) {
+    const [a, b] = ODCINKI_SZESCIANU[n];
+    return `${nazwyOdcinka(n).join(" = ")}: (${a.map(ulamek).join(", ")}) → (${b.map(ulamek).join(", ")})`;
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiemFwaXMuanMiLCJzb3VyY2VSb290IjoiLyIsInNvdXJjZXMiOlsicHJvamVjdHMvc2l0ZS9tb2RzL2QzL2l0ZW1zL29kY2lua2kvemFwaXMudHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEsb0JBQW9CO0FBQ3BCLDBDQUEwQztBQUMxQyw2QkFBNkI7QUFDN0IsK0NBQStDO0FBQy9DLGlEQUFpRDtBQUVqRCxPQUFPLEVBQXFCLFlBQVksRUFBRSxpQkFBaUIsRUFBRSxNQUFNLG1EQUFtRCxDQUFDO0FBQ3ZILE9BQU8sRUFBRSxNQUFNLEVBQUUsTUFBTSwrQ0FBK0MsQ0FBQztBQUV2RSwrR0FBK0c7QUFDL0csTUFBTSxVQUFVLFdBQVcsQ0FBRSxDQUFlO0lBQzNDLE1BQU0sQ0FBRSxDQUFDLEVBQUUsQ0FBQyxDQUFFLEdBQUcsaUJBQWlCLENBQUMsQ0FBQyxDQUFDLENBQUM7SUFDdEMsT0FBTyxHQUFHLFlBQVksQ0FBRSxDQUFDLENBQUUsQ0FBQyxJQUFJLENBQUUsS0FBSyxDQUFFLE1BQU0sQ0FBQyxDQUFDLEdBQUcsQ0FBRSxNQUFNLENBQUUsQ0FBQyxJQUFJLENBQUUsSUFBSSxDQUFFLFFBQVEsQ0FBQyxDQUFDLEdBQUcsQ0FBRSxNQUFNLENBQUUsQ0FBQyxJQUFJLENBQUUsSUFBSSxDQUFFLEdBQUcsQ0FBQztBQUNwSCxDQUFDIiwic291cmNlc0NvbnRlbnQiOlsiLy8gQHByb2plY3QtbWV0YWRhdGFcbi8vIFBhdGg6IGNvZGUvZWxlbWVudHktM2Qvb2RjaW5raS96YXBpcy50c1xuLy8gQXV0aG9yOiBKYW4gUm9tYW4gQ2lzb3dza2lcbi8vIE9SQ0lEOiBodHRwczovL29yY2lkLm9yZy8wMDA5LTAwMDktMjkwNy0zNzkyXG4vLyBSZXBvc2l0b3J5OiBodHRwczovL2dpdGh1Yi5jb20vai1DaXMvZG90LWdlbmVyXG5cbmltcG9ydCB7IHR5cGUgTmF6d2FPZGNpbmthLCBuYXp3eU9kY2lua2EsIE9EQ0lOS0lfU1pFU0NJQU5VIH0gZnJvbSBcIkAvcHJvamVjdHMvc2l0ZS9tb2RzL2QzL2dlb20vb2RjaW5raS1zemVzY2lhbnUudHNcIjtcbmltcG9ydCB7IHVsYW1layB9IGZyb20gXCJAL3Byb2plY3RzL3NpdGUvbW9kcy9kMy9pdGVtcy9wdW5rdHkvemFwaXMudHNcIjtcblxuLyoqIE9waXMgcG8gbmFqZWNoYW5pdTogd3N6eXN0a2llIG5hend5IHRlZ28gb2RjaW5rYSBpIGplZ28ga2/FhGNlLCBucC4g4oCedHjigbogPSB1eOKBujogKDEsIDEsIDEpIOKGkiAoMSwg4oiSMSwg4oiSMSnigJ0uICovXG5leHBvcnQgZnVuY3Rpb24gb3Bpc09kY2lua2EoIG46IE5hendhT2RjaW5rYSApOiBzdHJpbmcge1xuXHRjb25zdCBbIGEsIGIgXSA9IE9EQ0lOS0lfU1pFU0NJQU5VW25dO1xuXHRyZXR1cm4gYCR7bmF6d3lPZGNpbmthKCBuICkuam9pbiggXCIgPSBcIiApfTogKCR7YS5tYXAoIHVsYW1layApLmpvaW4oIFwiLCBcIiApfSkg4oaSICgke2IubWFwKCB1bGFtZWsgKS5qb2luKCBcIiwgXCIgKX0pYDtcbn1cbiJdfQ==
